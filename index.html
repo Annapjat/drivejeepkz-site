@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DriveJeepKZ — туры и аренда внедорожников, Усть-Каменогорск</title>
+<meta name="description" content="Однодневные джип-туры по Алтаю и ВКО из Усть-Каменогорска и аренда внедорожников. Лучший туроператор ВКО 2026.">
+<meta property="og:title" content="DriveJeepKZ — горы ВКО за один день">
+<meta property="og:description" content="Ледяные гроты, водопады, Поперечное, Коныр-Аулие. Туры на внедорожниках и аренда авто.">
+<meta property="og:image" content="img/konyr.jpg">
+<meta name="theme-color" content="#0d1e2d">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  /* бренд DriveJeepKZ: тёмно-синий из логотипа, бирюза гор, снежный белый */
+  --bg:#f5f9fa; --bg2:#e8f3f4; --card:#ffffff; --line:#d3e4e7;
+  --txt:#13283a; --muted:#44586a;
+  --acc:#38bcc0; --acc-l:#5fe0dc; --acc-t:#0a6b73; --acc-ink:#0d2233;
+  --navy:#0d1e2d; --navy2:#13283a; --ice:#c9f3ee;
+  --r:22px; --pad:clamp(16px,4vw,56px);
+  --ease:cubic-bezier(0.23,1,0.32,1); --ease-io:cubic-bezier(0.77,0,0.175,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+h1,h2,h3,h4{font-family:Oswald,"Arial Narrow",Manrope,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:0}
+h1,.h2{text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+section{padding-block:clamp(64px,10vw,120px)}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-t)}
+.kicker::before{content:"";width:22px;height:2px;background:var(--acc)}
+.dark .kicker{color:var(--acc-l)}
+.h2{font-size:clamp(30px,4.6vw,56px);margin-top:14px;max-width:18ch}
+.lead{color:var(--muted);max-width:60ch;font-size:clamp(16px,1.5vw,18px);margin:16px 0 0}
+.dark{background:var(--navy);color:#fff}
+.dark .lead{color:#cfe2e8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;border:0;background:var(--acc);color:var(--acc-ink);font:800 15px/1 Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{background:var(--acc-l);transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,30,45,.22)}
+.btn:active{transform:scale(.97);transition-duration:.1s}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px #fff}
+.btn-sm{padding:11px 18px;font-size:14px}
+.btn-lg{padding:19px 32px;font-size:16px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- шапка ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,rgba(13,30,45,.75),rgba(13,30,45,0));transition:background .3s,color .3s}
+.nav.hide{transform:translateY(-100%)}
+.nav{transition:background .3s,color .3s,transform .35s var(--ease)}
+.nav.solid{background:rgba(255,255,255,.94);color:var(--txt);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Oswald,"Arial Narrow",sans-serif;text-decoration:none;white-space:nowrap}
+.logo img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.75)}
+.logo b{color:var(--acc-l)}
+.nav.solid .logo b{color:var(--acc-t)}
+.menu{display:flex;gap:26px;font-weight:700;font-size:14px}
+.menu a{text-decoration:none;opacity:.9}.menu a:hover{opacity:1;color:var(--acc-l)}
+.nav.solid .menu a:hover{color:var(--acc-t)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:inherit;cursor:pointer;place-items:center}
+.nav.solid .burger{background:var(--bg2)}
+.burger svg{width:22px;height:22px}
+@media(max-width:1020px){.menu{display:none}.burger{display:grid}}
+@media(max-width:350px){.nav-r .btn{display:none}}
+.drawer{position:fixed;inset:0;z-index:70;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:calc(84px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));transform:translateY(-100%);transition:transform .45s var(--ease),visibility .45s;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer a{font:700 clamp(28px,8vw,40px)/1.25 Oswald,sans-serif;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.drawer .btn{margin-top:auto;font:800 16px/1 Manrope,sans-serif;text-transform:none;border:0;padding:19px}
+.drawer-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer}
+
+/* ---------- первый экран ---------- */
+.hero{color:#fff;background:var(--navy);position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(14% 10% 14% 10% round 36px);animation:curtain 1.5s var(--ease-io) .05s forwards;will-change:transform}
+@keyframes curtain{to{clip-path:inset(0 0 0 0 round 0)}}
+.hero .wrap{will-change:transform,opacity}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,30,45,.6) 0%,rgba(13,30,45,.55) 25%,rgba(13,30,45,.78) 50%,rgba(13,30,45,.92) 75%,rgba(13,30,45,.98) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(40px,8vh,88px);padding-top:110px;width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(13,30,45,.6);border:1px solid rgba(95,224,220,.6);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(44px,8.4vw,112px);margin-top:20px;max-width:12ch;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero h1 em{font-style:normal;color:var(--acc-l);display:block}
+.m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .w{display:inline-block;transform:translateY(110%);animation:up 1.1s var(--ease) forwards}
+@keyframes up{to{transform:none}}
+.hero .badge,.hero p,.hero .ctas,.hero .stats{opacity:0;transform:translateY(18px);animation:fadeUp .9s var(--ease) forwards}
+.hero .badge{animation-delay:.2s}.hero p{animation-delay:.75s}.hero .ctas{animation-delay:.9s}.hero .stats{animation-delay:1.05s}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+.hero p{max-width:52ch;font-size:clamp(16px,1.6vw,19px);color:#fff;margin:18px 0 0;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stats{display:flex;gap:clamp(22px,5vw,64px);flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)}
+.stats div{font-size:13px;color:#dbe9ee}
+.stats b{display:block;font:700 clamp(24px,2.8vw,34px) Oswald,"Arial Narrow",sans-serif;color:#fff}
+.scroll-cue{position:absolute;z-index:2;right:max(var(--pad),env(safe-area-inset-right,0px));bottom:clamp(40px,8vh,88px);width:26px;height:42px;border:2px solid rgba(255,255,255,.6);border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{50%{transform:translateY(12px);opacity:.2}}
+@media(max-width:760px){.scroll-cue{display:none}}
+
+/* ---------- бегущая строка ---------- */
+.marquee{background:var(--acc);color:var(--acc-ink);overflow:hidden;padding:15px 0;font:700 16px Oswald,"Arial Narrow",sans-serif;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.marquee div{display:inline-block;animation:mq 40s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(hover:hover) and (pointer:fine){.marquee:hover div{animation-play-state:paused}}
+
+/* ---------- почему мы ---------- */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+@media(max-width:960px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+.why{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .35s var(--ease),border-color .3s}
+.why:hover{transform:translateY(-4px);border-color:var(--acc)}
+.why .n{font:700 14px Oswald,"Arial Narrow",sans-serif;color:var(--acc-t)}
+.why h3{font-size:19px;margin:14px 0 8px}
+.why p{margin:0;color:var(--muted);font-size:15px}
+
+/* ---------- маршруты с машинкой ---------- */
+.tours{background:var(--bg2);overflow:hidden}
+.t-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.t-ctrl{display:flex;align-items:center;gap:10px}
+.t-count{font:700 15px Oswald,sans-serif;color:var(--muted);margin-right:6px}
+.t-count b{font-size:30px;color:var(--txt)}
+.arrow{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-size:24px;cursor:pointer;display:grid;place-items:center;transition:border-color .25s,background .25s}
+.arrow:hover:not(:disabled){border-color:var(--acc-t);background:var(--ice)}
+.arrow:disabled{opacity:.35;cursor:default}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--txt);padding:9px 16px;border-radius:999px;font:700 14px Manrope,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.chip:hover{border-color:var(--acc-t)}
+.chip.on{background:var(--acc);border-color:var(--acc-t);color:var(--acc-ink)}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:32px;padding:6px max(var(--pad),env(safe-area-inset-right,0px)) 20px max(var(--pad),env(safe-area-inset-left,0px));scroll-padding-left:max(var(--pad),env(safe-area-inset-left,0px))}
+@media(min-width:1240px){.track{padding-left:calc((100vw - 1240px)/2 + var(--pad));scroll-padding-left:calc((100vw - 1240px)/2 + var(--pad))}}
+.track::-webkit-scrollbar{display:none}
+.track.drag{scroll-snap-type:none;scroll-behavior:auto}
+.tour{flex:0 0 min(380px,82vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 32px rgba(19,40,58,.07);transition:transform .35s var(--ease),border-color .3s}
+.tour:hover{transform:translateY(-4px);border-color:var(--acc-t)}
+.tour[hidden]{display:none!important}
+.tour{position:relative}
+.tour .img{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer}
+.tour .img img{width:100%;height:100%;object-fit:cover;transition:clip-path 1.1s var(--ease-io),transform .9s var(--ease);user-select:none;-webkit-user-drag:none}
+.tour:hover .img img{transform:scale(1.06)}
+.tag{position:absolute;left:14px;top:14px;background:rgba(13,30,45,.88);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#fff}
+.tour .num{position:absolute;right:14px;bottom:10px;font:700 54px/1 Oswald,sans-serif;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.tour .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tour h3{font-size:23px}
+.tour .sub{color:var(--acc-t);font-weight:700;font-size:14px}
+.tour p{color:var(--muted);font-size:15px;margin:0;flex:1}
+.tour .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+.price{font:700 21px Oswald,"Arial Narrow",sans-serif}
+.price small{display:block;font:600 12px Manrope,sans-serif;color:var(--muted)}
+/* дорога и машинка */
+.road{position:relative;height:100px;margin-top:10px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.road.dragging{cursor:grabbing}
+.road-line{position:absolute;left:0;right:0;top:56px;height:10px;border-radius:6px;background:#c3d7db}
+.road-line::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:2px;background:repeating-linear-gradient(90deg,#fff 0 14px,transparent 14px 28px);opacity:.8}
+.road-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,var(--acc-t),var(--acc))}
+.road-pins{position:absolute;left:0;right:0;top:52px;height:18px;pointer-events:none}
+.road-pins i{position:absolute;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--card);border:3px solid #a9c4ca;transition:border-color .3s,background .3s}
+.road-pins i.on{border-color:var(--acc-t);background:var(--acc)}
+.jeep{position:absolute;left:0;top:12px;width:84px;outline:none;will-change:transform;z-index:2}
+.jeep svg{width:84px;height:45px;display:block;filter:drop-shadow(0 6px 8px rgba(13,30,45,.25));transition:transform .2s}
+.road:hover .jeep svg,.jeep:focus-visible svg{transform:translateY(-2px) rotate(-2deg)}
+.jeep:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:10px}
+.jeep-hint{position:absolute;left:92px;top:6px;white-space:nowrap;background:var(--navy);color:#fff;font-size:13px;font-weight:800;padding:7px 12px;border-radius:999px;transition:opacity .4s;animation:nudge 1.6s ease-in-out infinite}
+.jeep-hint.off{opacity:0;pointer-events:none;visibility:hidden;max-width:0;overflow:hidden;padding:0}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.road-labels{position:absolute;left:0;right:0;top:78px;display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* ---------- подбор тура ---------- */
+.quiz{position:relative;overflow:hidden}
+.quiz>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.quiz::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(13,30,45,.97) 30%,rgba(13,30,45,.84));z-index:1}
+.quiz .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:900px){.quiz .wrap{grid-template-columns:1fr}}
+.qbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:clamp(22px,4vw,40px);min-width:0}
+.qprog{display:flex;gap:6px;margin-bottom:22px}
+.qprog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);transition:background .3s}
+.qprog i.on{background:var(--acc-l)}
+.qstep h3{font-size:clamp(22px,2.6vw,30px);text-transform:uppercase}
+.qstep .hint{color:#cfe2e8;font-size:14px;margin:6px 0 18px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.qopts{grid-template-columns:1fr}}
+.qopt{text-align:left;display:flex;gap:12px;align-items:center;padding:16px;border-radius:16px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.qopt:hover{border-color:var(--acc-l);background:rgba(95,224,220,.12);transform:translateY(-2px)}
+.qopt .e{font-size:24px;flex:none}
+.qres{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+@media(max-width:480px){.qres{grid-template-columns:1fr}.qres img{aspect-ratio:16/10!important}}
+.qres img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.qres .lbl{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc-l)}
+.qres h3{font-size:30px;margin:6px 0;text-transform:uppercase}
+.qres p{margin:0;color:#cfe2e8;font-size:15px}
+.qres .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.qback{background:none;border:0;color:#cfe2e8;font-weight:700;cursor:pointer;margin-top:18px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- аренда ---------- */
+.rent-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,64px);align-items:stretch;margin-top:40px}
+.rent-pic{position:relative;border-radius:28px;overflow:hidden;min-height:320px;min-width:0;background:var(--navy)}
+@media(max-width:900px){.rent-wrap{grid-template-columns:1fr}.rent-pic{min-height:0;aspect-ratio:4/3;max-width:100%}}
+.rent-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rent-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,30,45,0) 40%,rgba(13,30,45,.93))}
+.rent-pic .cap{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;color:#fff}
+.rent-pic .cap b{display:block;font:700 clamp(24px,3vw,34px)/1.1 Oswald,sans-serif;text-transform:uppercase}
+.rent-pic .cap span{font-size:15px;color:#e3eef2}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 50px rgba(19,40,58,.07);min-width:0}
+.form-card h3{font-size:26px;text-transform:uppercase}
+.form-card .note{margin:8px 0 22px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .full{grid-column:1/-1}
+@media(max-width:520px){.form{grid-template-columns:1fr}}
+label,.lbl-t{display:grid;gap:7px;font-size:13px;font-weight:800;color:var(--txt);min-width:0}
+input,select{width:100%;min-width:0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:600 15px Manrope,sans-serif}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{display:block;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-block;padding:11px 16px;border-radius:999px;border:1px solid var(--line);color:var(--txt);cursor:pointer;font-size:14px;font-weight:700;background:var(--bg)}
+.seg input:checked+span{background:var(--acc);border-color:var(--acc-t);color:var(--acc-ink)}
+.seg input:focus-visible+span{outline:2px solid var(--acc-t);outline-offset:2px}
+.note{font-size:13px;color:var(--muted)}
+
+/* ---------- шаги ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;counter-reset:s}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 19px Oswald,"Arial Narrow",sans-serif}
+.step h3{font-size:19px;margin:16px 0 6px}.step p{margin:0;color:var(--muted);font-size:15px}
+.center{text-align:center;margin-top:36px}
+
+/* ---------- как это проходит ---------- */
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+@media(max-width:760px){.reels{grid-template-columns:1fr 1fr}.reels figure:last-child{grid-column:1/-1;aspect-ratio:16/10}}
+.reels figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:9/14;background:var(--navy2)}
+.reels video{width:100%;height:100%;object-fit:cover}
+figcaption{color:#fff;position:absolute;left:14px;bottom:14px;background:rgba(13,30,45,.9);padding:7px 13px;border-radius:999px;font-size:13px;font-weight:800}
+.mosaic{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:230px 230px;gap:16px;margin-top:16px}
+.mosaic figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:var(--navy2)}
+.mosaic figure:first-child{grid-row:1/3}
+.mosaic figure:nth-child(4){grid-column:2/4}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.mosaic figure:hover img{transform:scale(1.05)}
+@media(max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:210px 160px 170px}.mosaic figure:first-child{grid-row:auto;grid-column:1/3}.mosaic figure:nth-child(4){grid-column:1/3}}
+
+/* ---------- признание ---------- */
+.award{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,80px);align-items:center}
+@media(max-width:860px){.award{grid-template-columns:1fr}}
+.award-img{position:relative;max-width:440px;margin:auto}
+.award-img img{position:relative;border-radius:var(--r);transform:rotate(-2.5deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.award-img::before{content:"";position:absolute;inset:6% 2% -4% 6%;border-radius:var(--r);background:var(--acc);opacity:.3;transform:rotate(3deg)}
+blockquote{margin:24px 0 0;font:600 clamp(19px,2.1vw,24px)/1.5 Manrope,sans-serif;border-left:3px solid var(--acc-l);padding-left:22px;color:#fff}
+.award .lead{margin-top:20px}
+
+/* ---------- ещё у нас ---------- */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+@media(max-width:860px){.more{grid-template-columns:1fr}}
+.more a{display:flex;flex-direction:column;text-decoration:none;padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:border-color .3s,transform .35s var(--ease)}
+.more a:hover{border-color:var(--acc-t);transform:translateY(-4px)}
+.more .em{font-size:32px}.more h3{font-size:20px;margin:12px 0 6px}.more p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.more .go{display:inline-block;margin-top:14px;color:var(--acc-t);font-weight:800}
+
+/* ---------- вопросы ---------- */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px)}
+@media(max-width:860px){.faq-grid{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:800 17px Manrope,sans-serif;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc-t);font-size:26px;line-height:1;transition:transform .3s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:12px 0 0}
+
+/* ---------- призыв ---------- */
+.cta{color:#fff;position:relative;overflow:hidden;border-radius:32px;padding:clamp(36px,7vw,84px);background:var(--navy) url(img/konyr.jpg) center/cover}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(13,30,45,.95) 35%,rgba(13,30,45,.72))}
+.cta>*{position:relative}
+.cta .kicker{color:var(--acc-l)}
+.cta h2{font-size:clamp(34px,5.4vw,68px);max-width:14ch;text-transform:uppercase;margin-top:14px}
+.cta p{color:#e3eef2;max-width:46ch;font-size:17px}
+.cta .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+
+footer{padding-block:44px calc(44px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{font-weight:700;text-decoration:none;color:var(--txt)}
+footer a:hover{color:var(--acc-t)}
+
+/* ---------- плавающие кнопки ---------- */
+.wa-float{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transform:scale(0);transition:transform .35s var(--ease)}
+.wa-float.show{transform:scale(1)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.bar{display:none}
+@media(max-width:700px){
+  .wa-float{display:none}
+  .bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .35s var(--ease)}
+  .bar.show{transform:none}
+  .bar a{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 6px;border-radius:14px;text-decoration:none;font-weight:800;font-size:14px;background:var(--bg2);color:var(--txt)}
+  .bar a.wa{background:#0f7a3f;color:#fff}
+  .bar svg{width:18px;height:18px;fill:currentColor}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- окна ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(10,24,36,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal[hidden]{display:none!important}
+.sheet{position:relative;background:var(--card);border-radius:26px;max-width:720px;width:100%;max-height:92svh;overflow:auto;animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.98)}}
+.sheet>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sheet .in{padding:clamp(20px,4vw,34px);display:grid;gap:14px}
+.sheet h3{font-size:clamp(26px,3.2vw,36px);text-transform:uppercase}
+.sheet .sub{color:var(--acc-t);font-weight:800}
+.sheet p{margin:0;color:var(--muted)}
+.sheet h4{font-size:18px;text-transform:uppercase;margin-top:6px}
+.sheet ol{margin:8px 0 0;padding-left:22px;color:var(--muted);display:grid;gap:6px}
+.incl{background:var(--bg2);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--txt);margin-top:12px}
+.sheet .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.sheet .row{grid-template-columns:1fr}}
+.sheet .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700;color:var(--txt)}
+.check input{width:20px;height:20px;accent-color:var(--acc-t)}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(13,30,45,.85);color:#fff;font-size:24px;cursor:pointer;z-index:2}
+.lightbox{background:rgba(5,14,22,.94)}
+.lightbox img{max-height:86svh;width:auto;border-radius:16px}
+
+/* ---------- эффекты ---------- */
+.progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:95;background:linear-gradient(90deg,var(--acc-t),var(--acc-l));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.h2.split{opacity:1;transform:none}
+.h2 .w2{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease)}
+.h2.in .w2{transform:none}
+.clipr>img,.clipr>video{clip-path:inset(0 0 100% 0);transform:scale(1.18);transition:clip-path 1.1s var(--ease-io),transform 1.5s var(--ease)}
+.clipr.in>img,.clipr.in>video{clip-path:inset(0 0 0 0);transform:none}
+.mosaic figure.clipr.in:hover img{transform:scale(1.05)}
+.bigline{overflow:hidden;padding-block:clamp(40px,7vw,90px);background:var(--bg);user-select:none}
+.bl-row{white-space:nowrap;font:700 clamp(64px,12vw,184px)/1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--txt);will-change:transform}
+.bl-row.out{color:transparent;-webkit-text-stroke:2px var(--acc-t)}
+.bl-row span{color:var(--acc);font-size:.42em;vertical-align:.45em;margin:0 .3em}
+.bl-row+.bl-row{margin-top:.12em}
+.bl-row.out span{-webkit-text-stroke:2px var(--acc)}
+.tour{transform-style:preserve-3d}
+.tour .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.35),transparent 45%);opacity:0;transition:opacity .3s ease;z-index:1}
+.qbox{position:relative;overflow:hidden}
+.qbox::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(95,224,220,.12),transparent 60%);opacity:0;transition:opacity .4s ease}
+.qbox>*{position:relative;z-index:1}
+@media(hover:hover) and (pointer:fine){
+  .tour:hover .shine{opacity:1}
+  .qbox:hover::after{opacity:1}
+  .tour{transition:transform .5s var(--ease),border-color .3s}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.hero h1 .w,.h2 .w2,.hero .badge,.hero p,.hero .ctas,.hero .stats{opacity:1;transform:none}
+  .hero video{clip-path:none}
+  .clipr>img,.clipr>video{clip-path:none;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="DriveJeepKZ — наверх">
+      <img src="img/logo.jpg" alt="" width="40" height="40">
+      <span>Drive<b>Jeep</b>KZ</span>
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#tours">Туры</a><a href="#quiz">Подобрать тур</a><a href="#rent">Аренда авто</a><a href="#how">Как записаться</a><a href="#moments">Как это проходит</a><a href="#faq">Вопросы</a>
+    </nav>
+    <div class="nav-r">
+      <a class="btn btn-sm wa-link" data-msg="Здравствуйте! Хочу узнать о турах DriveJeepKZ">WhatsApp</a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="Меню">
+  <button class="drawer-x" id="drawerX" aria-label="Закрыть меню">×</button>
+  <a href="#tours">Туры</a><a href="#quiz">Подобрать тур</a><a href="#rent">Аренда авто</a><a href="#how">Как записаться</a><a href="#moments">Как это проходит</a><a href="#faq">Вопросы</a>
+  <a class="btn wa-link" data-msg="Здравствуйте! Хочу узнать о турах DriveJeepKZ">Написать в WhatsApp</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/hrust.jpg">
+    <source src="video/hero-m.mp4" media="(max-width:700px)" type="video/mp4">
+    <source src="video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+    <span class="badge">🏆 Лучший туроператор ВКО 2026</span>
+    <h1 id="h1"><span class="m"><span class="w">Алтай</span></span> <span class="m"><span class="w">и</span></span> <span class="m"><span class="w">ВКО</span></span> <em><span class="m"><span class="w">за</span></span> <span class="m"><span class="w">один</span></span> <span class="m"><span class="w">день</span></span></em></h1>
+    <p>Однодневные джип-туры из Усть-Каменогорска: ледяные гроты, замёрзшие водопады, пещера с бирюзовым подземным озером и старинные сёла. А если хотите поехать сами — возьмите внедорожник в аренду.</p>
+    <div class="ctas">
+      <a class="btn btn-lg" href="#tours">Выбрать тур</a>
+      <a class="btn btn-lg btn-ghost" href="#rent">Арендовать авто</a>
+    </div>
+    <div class="stats">
+      <div><b data-count="6">6</b>маршрутов этого сезона</div>
+      <div><b data-count="14" data-suf="K">14K</b>подписчиков в Instagram</div>
+      <div><b>1 день</b>выезд из города</div>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>Ледяной грот ✦ Хрустальный обрыв ✦ Огнёвский водопад ✦ Село Поперечное ✦ Медовая марка ✦ Коныр-Аулие ✦ Аренда внедорожников ✦ Ледяной грот ✦ Хрустальный обрыв ✦ Огнёвский водопад ✦ Село Поперечное ✦ Медовая марка ✦ Коныр-Аулие ✦ Аренда внедорожников ✦&nbsp;</div></div>
+
+<section id="why">
+  <div class="wrap">
+    <span class="kicker">Почему DriveJeepKZ</span>
+    <h2 class="h2 reveal">Горы ВКО — с теми, кто знает дорогу</h2>
+    <div class="grid4">
+      <div class="why reveal"><div class="n">01</div><h3>Лучший туроператор ВКО 2026</h3><p>Диплом Восточно-Казахстанской области — признание нашей работы и доверия гостей.</p></div>
+      <div class="why reveal"><div class="n">02</div><h3>Подготовленные внедорожники</h3><p>И опытные гиды, которые знают дороги к самым красивым местам региона.</p></div>
+      <div class="why reveal"><div class="n">03</div><h3>Выезд из Усть-Каменогорска</h3><p>Однодневные поездки прямо из города — идеальный формат для выходного дня.</p></div>
+      <div class="why reveal"><div class="n">04</div><h3>Можно на своём авто</h3><p>К любому однодневному туру можно присоединиться на своей машине.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tours" id="tours">
+  <div class="wrap">
+    <div class="t-head">
+      <div><span class="kicker">Однодневные туры</span><h2 class="h2">Маршруты сезона</h2></div>
+      <div class="t-ctrl">
+        <div class="t-count"><b id="tIdx">01</b> / <span id="tTotal">06</span></div>
+        <button class="arrow" id="tPrev" aria-label="Предыдущий маршрут">‹</button>
+        <button class="arrow" id="tNext" aria-label="Следующий маршрут">›</button>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="Фильтр туров">
+      <button class="chip on" data-f="all">Все</button>
+      <button class="chip" data-f="ice">Лёд и водопады</button>
+      <button class="chip" data-f="culture">Сёла и вкусное</button>
+      <button class="chip" data-f="cave">Пещеры</button>
+    </div>
+  </div>
+  <div class="track" id="track"></div>
+  <div class="wrap">
+    <div class="road" id="road">
+      <div class="road-line"><div class="road-fill" id="roadFill"></div></div>
+      <div class="road-pins" id="pins"></div>
+      <div class="jeep" id="jeep" role="slider" tabindex="0" aria-label="Листать маршруты" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+        <span class="jeep-hint" id="jeepHint">Тяни машинку →</span>
+        <svg viewBox="0 0 84 45" aria-hidden="true"><path d="M8 30V19l8-1.5 6.5-11h29l9.5 11h12c4 0 5.5 2.6 5.5 5.4V30Z" fill="#38bcc0"/><path d="M25 9h10v8H20l5-8Zm14 0h10l6.5 8H39V9Z" fill="#0d1e2d" opacity=".8"/><path d="M8 24h70" stroke="#0a6b73" stroke-width="2"/><rect x="3" y="23" width="8" height="4" rx="1.5" fill="#13283a"/><path d="M14 6.5h34" stroke="#13283a" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="33" r="8" fill="#0d1e2d" stroke="#13283a" stroke-width="3"/><circle cx="23" cy="33" r="3" fill="#c9f3ee"/><circle cx="62" cy="33" r="8" fill="#0d1e2d" stroke="#13283a" stroke-width="3"/><circle cx="62" cy="33" r="3" fill="#c9f3ee"/><circle cx="79" cy="21" r="2" fill="#fff6c9"/></svg>
+      </div>
+      <div class="road-labels"><span>Усть-Каменогорск</span><span>Горы ВКО</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz dark" id="quiz">
+  <video muted loop playsinline preload="none" data-src="video/forest.mp4" aria-hidden="true"></video>
+  <div class="wrap">
+    <div>
+      <span class="kicker">Не знаете, куда поехать?</span>
+      <h2 class="h2 reveal">Подберём тур за три вопроса</h2>
+      <p class="lead">Ответьте, что вам ближе, — покажем подходящий маршрут и откроем WhatsApp с готовым сообщением.</p>
+    </div>
+    <div class="qbox reveal" id="qbox" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="rent">
+  <div class="wrap">
+    <span class="kicker">Новое · Аренда авто</span>
+    <h2 class="h2 reveal">Внедорожник для своей поездки</h2>
+    <p class="lead">Хотите поехать своим маршрутом и в своём темпе? Напишите, куда и когда собираетесь, — подберём машину и расскажем условия.</p>
+    <div class="rent-wrap">
+      <div class="rent-pic clipr">
+        <video muted loop playsinline preload="none" data-src="video/hero-m.mp4" poster="img/ognevka.jpg" aria-hidden="true"></video>
+        <div class="cap"><b>Горы ВКО — на своих колёсах</b><span>Ответим в WhatsApp и подберём машину под вашу поездку.</span></div>
+      </div>
+      <div class="form-card reveal">
+        <h3>Заявка на аренду</h3>
+        <p class="note">Заполните, что знаете, и нажмите кнопку — откроется WhatsApp с готовым сообщением.</p>
+        <form class="form" id="rentForm" novalidate>
+          <div class="full lbl-t">Нужен водитель?
+            <div class="seg">
+              <label><input type="radio" name="drv" value="без водителя" checked><span>Без водителя</span></label>
+              <label><input type="radio" name="drv" value="с водителем"><span>С водителем</span></label>
+              <label><input type="radio" name="drv" value="пока не знаю, подскажите"><span>Подскажите</span></label>
+            </div>
+          </div>
+          <label>С какого числа<input type="date" name="from"></label>
+          <label>По какое<input type="date" name="to"></label>
+          <div class="full lbl-t">Сколько человек
+            <div class="seg">
+              <label><input type="radio" name="ppl" value="1–2" checked><span>1–2</span></label>
+              <label><input type="radio" name="ppl" value="3–4"><span>3–4</span></label>
+              <label><input type="radio" name="ppl" value="5 и больше"><span>5 и больше</span></label>
+            </div>
+          </div>
+          <label class="full">Куда едете<input name="where" placeholder="Например: Сибинские озёра, к друзьям в горы"></label>
+          <label class="full">Ваше имя<input name="name" autocomplete="given-name"></label>
+          <div class="full"><button class="btn btn-lg" type="submit" style="width:100%">Отправить заявку в WhatsApp</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--bg2)">
+  <div class="wrap">
+    <span class="kicker">Как записаться</span>
+    <h2 class="h2 reveal">Четыре шага — и вы в горах</h2>
+    <div class="steps">
+      <div class="step reveal"><h3>Выберите маршрут</h3><p>Ледяной грот, водопад, старинное село или дегустация — что ближе по душе.</p></div>
+      <div class="step reveal"><h3>Напишите в WhatsApp</h3><p>Подскажем ближайшую дату, программу и наличие мест в группе.</p></div>
+      <div class="step reveal"><h3>Выезжаем из города</h3><p>Стартуем из Усть-Каменогорска. Можно присоединиться и на своём авто.</p></div>
+      <div class="step reveal"><h3>День в горах</h3><p>Гиды, прогулки, виды и фото на память. Вы отдыхаете — дорогу берём на себя.</p></div>
+    </div>
+    <div class="center"><a class="btn btn-lg wa-link" data-msg="Здравствуйте! Подскажите ближайшие даты туров.">Узнать ближайшие даты</a></div>
+  </div>
+</section>
+
+<section id="moments">
+  <div class="wrap">
+    <span class="kicker">Как это проходит</span>
+    <h2 class="h2 reveal">Не просто экскурсия — отличный повод провести день</h2>
+    <p class="lead">Гуляем, общаемся, пробуем местное, обедаем на свежем воздухе и смотрим, как меняются любимые места с приходом зимы.</p>
+    <div class="reels">
+      <figure class="clipr"><video muted loop playsinline preload="none" data-src="video/r1.mp4" poster="img/koster.jpg"></video><figcaption>Обед у костра</figcaption></figure>
+      <figure class="clipr"><video muted loop playsinline preload="none" data-src="video/r2.mp4" poster="img/poperechnoe.jpg"></video><figcaption>В гостях у местных</figcaption></figure>
+      <figure class="clipr"><video muted loop playsinline preload="none" data-src="video/r3.mp4" poster="img/flag.jpg"></video><figcaption>Наши гости</figcaption></figure>
+    </div>
+    <div class="mosaic">
+      <figure class="clipr"><img src="img/koster.jpg" alt="Обед на костре в зимнем лесу" loading="lazy"></figure>
+      <figure class="clipr"><img src="img/konyr.jpg" alt="Пещера Коныр-Аулие, подземное озеро" loading="lazy"></figure>
+      <figure class="clipr"><img src="img/flag.jpg" alt="Гостья тура с флагом Казахстана" loading="lazy"></figure>
+      <figure class="clipr"><img src="img/poperechnoe.jpg" alt="Село Поперечное зимой" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<div class="bigline" aria-hidden="true">
+  <div class="bl-row" data-speed="-1">Алтай <span>✦</span> ВКО <span>✦</span> Ледяные гроты <span>✦</span> Пещеры <span>✦</span> Старинные сёла <span>✦</span> Алтай <span>✦</span> ВКО <span>✦</span></div>
+  <div class="bl-row out" data-speed="1">Один день <span>✦</span> Внедорожники <span>✦</span> Гиды <span>✦</span> Горы <span>✦</span> Один день <span>✦</span> Внедорожники <span>✦</span></div>
+</div>
+
+<section class="dark">
+  <div class="wrap award">
+    <div class="award-img reveal"><img src="img/diplom.jpg" alt="Диплом «Лучший туроператор ВКО 2026»" loading="lazy"></div>
+    <div class="reveal">
+      <span class="kicker">Признание</span>
+      <h2 class="h2">Лучший туроператор Восточного Казахстана 2026</h2>
+      <blockquote>Мы любим своё дело, наши дороги и Восточный Казахстан. А больше всего — видеть радость гостей, когда мы вместе добираемся до красивого места.</blockquote>
+      <p class="lead">Спасибо нашим гостям за доверие и за то, что возвращаетесь к нам снова.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="kicker">Ещё у нас</span>
+    <h2 class="h2 reveal">Не только однодневные туры</h2>
+    <div class="more">
+      <a class="reveal wa-link" data-msg="Здравствуйте! Хочу подарочный сертификат на тур."><span class="em">🎁</span><h3>Подарочные сертификаты</h3><p>Подарите близким день в горах вместо очередной безделушки.</p><span class="go">Узнать подробнее →</span></a>
+      <a class="reveal wa-link" data-msg="Здравствуйте! Хотим поехать компанией. Подскажите варианты."><span class="em">👥</span><h3>Поездки компанией</h3><p>Выберите тур и договоритесь с друзьями провести этот день вместе.</p><span class="go">Обсудить →</span></a>
+      <a class="reveal wa-link" data-msg="Здравствуйте! Расскажите про туры по Казахстану."><span class="em">🗺️</span><h3>Туры по Казахстану</h3><p>Алтай, ВКО и другие направления. Расскажем, куда едем в этом сезоне.</p><span class="go">Узнать маршруты →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg2)">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="kicker">Вопросы</span>
+      <h2 class="h2">Частые вопросы</h2>
+      <p class="lead">Не нашли ответ — напишите, ответим в WhatsApp.</p>
+      <p style="margin-top:22px"><a class="btn wa-link" data-msg="Здравствуйте! У меня вопрос по туру.">Задать вопрос</a></p>
+    </div>
+    <div>
+      <details><summary>Откуда выезд?</summary><p>Все однодневные туры стартуют из Усть-Каменогорска. В поездку на Коныр-Аулие — с заездом в Семей.</p></details>
+      <details><summary>Можно поехать на своей машине?</summary><p>Да, ко всем однодневным турам можно присоединиться на своём авто. Условия и стоимость такого участия уточняйте отдельно.</p></details>
+      <details><summary>Что входит в стоимость тура?</summary><p>Зависит от тура. Например, в поездку в Поперечное входят трансфер из Усть-Каменогорска и обратно, сопровождение и экскурсионная программа. Точный состав по каждому туру подскажем в WhatsApp.</p></details>
+      <details><summary>Можно поехать компанией?</summary><p>Конечно. Выберите поездку и договоритесь с друзьями провести этот день вместе — напишите нам, и мы всё организуем.</p></details>
+      <details><summary>Как арендовать внедорожник?</summary><p>Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях и подберём машину под вашу поездку.</p></details>
+      <details><summary>Как записаться?</summary><p>Нажмите «Записаться» у нужного тура — откроется WhatsApp с готовым сообщением, и мы подскажем ближайшую дату. Или позвоните: <a href="tel:+77054988889">+7 705 498 88 89</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="kicker">Выходные — в горах</span>
+      <h2>Поехали с нами</h2>
+      <p>Напишите нам — подберём тур или машину под вашу дату и компанию.</p>
+      <div class="ctas">
+        <a class="btn btn-lg wa-link" data-msg="Здравствуйте! Хочу записаться на тур.">Записаться в WhatsApp</a>
+        <a class="btn btn-lg btn-ghost" href="tel:+77054988889">+7 705 498 88 89</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--txt)">DriveJeepKZ</b> · Туры по Алтаю и Восточному Казахстану, аренда внедорожников · Усть-Каменогорск</div>
+    <nav><a href="tel:+77054988889">+7 705 498 88 89</a><a href="https://www.instagram.com/drivejeepkz" target="_blank" rel="noopener">Instagram</a><a href="https://2gis.kz/ustkamenogorsk/search/DriveJeepKZ" target="_blank" rel="noopener">2ГИС</a></nav>
+  </div>
+</footer>
+
+<a class="wa-float wa-link" data-msg="Здравствуйте! Хочу узнать о турах DriveJeepKZ" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.4 11.4 0 0 1-4.5-4c-.3-.5-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .7.5l1 2.3c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.2.6.3.1.2.1.8-.1 1.3Z"/></svg></a>
+
+<div class="bar" id="bar">
+  <a href="#tours">Туры</a>
+  <a href="#rent">Аренда</a>
+  <a class="wa wa-link" data-msg="Здравствуйте! Хочу узнать о турах DriveJeepKZ"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7a11.4 11.4 0 0 1-4.5-4c-.3-.5-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .7.5l1 2.3c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.2.6.3.1.2.1.8-.1 1.3Z"/></svg>WhatsApp</a>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Закрыть">×</button>
+    <img id="mImg" alt="">
+    <div class="in">
+      <div class="sub" id="mSub"></div>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc"></p>
+      <div id="mProg"></div>
+      <div class="row">
+        <label>Желаемая дата<input type="date" id="mDate"></label>
+        <label>Сколько человек<select id="mPpl"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="mOwn"> Поеду на своей машине</label>
+      <div class="foot"><div class="price" id="mPrice"></div><a class="btn btn-lg" id="mBtn" target="_blank" rel="noopener">Записаться в WhatsApp</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Фото">
+  <button class="x" data-close aria-label="Закрыть">×</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+(function(){
+'use strict';
+var WA='77054988889';
+function wa(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
+function $(id){return document.getElementById(id)}
+
+/* Маршруты — тексты и цены с сайта-образца и из Instagram DriveJeepKZ */
+var TOURS=[
+ {id:'grot',f:'ice',name:'Ледяной грот',tag:'Зимний маршрут',sub:'Зимние пейзажи и ледяные формы',img:'img/grot.jpg',
+  desc:'Едем за зимними пейзажами и необычными ледяными формами: застывшие сосульки под скалой, лёд и снег вокруг горной речки.',price:12000},
+ {id:'hrust',f:'ice',name:'Хрустальный обрыв',tag:'Зимний маршрут',sub:'В сторону Сибинских озёр',img:'img/hrust.jpg',
+  desc:'Ледяные стены обрыва, которые зимой превращаются в настоящий хрусталь. Едем в сторону Сибинских озёр.',price:12000},
+ {id:'ognevka',f:'ice',name:'Огнёвский водопад',tag:'Зимний маршрут',sub:'Водопад среди скал',img:'img/ognevka.jpg',
+  desc:'Водопад, который зимой обрастает огромными сосульками. Скалы, берёзы и виды, ради которых стоит выехать из города.',price:12000},
+ {id:'med',f:'culture',name:'Медовая марка',tag:'Дегустация',sub:'Экскурсия на медовый маршрут',img:'img/med.jpg',
+  desc:'Дегустируем, пробуем вкусности, общаемся, обедаем на свежем воздухе. Не просто экскурсия, а отличный повод интересно провести день.',price:17500},
+ {id:'pop',f:'culture',name:'Село Поперечное',tag:'История и традиции',sub:'Культура и традиции старообрядцев',img:'img/poperechnoe.jpg',
+  desc:'Старинное село среди Алтайских гор, история которого связана со старообрядцами. Проведём день среди красивых пейзажей и познакомимся с людьми, которые хранят традиции родного села.',
+  program:['Экскурсия по селу: история Поперечного, деревенский быт и рассказы о местных жителях','Посиделки в сельском клубе — пообщаемся и вместе попоём песни','Русская изба со старинной печью, которой больше 100 лет (если позволят снежные условия)','Прогулка, горные виды и фотографии на память'],
+  incl:'В стоимость входят трансфер из Усть-Каменогорска и обратно, сопровождение и экскурсионная программа.',
+  price:20000,from:true,note:'без питания · 26 000 ₸ с питанием'},
+ {id:'konyr',f:'cave',name:'Коныр-Аулие',tag:'Пещера',sub:'Пещера с подземным озером',img:'img/konyr.jpg',
+  desc:'Пещера с бирюзовым подземным озером. Выезд из Усть-Каменогорска с заездом в Семей.',price:null}
+];
+function priceHTML(t,full){
+  if(!t.price)return 'По запросу<small>уточняйте в WhatsApp</small>';
+  return (t.from?'от ':'')+money(t.price)+'<small>'+(full&&t.note?t.note:'с человека')+'</small>';
+}
+function byId(id){for(var i=0;i<TOURS.length;i++)if(TOURS[i].id===id)return TOURS[i]}
+function bindWA(root){(root||document).querySelectorAll('.wa-link').forEach(function(a){a.href=wa(a.dataset.msg||'Здравствуйте!');a.target='_blank';a.rel='noopener'})}
+bindWA();
+
+/* шапка и плавающие кнопки */
+var nav=$('nav'),fab=document.querySelector('.wa-float'),bar=$('bar');
+function onScroll(){var y=window.scrollY,s=y>window.innerHeight*.6;nav.classList.toggle('solid',y>40);fab.classList.toggle('show',s);bar.classList.toggle('show',s)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* меню на телефоне */
+var drawer=$('drawer'),burger=$('burger');
+function menu(o){drawer.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('lock',o)}
+burger.onclick=function(){menu(true)};$('drawerX').onclick=function(){menu(false)};
+drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+
+/* заголовок по словам */
+document.querySelectorAll('#h1 .w').forEach(function(w,i){w.style.animationDelay=(.15+i*.09)+'s'});
+
+/* карточки маршрутов */
+var track=$('track');
+TOURS.forEach(function(t,i){
+  var el=document.createElement('article');el.className='tour';el.dataset.f=t.f;
+  el.innerHTML='<span class="shine"></span><div class="img clipr"><img src="'+t.img+'" alt="'+t.name+'" loading="lazy" draggable="false"><span class="tag">'+t.tag+'</span><span class="num">'+String(i+1).padStart(2,'0')+'</span></div>'+
+   '<div class="body"><h3>'+t.name+'</h3><div class="sub">'+t.sub+'</div><p>'+t.desc+'</p>'+
+   '<div class="foot"><div class="price">'+priceHTML(t)+'</div><button class="btn btn-sm">Записаться</button></div></div>';
+  el.querySelector('button').onclick=function(){openTour(t.id)};
+  el.querySelector('.img').onclick=function(){openTour(t.id)};
+  track.appendChild(el);
+});
+
+/* машинка-ползунок */
+var road=$('road'),jeep=$('jeep'),fill=$('roadFill'),pins=$('pins'),hint=$('jeepHint'),tIdx=$('tIdx'),tTotal=$('tTotal'),prevB=$('tPrev'),nextB=$('tNext');
+var dragging=false,grab=0,cur=0;
+function vis(){return [].filter.call(track.children,function(p){return !p.hidden})}
+function maxScroll(){return Math.max(1,track.scrollWidth-track.clientWidth)}
+function noScroll(){return track.scrollWidth-track.clientWidth<4}
+function span(){return Math.max(1,road.clientWidth-jeep.offsetWidth)}
+function offsetOf(i){var v=vis();return Math.min(maxScroll(),v[i].offsetLeft-v[0].offsetLeft)}
+function nearest(){var v=vis(),x=track.scrollLeft,b=0,d=1e9;for(var i=0;i<v.length;i++){var e=Math.abs(offsetOf(i)-x);if(e<d){d=e;b=i}}if(!noScroll()&&x>=maxScroll()-4)b=v.length-1;return b}
+function buildPins(){var v=vis(),w=jeep.offsetWidth/2;pins.innerHTML='';tTotal.textContent=String(v.length).padStart(2,'0');jeep.setAttribute('aria-valuemax',v.length);
+  v.forEach(function(_,i){var p=document.createElement('i'),fr=v.length>1?i/(v.length-1):0;p.style.left='calc('+w+'px + (100% - '+(w*2)+'px) * '+fr+')';pins.appendChild(p)})}
+function paint(){
+  var v=vis();cur=nearest();
+  var pr=noScroll()?(v.length>1?cur/(v.length-1):0):Math.min(1,Math.max(0,track.scrollLeft/maxScroll()));
+  jeep.style.transform='translate3d('+(pr*span())+'px,0,0)';
+  fill.style.width=(pr*100)+'%';
+  tIdx.textContent=String(cur+1).padStart(2,'0');
+  jeep.setAttribute('aria-valuenow',cur+1);
+  [].forEach.call(pins.children,function(p,i){p.classList.toggle('on',v.length>1?i/(v.length-1)<=pr+.001:true)});
+  prevB.disabled=track.scrollLeft<4;nextB.disabled=noScroll()||track.scrollLeft>maxScroll()-4;
+}
+function go(i){var v=vis();i=Math.max(0,Math.min(v.length-1,i));track.scrollTo({left:offsetOf(i),behavior:'smooth'})}
+function seen(){hint.classList.add('off')}
+var raf=0;track.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;paint()});if(!dragging&&track.scrollLeft>20)seen()},{passive:true});
+function setFromX(x){var r=road.getBoundingClientRect();var p=Math.min(1,Math.max(0,(x-r.left-grab)/span()));track.scrollLeft=p*maxScroll()}
+road.addEventListener('pointerdown',function(e){
+  seen();var jr=jeep.getBoundingClientRect();grab=jeep.contains(e.target)?(e.clientX-jr.left):jeep.offsetWidth/2;
+  dragging=true;road.classList.add('dragging');track.classList.add('drag');
+  try{road.setPointerCapture(e.pointerId)}catch(_){}
+  setFromX(e.clientX);paint();e.preventDefault();
+});
+road.addEventListener('pointermove',function(e){if(dragging){setFromX(e.clientX);paint()}});
+function endDrag(){if(!dragging)return;dragging=false;road.classList.remove('dragging');var i=nearest();track.classList.remove('drag');go(i)}
+road.addEventListener('pointerup',endDrag);road.addEventListener('pointercancel',endDrag);road.addEventListener('lostpointercapture',endDrag);
+jeep.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){go(cur+1);seen();e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){go(cur-1);e.preventDefault()}
+  else if(e.key==='Home'){go(0);e.preventDefault()}else if(e.key==='End'){go(vis().length-1);e.preventDefault()}
+});
+prevB.onclick=function(){go(cur-1)};nextB.onclick=function(){seen();go(cur+1)};
+/* перетаскивание карточек мышью */
+(function(){var down=false,sx=0,sl=0,moved=false;
+  track.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;sx=e.clientX;sl=track.scrollLeft});
+  window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;track.classList.add('drag')}if(moved)track.scrollLeft=sl-dx});
+  window.addEventListener('pointerup',function(){if(!down)return;down=false;if(moved){track.classList.remove('drag');go(nearest());seen()}});
+  track.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+})();
+/* фильтры */
+document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){
+  document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===c)});
+  [].forEach.call(track.children,function(p){p.hidden=!(c.dataset.f==='all'||p.dataset.f===c.dataset.f)});
+  track.scrollLeft=0;buildPins();paint();
+}});
+window.addEventListener('resize',function(){buildPins();paint()});window.addEventListener('load',function(){buildPins();paint()});buildPins();paint();
+
+/* окна */
+var lastFocus=null;
+function openM(m){lastFocus=document.activeElement;m.hidden=false;document.documentElement.classList.add('lock');setTimeout(function(){m.querySelector('.x').focus({preventScroll:true})},30)}
+function closeM(m){if(m.hidden)return;m.hidden=true;if(!document.querySelector('.modal:not([hidden])')&&!drawer.classList.contains('open'))document.documentElement.classList.remove('lock');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+document.querySelectorAll('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]'))closeM(m)})});
+window.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.modal').forEach(closeM);if(drawer.classList.contains('open'))menu(false)}});
+
+var modal=$('modal'),curT=null;
+function tourMsg(){
+  var t=curT,d=$('mDate').value,p=$('mPpl').value,own=$('mOwn').checked;
+  var m='Здравствуйте! Хочу поехать на тур «'+t.name+'».';
+  if(d){var a=d.split('-');m+=' Желаемая дата: '+a[2]+'.'+a[1]+'.'}
+  m+=' Нас: '+p+'.';if(own)m+=' Поедем на своей машине.';
+  return m+(d?' Есть места?':' Подскажите ближайшую дату?');
+}
+function updBtn(){$('mBtn').href=wa(tourMsg())}
+['mDate','mPpl','mOwn'].forEach(function(id){$(id).addEventListener('change',updBtn);$(id).addEventListener('input',updBtn)});
+function openTour(id){
+  var t=byId(id);curT=t;
+  $('mImg').src=t.img;$('mImg').alt=t.name;$('mSub').textContent=t.sub;$('mTitle').textContent=t.name;$('mDesc').textContent=t.desc;
+  var pr=$('mProg');pr.innerHTML='';
+  if(t.program){pr.innerHTML='<h4>Программа</h4><ol>'+t.program.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+(t.incl?'<div class="incl">'+t.incl+'</div>':'')}
+  $('mPrice').innerHTML=priceHTML(t,true);
+  var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('mDate').min=d.toISOString().slice(0,10);
+  updBtn();openM(modal);modal.querySelector('.sheet').scrollTop=0;
+}
+
+/* фото во весь экран */
+var lb=$('lb');
+document.querySelectorAll('.mosaic figure').forEach(function(f){f.addEventListener('click',function(){var i=f.querySelector('img');$('lbImg').src=i.src;$('lbImg').alt=i.alt;openM(lb)})});
+
+/* подбор тура */
+var Q=[
+ {q:'Что хочется увидеть?',hint:'Выберите то, что откликается сильнее',o:[
+   ['❄️','Лёд и замёрзшие водопады','ice'],['🏡','Старинное село и его жителей','pop'],['🍯','Попробовать местное','med'],['💧','Пещеру и подземное озеро','konyr']]},
+ {q:'С кем поедете?',hint:'Укажем это в сообщении, чтобы проще подобрать дату',o:[
+   ['🙋','Один или вдвоём','вдвоём'],['👨‍👩‍👧','С семьёй','с семьёй'],['🧑‍🤝‍🧑','С друзьями','с друзьями'],['🏢','С коллегами','с коллегами']]},
+ {q:'Как поедете?',hint:'К любому однодневному туру можно присоединиться на своём авто',o:[
+   ['🚙','С вами, на вашем внедорожнике','с вами'],['🚗','На своей машине','на своей машине']]}
+];
+var qbox=$('qbox'),ans=[];
+function qAnim(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!qbox.animate)return;
+  qbox.querySelectorAll('.qstep>*,.qopt,.qres>*,.qres .row>*').forEach(function(el,i){el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*45,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'backwards'})})}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function qRender(){
+  var s=ans.length,html='<div class="qprog">'+Q.map(function(_,i){return '<i class="'+(i<=s?'on':'')+'"></i>'}).join('')+'<i class="'+(s>=Q.length?'on':'')+'"></i></div>';
+  if(s<Q.length){
+    var q=Q[s];
+    html+='<div class="qstep"><h3>'+q.q+'</h3><div class="hint">'+q.hint+'</div><div class="qopts">'+
+      q.o.map(function(o,i){return '<button class="qopt" data-i="'+i+'"><span class="e">'+o[0]+'</span>'+o[1]+'</button>'}).join('')+'</div>'+
+      (s?'<button class="qback" data-back>← Назад</button>':'')+'</div>';
+    qbox.innerHTML=html;
+    qbox.querySelectorAll('.qopt').forEach(function(b){b.onclick=function(){ans.push(q.o[+b.dataset.i]);qRender()}});
+    qAnim();
+    var bk=qbox.querySelector('[data-back]');if(bk)bk.onclick=function(){ans.pop();qRender()};
+  } else {
+    var pick=ans[0][2],list=pick==='ice'?TOURS.filter(function(t){return t.f==='ice'}):[byId(pick)],t=list[0];
+    var msg='Здравствуйте! Подобрали на сайте тур «'+t.name+'». Едем '+ans[1][2]+(ans[2][2]==='на своей машине'?', на своей машине':'')+'. Подскажите ближайшую дату?';
+    html+='<div class="qres"><img src="'+t.img+'" alt="'+t.name+'"><div><div class="lbl">Вам подойдёт</div><h3>'+t.name+'</h3><p>'+t.desc+'</p>'+
+      (list.length>1?'<p style="margin-top:8px">Похожие маршруты: '+list.slice(1).map(function(x){return x.name}).join(', ')+'.</p>':'')+
+      '<div class="price" style="margin-top:12px;color:#fff">'+priceHTML(t).replace('<small>','<small style="color:#cfe2e8">')+'</div>'+
+      '<div class="row"><a class="btn wa-link" data-msg="'+esc(msg)+'">Записаться в WhatsApp</a><button class="btn btn-ghost" data-more>Подробнее</button></div></div></div>'+
+      '<button class="qback" data-restart>Пройти заново</button>';
+    qbox.innerHTML=html;bindWA(qbox);
+    qbox.querySelector('[data-more]').onclick=function(){openTour(t.id)};
+    qbox.querySelector('[data-restart]').onclick=function(){ans=[];qRender()};
+    qAnim();
+  }
+}
+qRender();
+
+/* аренда */
+$('rentForm').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target;function v(n){var el=f.elements[n];return el?(el.value||'').trim():''}
+  function dt(s){if(!s)return '';var a=s.split('-');return a[2]+'.'+a[1]}
+  var m='Здравствуйте! Хочу арендовать внедорожник ('+v('drv')+').';
+  if(v('from'))m+=' Даты: '+dt(v('from'))+(v('to')?' — '+dt(v('to')):'')+'.';
+  m+=' Человек: '+v('ppl')+'.';
+  if(v('where'))m+=' Куда: '+v('where')+'.';
+  if(v('name'))m+=' Меня зовут '+v('name')+'.';
+  var a=document.createElement('a');a.href=wa(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+});
+
+/* появление и ленивые видео */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+var pend=[];
+function revealCheck(){var H=innerHeight,W=innerWidth;pend=pend.filter(function(el){var r=el.getBoundingClientRect();if(r.top<H*0.92&&r.bottom>0&&r.left<W&&r.right>0){el.classList.add('in');return false}return true})}
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+document.querySelectorAll('.h2.reveal').forEach(function(h){
+  var words=h.textContent.trim().split(/\s+/);h.setAttribute('aria-label',h.textContent.trim());
+  h.innerHTML=words.map(function(w,i){return '<span class="m" aria-hidden="true"><span class="w2" style="transition-delay:'+(i*0.05)+'s">'+w+'</span></span>'}).join(' ');
+  h.classList.add('split');
+});
+document.querySelectorAll('.reveal,.clipr').forEach(function(el){
+  if(!el.classList.contains('h2')){var sib=el.parentElement.children;el.style.transitionDelay=(sib.length>1?([].indexOf.call(sib,el)%4)*0.08:0)+'s'}
+  pend.push(el)});
+/* полоса прогресса, параллакс первого экрана, прятать шапку, бегущий крупный текст */
+var prog=$('progress'),heroV=document.querySelector('.hero video'),heroW=document.querySelector('.hero .wrap'),rows=[].slice.call(document.querySelectorAll('.bl-row')),lastY=window.scrollY,ticking=false;
+function frame(){
+  ticking=false;revealCheck();var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+  if(!RM){
+    if(y<innerHeight*1.2){heroV.style.transform='translate3d(0,'+(y*0.35)+'px,0) scale('+(1+y/innerHeight*0.08)+')';
+      heroW.style.transform='translate3d(0,'+(y*-0.12)+'px,0)';heroW.style.opacity=String(Math.max(0,1-y/(innerHeight*0.75)))}
+    rows.forEach(function(r){var b=r.parentElement.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
+      var t=(innerHeight-b.top)/(innerHeight+b.height);r.style.transform='translate3d('+((+r.dataset.speed>0?-35:-5)+t*30*(+r.dataset.speed))+'%,0,0)'});
+  }
+  if(!drawer.classList.contains('open')){nav.classList.toggle('hide',y>lastY&&y>innerHeight*0.9)}
+  lastY=y;
+}
+function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+window.addEventListener('scroll',req,{passive:true});track.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',req);window.addEventListener('load',req);frame();
+/* счётчики */
+if(!RM)document.querySelectorAll('[data-count]').forEach(function(b){var n=+b.dataset.count,suf=b.dataset.suf||'',t0=null;b.textContent='0'+suf;
+  setTimeout(function(){requestAnimationFrame(function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,4);b.textContent=Math.round(n*e)+suf;if(p<1)requestAnimationFrame(step)})},1100)});
+if(FINE&&!RM){
+  /* магнитные кнопки */
+  document.querySelectorAll('.btn-lg').forEach(function(b){
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transition='transform .25s cubic-bezier(0.23,1,0.32,1),background .25s,box-shadow .25s';
+      b.style.transform='translate3d('+((e.clientX-r.left-r.width/2)*0.22)+'px,'+((e.clientY-r.top-r.height/2)*0.3)+'px,0)'});
+    b.addEventListener('pointerleave',function(){b.style.transition='transform .5s cubic-bezier(0.23,1,0.32,1),background .25s,box-shadow .25s';b.style.transform=''});
+  });
+  /* наклон карточек туров */
+  [].forEach.call(track.children,function(c){
+    c.addEventListener('pointermove',function(e){if(track.classList.contains('drag'))return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform='perspective(900px) rotateX('+((0.5-y)*6)+'deg) rotateY('+((x-0.5)*7)+'deg) translateY(-4px)';
+      var s=c.querySelector('.shine');s.style.setProperty('--mx',(x*100)+'%');s.style.setProperty('--my',(y*100)+'%')});
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+  /* подсветка за курсором в подборе тура */
+  qbox.addEventListener('pointermove',function(e){var r=qbox.getBoundingClientRect();qbox.style.setProperty('--mx',(e.clientX-r.left)+'px');qbox.style.setProperty('--my',(e.clientY-r.top)+'px')});
+}
+var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+  if(e.isIntersecting){if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.2});
+document.querySelectorAll('video[data-src]').forEach(function(v){vio.observe(v)});
+var hv=document.querySelector('.hero-video');
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()})}).observe(hv);
+})();
+</script>
+</body>
+</html>
