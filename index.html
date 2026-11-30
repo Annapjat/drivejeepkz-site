@@ -251,6 +251,20 @@ html.i18n:not(.i18n-ok) body{opacity:0}
 .car-hero h3{font-size:clamp(24px,2.6vw,34px);text-transform:uppercase}
 .car-hero p{font-size:16px;display:block!important;margin-top:10px}
 @media(max-width:760px){.car-hero{grid-template-columns:1fr}.car-hero .pic{min-height:0;aspect-ratio:4/3.2}}
+.car .cost{margin-top:8px;font-weight:800;font-size:16px;color:var(--txt)}
+.car .cost small{font-weight:600;color:var(--muted);font-size:13px}
+.sled{margin-top:16px;display:grid;grid-template-columns:1.2fr 1.3fr auto;gap:clamp(18px,3vw,36px);align-items:center;padding:clamp(22px,3.4vw,36px);border-radius:var(--r);background:var(--navy);color:#fff}
+.sled .kicker{color:var(--acc-l)}
+.sled h3{font-size:clamp(22px,2.4vw,30px);text-transform:uppercase;margin-top:8px}
+.sled p{margin:8px 0 0;color:#cfe2e8;font-size:15px}
+.sled-p{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sled-p div{padding:16px 14px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.sled-p b{display:block;font:700 clamp(20px,2.2vw,26px)/1.1 Oswald,sans-serif;color:var(--acc-l);white-space:nowrap}
+.sled-p span{font-size:13px;color:#cfe2e8}
+.sled .btn{white-space:nowrap}
+@media(max-width:1020px){.sled{grid-template-columns:1fr}.sled .btn{justify-self:start}}
+@media(max-width:420px){.sled-p{grid-template-columns:1fr 1fr}.sled-p div:last-child{grid-column:1/-1}}
+.sled-hint{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--acc-t);text-transform:none;letter-spacing:0}
 .fleet-note{margin:16px 0 0;color:var(--muted);font-size:15px}
 .form-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 50px rgba(19,40,58,.07);min-width:0}
 .form-card h3{font-size:26px;text-transform:uppercase}
@@ -530,11 +544,20 @@ footer a:hover{color:var(--acc-t)}
       <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия."><div class="pic clipr"><img src="img/car-prado.jpg" alt="Toyota Land Cruiser Prado" loading="lazy"></div><div class="b"><span class="type">Внедорожник</span><h3>Toyota Land Cruiser Prado</h3><span class="go">Узнать условия →</span></div></a>
       <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия."><div class="pic clipr"><img src="img/car-rav4.jpg" alt="Toyota RAV4" loading="lazy"></div><div class="b"><span class="type">Кроссовер</span><h3>Toyota RAV4</h3><span class="go">Узнать условия →</span></div></a>
       <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия."><div class="pic clipr"><img src="img/car-camry.jpg" alt="Toyota Camry" loading="lazy"></div><div class="b"><span class="type">Седан</span><h3>Toyota Camry</h3><span class="go">Узнать условия →</span></div></a>
-      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать снегоход Ski-Doo Expedition. Подскажите условия."><div class="pic clipr"><img src="img/car-skidoo.jpg" alt="Снегоход Ski-Doo Expedition" loading="lazy"></div><div class="b"><span class="type">Снегоход</span><h3>Ski-Doo Expedition</h3><span class="go">Узнать условия →</span></div></a>
-      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать снегоход Lynx. Подскажите условия."><div class="pic clipr"><img src="img/car-lynx.jpg" alt="Снегоход Lynx" loading="lazy"></div><div class="b"><span class="type">Снегоход</span><h3>Lynx</h3><span class="go">Узнать условия →</span></div></a>
+      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать снегоход Ski-Doo Expedition. Подскажите условия."><div class="pic clipr"><img src="img/car-skidoo.jpg" alt="Снегоход Ski-Doo Expedition" loading="lazy"></div><div class="b"><span class="type">Снегоход · с гидом</span><h3>Ski-Doo Expedition</h3><span class="cost">от 40 000 ₸ <small>за час</small></span><span class="go">Узнать условия →</span></div></a>
+      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать снегоход Lynx. Подскажите условия."><div class="pic clipr"><img src="img/car-lynx.jpg" alt="Снегоход Lynx" loading="lazy"></div><div class="b"><span class="type">Снегоход · с гидом</span><h3>Lynx</h3><span class="cost">от 40 000 ₸ <small>за час</small></span><span class="go">Узнать условия →</span></div></a>
       <a class="car car-gear reveal wa-link" data-msg="Здравствуйте! Нужен туристический инвентарь в аренду. Подскажите, что есть."><div class="pic"><span class="em" aria-hidden="true">⛺</span></div><div class="b"><span class="type">Снаряжение</span><h3>Туристический инвентарь</h3><p>Подскажем, что есть в наличии под ваш маршрут.</p><span class="go">Спросить →</span></div></a>
     </div>
-    <p class="fleet-note">Цены и условия зависят от срока и сезона — ответим в WhatsApp.</p>
+    <div class="sled reveal">
+      <div class="sled-t"><span class="kicker">Снегоходы</span><h3>Катаемся только с гидом</h3><p>Снегоходы выдаём вместе с гидом. Услуги гида оплачиваются отдельно — одна цена на всю группу, до пяти снегоходов.</p></div>
+      <div class="sled-p">
+        <div><b>40 000 ₸</b><span>1 час</span></div>
+        <div><b>70 000 ₸</b><span>2 часа</span></div>
+        <div><b>140 000 ₸</b><span>весь день</span></div>
+      </div>
+      <a class="btn wa-link" data-msg="Здравствуйте! Хотим покататься на снегоходах с гидом. Подскажите свободные даты и стоимость гида.">Забронировать снегоход</a>
+    </div>
+    <p class="fleet-note">Цены на машины и инвентарь зависят от срока и сезона — ответим в WhatsApp.</p>
     <div class="rent-wrap">
       <div class="rent-pic clipr">
         <video muted loop playsinline preload="none" data-src="video/hero-m.mp4" poster="img/ognevka.jpg" aria-hidden="true"></video>
@@ -550,8 +573,9 @@ footer a:hover{color:var(--acc-t)}
               <label><input type="radio" name="what" value="снегоход"><span>Снегоход</span></label>
               <label><input type="radio" name="what" value="туристический инвентарь"><span>Инвентарь</span></label>
             </div>
+            <small class="sled-hint" id="sledHint" hidden>Снегоходы выдаём только с гидом. Час — 40 000 ₸, 2 часа — 70 000 ₸, день — 140 000 ₸; гид оплачивается отдельно.</small>
           </div>
-          <div class="full lbl-t">Нужен водитель?
+          <div class="full lbl-t" id="drvRow">Нужен водитель?
             <div class="seg">
               <label><input type="radio" name="drv" value="без водителя" checked><span>Без водителя</span></label>
               <label><input type="radio" name="drv" value="с водителем"><span>С водителем</span></label>
@@ -651,7 +675,7 @@ footer a:hover{color:var(--acc-t)}
       <details><summary>Можно поехать на своей машине?</summary><p>Да, ко всем однодневным турам можно присоединиться на своём авто. Условия и стоимость такого участия уточняйте отдельно.</p></details>
       <details><summary>Что входит в стоимость тура?</summary><p>Зависит от тура. Например, в поездку в Поперечное входят трансфер из Усть-Каменогорска и обратно, сопровождение и экскурсионная программа. Точный состав по каждому туру подскажем в WhatsApp.</p></details>
       <details><summary>Можно поехать компанией?</summary><p>Конечно. Выберите поездку и договоритесь с друзьями провести этот день вместе — напишите нам, и мы всё организуем.</p></details>
-      <details><summary>Что можно взять в аренду?</summary><p>Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.</p></details>
+      <details><summary>Что можно взять в аренду?</summary><p>Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы с гидом и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.</p></details>
       <details><summary>Как записаться?</summary><p>Нажмите «Записаться» у нужного тура — откроется WhatsApp с готовым сообщением, и мы подскажем ближайшую дату. Или позвоните: <a href="tel:+77054988889">+7 705 498 88 89</a>.</p></details>
     </div>
   </div>
@@ -797,6 +821,20 @@ en:{
 'Здравствуйте!':'Hello!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Hello! I’d like to know more about DriveJeepKZ tours','Здравствуйте! Подскажите ближайшие даты туров.':'Hello! What are the nearest tour dates?',
 'Здравствуйте! Хочу подарочный сертификат на тур.':'Hello! I’d like a gift certificate for a tour.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Hello! We’d like to go as a group. What are the options?',
 'Здравствуйте! Расскажите про туры по Казахстану.':'Hello! Please tell me about your tours around Kazakhstan.','Здравствуйте! У меня вопрос по туру.':'Hello! I have a question about a tour.','Здравствуйте! Хочу записаться на тур.':'Hello! I’d like to book a tour.',
+"Снегоход · с гидом":"Snowmobile · with a guide",
+"от 40 000 ₸":"from 40 000 ₸",
+"за час":"per hour",
+"Снегоходы":"Snowmobiles",
+"Катаемся только с гидом":"Rides with a guide only",
+"Снегоходы выдаём вместе с гидом. Услуги гида оплачиваются отдельно — одна цена на всю группу, до пяти снегоходов.":"Snowmobiles are rented together with a guide. The guide is paid separately — one price for the whole group of up to five snowmobiles.",
+"1 час":"1 hour",
+"2 часа":"2 hours",
+"весь день":"full day",
+"Забронировать снегоход":"Book a snowmobile",
+"Здравствуйте! Хотим покататься на снегоходах с гидом. Подскажите свободные даты и стоимость гида.":"Hello! We’d like a snowmobile ride with a guide. What dates are available and how much is the guide?",
+"Цены на машины и инвентарь зависят от срока и сезона — ответим в WhatsApp.":"Car and gear prices depend on the rental period and season — we’ll reply on WhatsApp.",
+"Снегоходы выдаём только с гидом. Час — 40 000 ₸, 2 часа — 70 000 ₸, день — 140 000 ₸; гид оплачивается отдельно.":"Snowmobiles come with a guide only. 1 hour — 40 000 ₸, 2 hours — 70 000 ₸, full day — 140 000 ₸; the guide is paid separately.",
+"Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы с гидом и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Cars (two Toyota Land Cruiser Prados, RAV4, Camry), snowmobiles with a guide and camping gear. Fill in the request in the «Car rental» section or message us on WhatsApp — we’ll explain the terms.",
 "Здравствуйте! Хочу арендовать экспедиционный Toyota Land Cruiser Prado. Подскажите условия.":"Hello! I’d like to rent the expedition-ready Toyota Land Cruiser Prado. What are the terms?",
 "Экспедиционный Toyota Land Cruiser Prado в горах":"Expedition-ready Toyota Land Cruiser Prado in the mountains",
 "Экспедиционный внедорожник":"Expedition SUV",
@@ -824,7 +862,7 @@ en:{
 "снегоход":"a snowmobile",
 "туристический инвентарь":"camping gear",
 "Что можно взять в аренду?":"What can I rent?",
-"Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Cars (two Toyota Land Cruiser Prados, RAV4, Camry), snowmobiles and camping gear. Fill in the request in the «Car rental» section or message us on WhatsApp — we’ll explain the terms.",
+"Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы с гидом и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Cars (two Toyota Land Cruiser Prados, RAV4, Camry), snowmobiles and camping gear. Fill in the request in the «Car rental» section or message us on WhatsApp — we’ll explain the terms.",
 "Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия.":"Hello! I’d like to rent the Toyota Land Cruiser Prado. What are the terms?",
 "Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия.":"Hello! I’d like to rent the Toyota RAV4. What are the terms?",
 "Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия.":"Hello! I’d like to rent the Toyota Camry. What are the terms?",
@@ -915,6 +953,20 @@ kk:{
 'Здравствуйте!':'Сәлеметсіз бе!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Сәлеметсіз бе! DriveJeepKZ турлары туралы білгім келеді','Здравствуйте! Подскажите ближайшие даты туров.':'Сәлеметсіз бе! Турлардың ең жақын күндерін айтып жібересіз бе?',
 'Здравствуйте! Хочу подарочный сертификат на тур.':'Сәлеметсіз бе! Турға сыйлық сертификатын алғым келеді.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Сәлеметсіз бе! Достармен бірге барғымыз келеді. Қандай нұсқалар бар?',
 'Здравствуйте! Расскажите про туры по Казахстану.':'Сәлеметсіз бе! Қазақстан бойынша турларыңыз туралы айтып беріңізші.','Здравствуйте! У меня вопрос по туру.':'Сәлеметсіз бе! Тур бойынша сұрағым бар.','Здравствуйте! Хочу записаться на тур.':'Сәлеметсіз бе! Турға жазылғым келеді.',
+"Снегоход · с гидом":"Снегоход · гидпен",
+"от 40 000 ₸":"40 000 ₸ бастап",
+"за час":"сағатына",
+"Снегоходы":"Снегоходтар",
+"Катаемся только с гидом":"Тек гидпен серуендейміз",
+"Снегоходы выдаём вместе с гидом. Услуги гида оплачиваются отдельно — одна цена на всю группу, до пяти снегоходов.":"Снегоходтарды гидпен бірге береміз. Гид қызметі бөлек төленеді — бесеуге дейінгі снегоходтан тұратын бүкіл топқа бір баға.",
+"1 час":"1 сағат",
+"2 часа":"2 сағат",
+"весь день":"күні бойы",
+"Забронировать снегоход":"Снегоход брондау",
+"Здравствуйте! Хотим покататься на снегоходах с гидом. Подскажите свободные даты и стоимость гида.":"Сәлеметсіз бе! Гидпен снегоходта серуендегіміз келеді. Бос күндер мен гид бағасын айтып жібересіз бе?",
+"Цены на машины и инвентарь зависят от срока и сезона — ответим в WhatsApp.":"Көлік пен жабдық бағасы мерзім мен маусымға байланысты — WhatsApp-та жауап береміз.",
+"Снегоходы выдаём только с гидом. Час — 40 000 ₸, 2 часа — 70 000 ₸, день — 140 000 ₸; гид оплачивается отдельно.":"Снегоходтарды тек гидпен береміз. 1 сағат — 40 000 ₸, 2 сағат — 70 000 ₸, күні бойы — 140 000 ₸; гид бөлек төленеді.",
+"Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы с гидом и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Көліктер (екі Toyota Land Cruiser Prado, RAV4, Camry), гидпен снегоходтар және туристік жабдық. «Көлік жалдау» бөлімінде өтінім толтырыңыз немесе WhatsApp-қа жазыңыз — шарттарын айтамыз.",
 "Здравствуйте! Хочу арендовать экспедиционный Toyota Land Cruiser Prado. Подскажите условия.":"Сәлеметсіз бе! Экспедицияға дайындалған Toyota Land Cruiser Prado жалға алғым келеді. Шарттарын айтып жібересіз бе?",
 "Экспедиционный Toyota Land Cruiser Prado в горах":"Таудағы экспедициялық Toyota Land Cruiser Prado",
 "Экспедиционный внедорожник":"Экспедициялық джип",
@@ -942,7 +994,7 @@ kk:{
 "снегоход":"снегоход",
 "туристический инвентарь":"туристік жабдық",
 "Что можно взять в аренду?":"Не жалға алуға болады?",
-"Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Көліктер (екі Toyota Land Cruiser Prado, RAV4, Camry), снегоходтар және туристік жабдық. «Көлік жалдау» бөлімінде өтінім толтырыңыз немесе WhatsApp-қа жазыңыз — шарттарын айтамыз.",
+"Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы с гидом и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Көліктер (екі Toyota Land Cruiser Prado, RAV4, Camry), снегоходтар және туристік жабдық. «Көлік жалдау» бөлімінде өтінім толтырыңыз немесе WhatsApp-қа жазыңыз — шарттарын айтамыз.",
 "Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия.":"Сәлеметсіз бе! Toyota Land Cruiser Prado жалға алғым келеді. Шарттарын айтып жібересіз бе?",
 "Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия.":"Сәлеметсіз бе! Toyota RAV4 жалға алғым келеді. Шарттарын айтып жібересіз бе?",
 "Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия.":"Сәлеметсіз бе! Toyota Camry жалға алғым келеді. Шарттарын айтып жібересіз бе?",
@@ -960,13 +1012,13 @@ function tr(s){if(L==='ru'||s==null)return s;var v=I18N[L][norm(s)];return v!=nu
 var MSG={
  ru:{tour:function(n,d,p,own){return 'Здравствуйте! Хочу поехать на тур «'+n+'».'+(d?' Желаемая дата: '+d+'.':'')+' Нас: '+p+'.'+(own?' Поедем на своей машине.':'')+(d?' Есть места?':' Подскажите ближайшую дату?')},
      quiz:function(n,w,own){return 'Здравствуйте! Подобрали на сайте тур «'+n+'». Едем '+['вдвоём','с семьёй','с друзьями','с коллегами'][w]+(own?', на своей машине':'')+'. Подскажите ближайшую дату?'},
-     rent:{hi:function(w){return 'Здравствуйте! Хочу арендовать '+w},dates:'Даты',ppl:'Человек',where:'Куда',name:'Меня зовут '}},
+     rent:{guide:'с гидом',hi:function(w){return 'Здравствуйте! Хочу арендовать '+w},dates:'Даты',ppl:'Человек',where:'Куда',name:'Меня зовут '}},
  en:{tour:function(n,d,p,own){return 'Hello! I’d like to go on the «'+n+'» tour.'+(d?' Preferred date: '+d+'.':'')+' Number of people: '+p+'.'+(own?' We’ll come in our own car.':'')+(d?' Are there places available?':' When is the nearest date?')},
      quiz:function(n,w,own){return 'Hello! I picked the «'+n+'» tour on your website. We’re going '+['as a couple','with family','with friends','with colleagues'][w]+(own?', in our own car':'')+'. When is the nearest date?'},
-     rent:{hi:function(w){return 'Hello! I’d like to rent '+w},dates:'Dates',ppl:'People',where:'Destination',name:'My name is '}},
+     rent:{guide:'with a guide',hi:function(w){return 'Hello! I’d like to rent '+w},dates:'Dates',ppl:'People',where:'Destination',name:'My name is '}},
  kk:{tour:function(n,d,p,own){return 'Сәлеметсіз бе! «'+n+'» турына барғым келеді.'+(d?' Қалаған күн: '+d+'.':'')+' Адам саны: '+p+'.'+(own?' Өз көлігімізбен барамыз.':'')+(d?' Орын бар ма?':' Ең жақын күнін айтып жібересіз бе?')},
      quiz:function(n,w,own){return 'Сәлеметсіз бе! Сайттан «'+n+'» турын таңдадық. '+['Екеуміз','Отбасымызбен','Достарымызбен','Әріптестерімізбен'][w]+' барамыз'+(own?', өз көлігімізбен':'')+'. Ең жақын күнін айтып жібересіз бе?'},
-     rent:{hi:function(w){return 'Сәлеметсіз бе! '+w.charAt(0).toUpperCase()+w.slice(1)+' жалға алғым келеді'},dates:'Күндері',ppl:'Адам саны',where:'Бағыты',name:'Менің атым '}}
+     rent:{guide:'гидпен',hi:function(w){return 'Сәлеметсіз бе! '+w.charAt(0).toUpperCase()+w.slice(1)+' жалға алғым келеді'},dates:'Күндері',ppl:'Адам саны',where:'Бағыты',name:'Менің атым '}}
 }[L];
 /* перевод страницы */
 var CODE={ru:'РУС',kk:'ҚАЗ',en:'ENG'};
@@ -1177,10 +1229,11 @@ function qRender(){
 qRender();
 
 /* аренда */
+(function(){var f=$('rentForm'),ws=f.querySelectorAll('[name=what]');function upd(){var w=f.elements.what.value;$('drvRow').hidden=w!==ws[0].value;$('sledHint').hidden=w!==ws[1].value}ws.forEach(function(r){r.addEventListener('change',upd)});upd()})();
 $('rentForm').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;function v(n){var el=f.elements[n];return el?(el.value||'').trim():''}
   function dt(s){if(!s)return '';var a=s.split('-');return a[2]+'.'+a[1]}
-  var R=MSG.rent,m=R.hi(v('what'))+(v('what')===f.querySelector('[name=what]').value?' ('+v('drv')+')':'')+'.';
+  var ws=f.querySelectorAll('[name=what]'),R=MSG.rent,m=R.hi(v('what'))+(v('what')===ws[0].value?' ('+v('drv')+')':v('what')===ws[1].value?' ('+R.guide+')':'')+'.';
   if(v('from'))m+=' '+R.dates+': '+dt(v('from'))+(v('to')?' — '+dt(v('to')):'')+'.';
   m+=' '+R.ppl+': '+v('ppl')+'.';
   if(v('where'))m+=' '+R.where+': '+v('where')+'.';
