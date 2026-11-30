@@ -244,6 +244,13 @@ html.i18n:not(.i18n-ok) body{opacity:0}
 .car p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .car .go{margin-top:auto;padding-top:12px;color:var(--acc-t);font-weight:800;font-size:14px}
 @media(max-width:520px){.car h3{font-size:17px}.car .b{padding:12px 14px 14px}.car p{display:none}}
+.car-hero{grid-column:1/-1;display:grid;grid-template-columns:1.6fr 1fr}
+.car-hero .pic{aspect-ratio:auto;min-height:340px}
+.car-hero .pic img{position:absolute;inset:0;object-position:50% 72%}
+.car-hero .b{padding:clamp(20px,3vw,36px);justify-content:center}
+.car-hero h3{font-size:clamp(24px,2.6vw,34px);text-transform:uppercase}
+.car-hero p{font-size:16px;display:block!important;margin-top:10px}
+@media(max-width:760px){.car-hero{grid-template-columns:1fr}.car-hero .pic{min-height:0;aspect-ratio:4/3.2}}
 .fleet-note{margin:16px 0 0;color:var(--muted);font-size:15px}
 .form-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 50px rgba(19,40,58,.07);min-width:0}
 .form-card h3{font-size:26px;text-transform:uppercase}
@@ -519,6 +526,7 @@ footer a:hover{color:var(--acc-t)}
     <h2 class="h2 reveal">Машины и снегоходы для своей поездки</h2>
     <p class="lead">Хотите поехать своим маршрутом и в своём темпе? Возьмите машину, снегоход или туристическое снаряжение. Напишите, куда и когда собираетесь, — расскажем условия.</p>
     <div class="fleet">
+      <a class="car car-hero reveal wa-link" data-msg="Здравствуйте! Хочу арендовать экспедиционный Toyota Land Cruiser Prado. Подскажите условия."><div class="pic clipr"><img src="img/car-prado-exp.jpg" alt="Экспедиционный Toyota Land Cruiser Prado в горах" loading="lazy"></div><div class="b"><span class="type">Экспедиционный внедорожник</span><h3>Toyota Land Cruiser Prado</h3><p>Подготовлен для бездорожья: шноркель, бокс на крыше, маркиза, силовой бампер с фарами, внедорожная резина.</p><span class="go">Узнать условия →</span></div></a>
       <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия."><div class="pic clipr"><img src="img/car-prado.jpg" alt="Toyota Land Cruiser Prado" loading="lazy"></div><div class="b"><span class="type">Внедорожник</span><h3>Toyota Land Cruiser Prado</h3><span class="go">Узнать условия →</span></div></a>
       <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия."><div class="pic clipr"><img src="img/car-rav4.jpg" alt="Toyota RAV4" loading="lazy"></div><div class="b"><span class="type">Кроссовер</span><h3>Toyota RAV4</h3><span class="go">Узнать условия →</span></div></a>
       <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия."><div class="pic clipr"><img src="img/car-camry.jpg" alt="Toyota Camry" loading="lazy"></div><div class="b"><span class="type">Седан</span><h3>Toyota Camry</h3><span class="go">Узнать условия →</span></div></a>
@@ -643,7 +651,7 @@ footer a:hover{color:var(--acc-t)}
       <details><summary>Можно поехать на своей машине?</summary><p>Да, ко всем однодневным турам можно присоединиться на своём авто. Условия и стоимость такого участия уточняйте отдельно.</p></details>
       <details><summary>Что входит в стоимость тура?</summary><p>Зависит от тура. Например, в поездку в Поперечное входят трансфер из Усть-Каменогорска и обратно, сопровождение и экскурсионная программа. Точный состав по каждому туру подскажем в WhatsApp.</p></details>
       <details><summary>Можно поехать компанией?</summary><p>Конечно. Выберите поездку и договоритесь с друзьями провести этот день вместе — напишите нам, и мы всё организуем.</p></details>
-      <details><summary>Что можно взять в аренду?</summary><p>Машины (Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.</p></details>
+      <details><summary>Что можно взять в аренду?</summary><p>Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.</p></details>
       <details><summary>Как записаться?</summary><p>Нажмите «Записаться» у нужного тура — откроется WhatsApp с готовым сообщением, и мы подскажем ближайшую дату. Или позвоните: <a href="tel:+77054988889">+7 705 498 88 89</a>.</p></details>
     </div>
   </div>
@@ -789,6 +797,10 @@ en:{
 'Здравствуйте!':'Hello!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Hello! I’d like to know more about DriveJeepKZ tours','Здравствуйте! Подскажите ближайшие даты туров.':'Hello! What are the nearest tour dates?',
 'Здравствуйте! Хочу подарочный сертификат на тур.':'Hello! I’d like a gift certificate for a tour.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Hello! We’d like to go as a group. What are the options?',
 'Здравствуйте! Расскажите про туры по Казахстану.':'Hello! Please tell me about your tours around Kazakhstan.','Здравствуйте! У меня вопрос по туру.':'Hello! I have a question about a tour.','Здравствуйте! Хочу записаться на тур.':'Hello! I’d like to book a tour.',
+"Здравствуйте! Хочу арендовать экспедиционный Toyota Land Cruiser Prado. Подскажите условия.":"Hello! I’d like to rent the expedition-ready Toyota Land Cruiser Prado. What are the terms?",
+"Экспедиционный Toyota Land Cruiser Prado в горах":"Expedition-ready Toyota Land Cruiser Prado in the mountains",
+"Экспедиционный внедорожник":"Expedition SUV",
+"Подготовлен для бездорожья: шноркель, бокс на крыше, маркиза, силовой бампер с фарами, внедорожная резина.":"Built for off-road: snorkel, roof box, awning, heavy-duty bumper with lights, off-road tyres.",
 "Однодневные джип-туры из Усть-Каменогорска: ледяные гроты, замёрзшие водопады, пещера с бирюзовым подземным озером и старинные сёла. А если хотите поехать сами — возьмите в аренду машину или снегоход.":"One-day jeep tours from Ust-Kamenogorsk: ice grottoes, frozen waterfalls, a cave with a turquoise underground lake and old villages. Prefer to go on your own? Rent a car or a snowmobile.",
 "Аренда машин и снегоходов":"Car & snowmobile rental",
 "Машины и снегоходы для своей поездки":"Cars and snowmobiles for your own trip",
@@ -812,7 +824,7 @@ en:{
 "снегоход":"a snowmobile",
 "туристический инвентарь":"camping gear",
 "Что можно взять в аренду?":"What can I rent?",
-"Машины (Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Cars (Toyota Land Cruiser Prado, RAV4, Camry), snowmobiles and camping gear. Fill in the request in the «Car rental» section or message us on WhatsApp — we’ll explain the terms.",
+"Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Cars (two Toyota Land Cruiser Prados, RAV4, Camry), snowmobiles and camping gear. Fill in the request in the «Car rental» section or message us on WhatsApp — we’ll explain the terms.",
 "Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия.":"Hello! I’d like to rent the Toyota Land Cruiser Prado. What are the terms?",
 "Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия.":"Hello! I’d like to rent the Toyota RAV4. What are the terms?",
 "Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия.":"Hello! I’d like to rent the Toyota Camry. What are the terms?",
@@ -903,6 +915,10 @@ kk:{
 'Здравствуйте!':'Сәлеметсіз бе!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Сәлеметсіз бе! DriveJeepKZ турлары туралы білгім келеді','Здравствуйте! Подскажите ближайшие даты туров.':'Сәлеметсіз бе! Турлардың ең жақын күндерін айтып жібересіз бе?',
 'Здравствуйте! Хочу подарочный сертификат на тур.':'Сәлеметсіз бе! Турға сыйлық сертификатын алғым келеді.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Сәлеметсіз бе! Достармен бірге барғымыз келеді. Қандай нұсқалар бар?',
 'Здравствуйте! Расскажите про туры по Казахстану.':'Сәлеметсіз бе! Қазақстан бойынша турларыңыз туралы айтып беріңізші.','Здравствуйте! У меня вопрос по туру.':'Сәлеметсіз бе! Тур бойынша сұрағым бар.','Здравствуйте! Хочу записаться на тур.':'Сәлеметсіз бе! Турға жазылғым келеді.',
+"Здравствуйте! Хочу арендовать экспедиционный Toyota Land Cruiser Prado. Подскажите условия.":"Сәлеметсіз бе! Экспедицияға дайындалған Toyota Land Cruiser Prado жалға алғым келеді. Шарттарын айтып жібересіз бе?",
+"Экспедиционный Toyota Land Cruiser Prado в горах":"Таудағы экспедициялық Toyota Land Cruiser Prado",
+"Экспедиционный внедорожник":"Экспедициялық джип",
+"Подготовлен для бездорожья: шноркель, бокс на крыше, маркиза, силовой бампер с фарами, внедорожная резина.":"Жолсыз жерге дайындалған: шноркель, төбедегі бокс, маркиза, шамдары бар күшейтілген бампер, жол талғамайтын дөңгелектер.",
 "Однодневные джип-туры из Усть-Каменогорска: ледяные гроты, замёрзшие водопады, пещера с бирюзовым подземным озером и старинные сёла. А если хотите поехать сами — возьмите в аренду машину или снегоход.":"Өскеменнен бір күндік джип-турлар: мұзды үңгірлер, қатып қалған сарқырамалар, көгілдір жерасты көлі бар үңгір және көне ауылдар. Өзіңіз барғыңыз келсе — көлік немесе снегоход жалға алыңыз.",
 "Аренда машин и снегоходов":"Көлік пен снегоход жалдау",
 "Машины и снегоходы для своей поездки":"Өз сапарыңызға көлік пен снегоход",
@@ -926,7 +942,7 @@ kk:{
 "снегоход":"снегоход",
 "туристический инвентарь":"туристік жабдық",
 "Что можно взять в аренду?":"Не жалға алуға болады?",
-"Машины (Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Көліктер (Toyota Land Cruiser Prado, RAV4, Camry), снегоходтар және туристік жабдық. «Көлік жалдау» бөлімінде өтінім толтырыңыз немесе WhatsApp-қа жазыңыз — шарттарын айтамыз.",
+"Машины (два Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Көліктер (екі Toyota Land Cruiser Prado, RAV4, Camry), снегоходтар және туристік жабдық. «Көлік жалдау» бөлімінде өтінім толтырыңыз немесе WhatsApp-қа жазыңыз — шарттарын айтамыз.",
 "Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия.":"Сәлеметсіз бе! Toyota Land Cruiser Prado жалға алғым келеді. Шарттарын айтып жібересіз бе?",
 "Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия.":"Сәлеметсіз бе! Toyota RAV4 жалға алғым келеді. Шарттарын айтып жібересіз бе?",
 "Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия.":"Сәлеметсіз бе! Toyota Camry жалға алғым келеді. Шарттарын айтып жібересіз бе?",
