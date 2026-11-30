@@ -230,6 +230,21 @@ html.i18n:not(.i18n-ok) body{opacity:0}
 .rent-pic .cap{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;color:#fff}
 .rent-pic .cap b{display:block;font:700 clamp(24px,3vw,34px)/1.1 Oswald,sans-serif;text-transform:uppercase}
 .rent-pic .cap span{font-size:15px;color:#e3eef2}
+.fleet{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media(max-width:900px){.fleet{grid-template-columns:repeat(2,1fr);gap:12px}}
+.car{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0;transition:border-color .3s,transform .35s var(--ease),box-shadow .35s var(--ease)}
+@media(hover:hover) and (pointer:fine){.car:hover{border-color:var(--acc-t);transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(13,30,45,.35)}}
+.car .pic{position:relative;aspect-ratio:4/3.4;overflow:hidden;background:var(--bg2);max-width:100%}
+.car .pic img{width:100%;height:100%;object-fit:cover}
+.car-gear .pic{display:grid;place-items:center;background:linear-gradient(150deg,var(--navy),var(--acc-t))}
+.car-gear .em{font-size:64px}
+.car .b{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.car .type{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-t)}
+.car h3{font-size:20px;margin:6px 0 0}
+.car p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.car .go{margin-top:auto;padding-top:12px;color:var(--acc-t);font-weight:800;font-size:14px}
+@media(max-width:520px){.car h3{font-size:17px}.car .b{padding:12px 14px 14px}.car p{display:none}}
+.fleet-note{margin:16px 0 0;color:var(--muted);font-size:15px}
 .form-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 50px rgba(19,40,58,.07);min-width:0}
 .form-card h3{font-size:26px;text-transform:uppercase}
 .form-card .note{margin:8px 0 22px}
@@ -426,7 +441,7 @@ footer a:hover{color:var(--acc-t)}
   <div class="wrap">
     <span class="badge">🏆 Лучший туроператор ВКО 2026</span>
     <h1 id="h1"><span class="m"><span class="w">Алтай</span></span> <span class="m"><span class="w">и</span></span> <span class="m"><span class="w">ВКО</span></span> <em><span class="m"><span class="w">за</span></span> <span class="m"><span class="w">один</span></span> <span class="m"><span class="w">день</span></span></em></h1>
-    <p>Однодневные джип-туры из Усть-Каменогорска: ледяные гроты, замёрзшие водопады, пещера с бирюзовым подземным озером и старинные сёла. А если хотите поехать сами — возьмите внедорожник в аренду.</p>
+    <p>Однодневные джип-туры из Усть-Каменогорска: ледяные гроты, замёрзшие водопады, пещера с бирюзовым подземным озером и старинные сёла. А если хотите поехать сами — возьмите в аренду машину или снегоход.</p>
     <div class="ctas">
       <a class="btn btn-lg" href="#tours">Выбрать тур</a>
       <a class="btn btn-lg btn-ghost" href="#rent">Арендовать авто</a>
@@ -440,7 +455,7 @@ footer a:hover{color:var(--acc-t)}
   <span class="scroll-cue" aria-hidden="true"></span>
 </section>
 
-<div class="marquee" aria-hidden="true"><div>Ледяной грот ✦ Хрустальный обрыв ✦ Огнёвский водопад ✦ Село Поперечное ✦ Медовая марка ✦ Коныр-Аулие ✦ Аренда внедорожников ✦ Ледяной грот ✦ Хрустальный обрыв ✦ Огнёвский водопад ✦ Село Поперечное ✦ Медовая марка ✦ Коныр-Аулие ✦ Аренда внедорожников ✦&nbsp;</div></div>
+<div class="marquee" aria-hidden="true"><div>Ледяной грот ✦ Хрустальный обрыв ✦ Огнёвский водопад ✦ Село Поперечное ✦ Медовая марка ✦ Коныр-Аулие ✦ Аренда машин и снегоходов ✦ Ледяной грот ✦ Хрустальный обрыв ✦ Огнёвский водопад ✦ Село Поперечное ✦ Медовая марка ✦ Коныр-Аулие ✦ Аренда машин и снегоходов ✦&nbsp;</div></div>
 
 <section id="why">
   <div class="wrap">
@@ -500,9 +515,18 @@ footer a:hover{color:var(--acc-t)}
 
 <section id="rent">
   <div class="wrap">
-    <span class="kicker">Новое · Аренда авто</span>
-    <h2 class="h2 reveal">Внедорожник для своей поездки</h2>
-    <p class="lead">Хотите поехать своим маршрутом и в своём темпе? Напишите, куда и когда собираетесь, — подберём машину и расскажем условия.</p>
+    <span class="kicker">Аренда</span>
+    <h2 class="h2 reveal">Машины и снегоходы для своей поездки</h2>
+    <p class="lead">Хотите поехать своим маршрутом и в своём темпе? Возьмите машину, снегоход или туристическое снаряжение. Напишите, куда и когда собираетесь, — расскажем условия.</p>
+    <div class="fleet">
+      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия."><div class="pic clipr"><img src="img/car-prado.jpg" alt="Toyota Land Cruiser Prado" loading="lazy"></div><div class="b"><span class="type">Внедорожник</span><h3>Toyota Land Cruiser Prado</h3><span class="go">Узнать условия →</span></div></a>
+      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия."><div class="pic clipr"><img src="img/car-rav4.jpg" alt="Toyota RAV4" loading="lazy"></div><div class="b"><span class="type">Кроссовер</span><h3>Toyota RAV4</h3><span class="go">Узнать условия →</span></div></a>
+      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия."><div class="pic clipr"><img src="img/car-camry.jpg" alt="Toyota Camry" loading="lazy"></div><div class="b"><span class="type">Седан</span><h3>Toyota Camry</h3><span class="go">Узнать условия →</span></div></a>
+      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать снегоход Ski-Doo Expedition. Подскажите условия."><div class="pic clipr"><img src="img/car-skidoo.jpg" alt="Снегоход Ski-Doo Expedition" loading="lazy"></div><div class="b"><span class="type">Снегоход</span><h3>Ski-Doo Expedition</h3><span class="go">Узнать условия →</span></div></a>
+      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать снегоход Lynx. Подскажите условия."><div class="pic clipr"><img src="img/car-lynx.jpg" alt="Снегоход Lynx" loading="lazy"></div><div class="b"><span class="type">Снегоход</span><h3>Lynx</h3><span class="go">Узнать условия →</span></div></a>
+      <a class="car car-gear reveal wa-link" data-msg="Здравствуйте! Нужен туристический инвентарь в аренду. Подскажите, что есть."><div class="pic"><span class="em" aria-hidden="true">⛺</span></div><div class="b"><span class="type">Снаряжение</span><h3>Туристический инвентарь</h3><p>Подскажем, что есть в наличии под ваш маршрут.</p><span class="go">Спросить →</span></div></a>
+    </div>
+    <p class="fleet-note">Цены и условия зависят от срока и сезона — ответим в WhatsApp.</p>
     <div class="rent-wrap">
       <div class="rent-pic clipr">
         <video muted loop playsinline preload="none" data-src="video/hero-m.mp4" poster="img/ognevka.jpg" aria-hidden="true"></video>
@@ -512,6 +536,13 @@ footer a:hover{color:var(--acc-t)}
         <h3>Заявка на аренду</h3>
         <p class="note">Заполните, что знаете, и нажмите кнопку — откроется WhatsApp с готовым сообщением.</p>
         <form class="form" id="rentForm" novalidate>
+          <div class="full lbl-t">Что арендуете?
+            <div class="seg">
+              <label><input type="radio" name="what" value="машину" checked><span>Машину</span></label>
+              <label><input type="radio" name="what" value="снегоход"><span>Снегоход</span></label>
+              <label><input type="radio" name="what" value="туристический инвентарь"><span>Инвентарь</span></label>
+            </div>
+          </div>
           <div class="full lbl-t">Нужен водитель?
             <div class="seg">
               <label><input type="radio" name="drv" value="без водителя" checked><span>Без водителя</span></label>
@@ -612,7 +643,7 @@ footer a:hover{color:var(--acc-t)}
       <details><summary>Можно поехать на своей машине?</summary><p>Да, ко всем однодневным турам можно присоединиться на своём авто. Условия и стоимость такого участия уточняйте отдельно.</p></details>
       <details><summary>Что входит в стоимость тура?</summary><p>Зависит от тура. Например, в поездку в Поперечное входят трансфер из Усть-Каменогорска и обратно, сопровождение и экскурсионная программа. Точный состав по каждому туру подскажем в WhatsApp.</p></details>
       <details><summary>Можно поехать компанией?</summary><p>Конечно. Выберите поездку и договоритесь с друзьями провести этот день вместе — напишите нам, и мы всё организуем.</p></details>
-      <details><summary>Как арендовать внедорожник?</summary><p>Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях и подберём машину под вашу поездку.</p></details>
+      <details><summary>Что можно взять в аренду?</summary><p>Машины (Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.</p></details>
       <details><summary>Как записаться?</summary><p>Нажмите «Записаться» у нужного тура — откроется WhatsApp с готовым сообщением, и мы подскажем ближайшую дату. Или позвоните: <a href="tel:+77054988889">+7 705 498 88 89</a>.</p></details>
     </div>
   </div>
@@ -757,7 +788,37 @@ en:{
 'С вами, на вашем внедорожнике':'With you, in your SUV','На своей машине':'In my own car',
 'Здравствуйте!':'Hello!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Hello! I’d like to know more about DriveJeepKZ tours','Здравствуйте! Подскажите ближайшие даты туров.':'Hello! What are the nearest tour dates?',
 'Здравствуйте! Хочу подарочный сертификат на тур.':'Hello! I’d like a gift certificate for a tour.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Hello! We’d like to go as a group. What are the options?',
-'Здравствуйте! Расскажите про туры по Казахстану.':'Hello! Please tell me about your tours around Kazakhstan.','Здравствуйте! У меня вопрос по туру.':'Hello! I have a question about a tour.','Здравствуйте! Хочу записаться на тур.':'Hello! I’d like to book a tour.'
+'Здравствуйте! Расскажите про туры по Казахстану.':'Hello! Please tell me about your tours around Kazakhstan.','Здравствуйте! У меня вопрос по туру.':'Hello! I have a question about a tour.','Здравствуйте! Хочу записаться на тур.':'Hello! I’d like to book a tour.',
+"Однодневные джип-туры из Усть-Каменогорска: ледяные гроты, замёрзшие водопады, пещера с бирюзовым подземным озером и старинные сёла. А если хотите поехать сами — возьмите в аренду машину или снегоход.":"One-day jeep tours from Ust-Kamenogorsk: ice grottoes, frozen waterfalls, a cave with a turquoise underground lake and old villages. Prefer to go on your own? Rent a car or a snowmobile.",
+"Аренда машин и снегоходов":"Car & snowmobile rental",
+"Машины и снегоходы для своей поездки":"Cars and snowmobiles for your own trip",
+"Хотите поехать своим маршрутом и в своём темпе? Возьмите машину, снегоход или туристическое снаряжение. Напишите, куда и когда собираетесь, — расскажем условия.":"Want to follow your own route at your own pace? Rent a car, a snowmobile or camping gear. Tell us where and when you’re going — we’ll explain the terms.",
+"Внедорожник":"SUV",
+"Кроссовер":"Crossover",
+"Седан":"Sedan",
+"Снегоход":"Snowmobile",
+"Снаряжение":"Gear",
+"Узнать условия →":"Ask about terms →",
+"Спросить →":"Ask →",
+"Туристический инвентарь":"Camping gear",
+"Подскажем, что есть в наличии под ваш маршрут.":"We’ll tell you what’s available for your route.",
+"Снегоход Ski-Doo Expedition":"Ski-Doo Expedition snowmobile",
+"Снегоход Lynx":"Lynx snowmobile",
+"Цены и условия зависят от срока и сезона — ответим в WhatsApp.":"Prices and terms depend on the rental period and season — we’ll reply on WhatsApp.",
+"Что арендуете?":"What do you need?",
+"Машину":"Car",
+"Инвентарь":"Gear",
+"машину":"a car",
+"снегоход":"a snowmobile",
+"туристический инвентарь":"camping gear",
+"Что можно взять в аренду?":"What can I rent?",
+"Машины (Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Cars (Toyota Land Cruiser Prado, RAV4, Camry), snowmobiles and camping gear. Fill in the request in the «Car rental» section or message us on WhatsApp — we’ll explain the terms.",
+"Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия.":"Hello! I’d like to rent the Toyota Land Cruiser Prado. What are the terms?",
+"Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия.":"Hello! I’d like to rent the Toyota RAV4. What are the terms?",
+"Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия.":"Hello! I’d like to rent the Toyota Camry. What are the terms?",
+"Здравствуйте! Хочу арендовать снегоход Ski-Doo Expedition. Подскажите условия.":"Hello! I’d like to rent the Ski-Doo Expedition snowmobile. What are the terms?",
+"Здравствуйте! Хочу арендовать снегоход Lynx. Подскажите условия.":"Hello! I’d like to rent the Lynx snowmobile. What are the terms?",
+"Здравствуйте! Нужен туристический инвентарь в аренду. Подскажите, что есть.":"Hello! I’d like to rent camping gear. What do you have?"
 },
 kk:{
 '@title':'DriveJeepKZ — джип-турлар және көлік жалдау, Өскемен',
@@ -841,7 +902,37 @@ kk:{
 'С вами, на вашем внедорожнике':'Сіздермен, сіздердің джиппен','На своей машине':'Өз көлігіммен',
 'Здравствуйте!':'Сәлеметсіз бе!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Сәлеметсіз бе! DriveJeepKZ турлары туралы білгім келеді','Здравствуйте! Подскажите ближайшие даты туров.':'Сәлеметсіз бе! Турлардың ең жақын күндерін айтып жібересіз бе?',
 'Здравствуйте! Хочу подарочный сертификат на тур.':'Сәлеметсіз бе! Турға сыйлық сертификатын алғым келеді.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Сәлеметсіз бе! Достармен бірге барғымыз келеді. Қандай нұсқалар бар?',
-'Здравствуйте! Расскажите про туры по Казахстану.':'Сәлеметсіз бе! Қазақстан бойынша турларыңыз туралы айтып беріңізші.','Здравствуйте! У меня вопрос по туру.':'Сәлеметсіз бе! Тур бойынша сұрағым бар.','Здравствуйте! Хочу записаться на тур.':'Сәлеметсіз бе! Турға жазылғым келеді.'
+'Здравствуйте! Расскажите про туры по Казахстану.':'Сәлеметсіз бе! Қазақстан бойынша турларыңыз туралы айтып беріңізші.','Здравствуйте! У меня вопрос по туру.':'Сәлеметсіз бе! Тур бойынша сұрағым бар.','Здравствуйте! Хочу записаться на тур.':'Сәлеметсіз бе! Турға жазылғым келеді.',
+"Однодневные джип-туры из Усть-Каменогорска: ледяные гроты, замёрзшие водопады, пещера с бирюзовым подземным озером и старинные сёла. А если хотите поехать сами — возьмите в аренду машину или снегоход.":"Өскеменнен бір күндік джип-турлар: мұзды үңгірлер, қатып қалған сарқырамалар, көгілдір жерасты көлі бар үңгір және көне ауылдар. Өзіңіз барғыңыз келсе — көлік немесе снегоход жалға алыңыз.",
+"Аренда машин и снегоходов":"Көлік пен снегоход жалдау",
+"Машины и снегоходы для своей поездки":"Өз сапарыңызға көлік пен снегоход",
+"Хотите поехать своим маршрутом и в своём темпе? Возьмите машину, снегоход или туристическое снаряжение. Напишите, куда и когда собираетесь, — расскажем условия.":"Өз маршрутыңызбен, өз қарқыныңызбен барғыңыз келе ме? Көлік, снегоход немесе туристік жабдық жалға алыңыз. Қайда және қашан баратыныңызды жазыңыз — шарттарын айтамыз.",
+"Внедорожник":"Джип",
+"Кроссовер":"Кроссовер",
+"Седан":"Седан",
+"Снегоход":"Снегоход",
+"Снаряжение":"Жабдық",
+"Узнать условия →":"Шарттарын білу →",
+"Спросить →":"Сұрау →",
+"Туристический инвентарь":"Туристік жабдық",
+"Подскажем, что есть в наличии под ваш маршрут.":"Маршрутыңызға не бар екенін айтамыз.",
+"Снегоход Ski-Doo Expedition":"Ski-Doo Expedition снегоходы",
+"Снегоход Lynx":"Lynx снегоходы",
+"Цены и условия зависят от срока и сезона — ответим в WhatsApp.":"Бағасы мен шарттары мерзім мен маусымға байланысты — WhatsApp-та жауап береміз.",
+"Что арендуете?":"Не жалға аласыз?",
+"Машину":"Көлік",
+"Инвентарь":"Жабдық",
+"машину":"көлік",
+"снегоход":"снегоход",
+"туристический инвентарь":"туристік жабдық",
+"Что можно взять в аренду?":"Не жалға алуға болады?",
+"Машины (Toyota Land Cruiser Prado, RAV4, Camry), снегоходы и туристический инвентарь. Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях.":"Көліктер (Toyota Land Cruiser Prado, RAV4, Camry), снегоходтар және туристік жабдық. «Көлік жалдау» бөлімінде өтінім толтырыңыз немесе WhatsApp-қа жазыңыз — шарттарын айтамыз.",
+"Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия.":"Сәлеметсіз бе! Toyota Land Cruiser Prado жалға алғым келеді. Шарттарын айтып жібересіз бе?",
+"Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия.":"Сәлеметсіз бе! Toyota RAV4 жалға алғым келеді. Шарттарын айтып жібересіз бе?",
+"Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия.":"Сәлеметсіз бе! Toyota Camry жалға алғым келеді. Шарттарын айтып жібересіз бе?",
+"Здравствуйте! Хочу арендовать снегоход Ski-Doo Expedition. Подскажите условия.":"Сәлеметсіз бе! Ski-Doo Expedition снегоходын жалға алғым келеді. Шарттарын айтып жібересіз бе?",
+"Здравствуйте! Хочу арендовать снегоход Lynx. Подскажите условия.":"Сәлеметсіз бе! Lynx снегоходын жалға алғым келеді. Шарттарын айтып жібересіз бе?",
+"Здравствуйте! Нужен туристический инвентарь в аренду. Подскажите, что есть.":"Сәлеметсіз бе! Туристік жабдық жалға алғым келеді. Не бар екенін айтып жібересіз бе?"
 }
 };
 (function(){
@@ -853,13 +944,13 @@ function tr(s){if(L==='ru'||s==null)return s;var v=I18N[L][norm(s)];return v!=nu
 var MSG={
  ru:{tour:function(n,d,p,own){return 'Здравствуйте! Хочу поехать на тур «'+n+'».'+(d?' Желаемая дата: '+d+'.':'')+' Нас: '+p+'.'+(own?' Поедем на своей машине.':'')+(d?' Есть места?':' Подскажите ближайшую дату?')},
      quiz:function(n,w,own){return 'Здравствуйте! Подобрали на сайте тур «'+n+'». Едем '+['вдвоём','с семьёй','с друзьями','с коллегами'][w]+(own?', на своей машине':'')+'. Подскажите ближайшую дату?'},
-     rent:{hi:'Здравствуйте! Хочу арендовать внедорожник',dates:'Даты',ppl:'Человек',where:'Куда',name:'Меня зовут '}},
+     rent:{hi:function(w){return 'Здравствуйте! Хочу арендовать '+w},dates:'Даты',ppl:'Человек',where:'Куда',name:'Меня зовут '}},
  en:{tour:function(n,d,p,own){return 'Hello! I’d like to go on the «'+n+'» tour.'+(d?' Preferred date: '+d+'.':'')+' Number of people: '+p+'.'+(own?' We’ll come in our own car.':'')+(d?' Are there places available?':' When is the nearest date?')},
      quiz:function(n,w,own){return 'Hello! I picked the «'+n+'» tour on your website. We’re going '+['as a couple','with family','with friends','with colleagues'][w]+(own?', in our own car':'')+'. When is the nearest date?'},
-     rent:{hi:'Hello! I’d like to rent an SUV',dates:'Dates',ppl:'People',where:'Destination',name:'My name is '}},
+     rent:{hi:function(w){return 'Hello! I’d like to rent '+w},dates:'Dates',ppl:'People',where:'Destination',name:'My name is '}},
  kk:{tour:function(n,d,p,own){return 'Сәлеметсіз бе! «'+n+'» турына барғым келеді.'+(d?' Қалаған күн: '+d+'.':'')+' Адам саны: '+p+'.'+(own?' Өз көлігімізбен барамыз.':'')+(d?' Орын бар ма?':' Ең жақын күнін айтып жібересіз бе?')},
      quiz:function(n,w,own){return 'Сәлеметсіз бе! Сайттан «'+n+'» турын таңдадық. '+['Екеуміз','Отбасымызбен','Достарымызбен','Әріптестерімізбен'][w]+' барамыз'+(own?', өз көлігімізбен':'')+'. Ең жақын күнін айтып жібересіз бе?'},
-     rent:{hi:'Сәлеметсіз бе! Джип жалға алғым келеді',dates:'Күндері',ppl:'Адам саны',where:'Бағыты',name:'Менің атым '}}
+     rent:{hi:function(w){return 'Сәлеметсіз бе! '+w.charAt(0).toUpperCase()+w.slice(1)+' жалға алғым келеді'},dates:'Күндері',ppl:'Адам саны',where:'Бағыты',name:'Менің атым '}}
 }[L];
 /* перевод страницы */
 var CODE={ru:'РУС',kk:'ҚАЗ',en:'ENG'};
@@ -1073,7 +1164,7 @@ qRender();
 $('rentForm').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;function v(n){var el=f.elements[n];return el?(el.value||'').trim():''}
   function dt(s){if(!s)return '';var a=s.split('-');return a[2]+'.'+a[1]}
-  var R=MSG.rent,m=R.hi+' ('+v('drv')+').';
+  var R=MSG.rent,m=R.hi(v('what'))+(v('what')===f.querySelector('[name=what]').value?' ('+v('drv')+')':'')+'.';
   if(v('from'))m+=' '+R.dates+': '+dt(v('from'))+(v('to')?' — '+dt(v('to')):'')+'.';
   m+=' '+R.ppl+': '+v('ppl')+'.';
   if(v('where'))m+=' '+R.where+': '+v('where')+'.';
