@@ -238,6 +238,7 @@ html.i18n:not(.i18n-ok) body{opacity:0}
 .car .pic img{width:100%;height:100%;object-fit:cover}
 .car-gear .pic{display:grid;place-items:center;background:linear-gradient(150deg,var(--navy),var(--acc-t))}
 .car-gear .em{font-size:64px}
+@media(min-width:901px){.car-gear{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}.car-gear .pic{aspect-ratio:auto}.car-gear .b{justify-content:center;padding:28px}}
 .car .b{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .car .type{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-t)}
 .car h3{font-size:20px;margin:6px 0 0}
@@ -544,8 +545,7 @@ footer a:hover{color:var(--acc-t)}
       <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия."><div class="pic clipr"><img src="img/car-prado.jpg" alt="Toyota Land Cruiser Prado" loading="lazy"></div><div class="b"><span class="type">Внедорожник</span><h3>Toyota Land Cruiser Prado</h3><span class="go">Узнать условия →</span></div></a>
       <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия."><div class="pic clipr"><img src="img/car-rav4.jpg" alt="Toyota RAV4" loading="lazy"></div><div class="b"><span class="type">Кроссовер</span><h3>Toyota RAV4</h3><span class="go">Узнать условия →</span></div></a>
       <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия."><div class="pic clipr"><img src="img/car-camry.jpg" alt="Toyota Camry" loading="lazy"></div><div class="b"><span class="type">Седан</span><h3>Toyota Camry</h3><span class="go">Узнать условия →</span></div></a>
-      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать снегоход Ski-Doo Expedition. Подскажите условия."><div class="pic clipr"><img src="img/car-skidoo.jpg" alt="Снегоход Ski-Doo Expedition" loading="lazy"></div><div class="b"><span class="type">Снегоход · с гидом</span><h3>Ski-Doo Expedition</h3><span class="cost">от 40 000 ₸ <small>за час</small></span><span class="go">Узнать условия →</span></div></a>
-      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать снегоход Lynx. Подскажите условия."><div class="pic clipr"><img src="img/car-lynx.jpg" alt="Снегоход Lynx" loading="lazy"></div><div class="b"><span class="type">Снегоход · с гидом</span><h3>Lynx</h3><span class="cost">от 40 000 ₸ <small>за час</small></span><span class="go">Узнать условия →</span></div></a>
+      <a class="car reveal wa-link" data-msg="Здравствуйте! Хотим покататься на снегоходах с гидом. Подскажите свободные даты и стоимость гида."><div class="pic clipr"><img src="img/car-skidoo.jpg" alt="Снегоход DriveJeepKZ в зимнем лесу" loading="lazy"></div><div class="b"><span class="type">Снегоход · с гидом</span><h3>Снегоходы</h3><span class="cost">от 40 000 ₸ <small>за час</small></span><span class="go">Узнать условия →</span></div></a>
       <a class="car car-gear reveal wa-link" data-msg="Здравствуйте! Нужен туристический инвентарь в аренду. Подскажите, что есть."><div class="pic"><span class="em" aria-hidden="true">⛺</span></div><div class="b"><span class="type">Снаряжение</span><h3>Туристический инвентарь</h3><p>Подскажем, что есть в наличии под ваш маршрут.</p><span class="go">Спросить →</span></div></a>
     </div>
     <div class="sled reveal">
@@ -821,6 +821,7 @@ en:{
 'Здравствуйте!':'Hello!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Hello! I’d like to know more about DriveJeepKZ tours','Здравствуйте! Подскажите ближайшие даты туров.':'Hello! What are the nearest tour dates?',
 'Здравствуйте! Хочу подарочный сертификат на тур.':'Hello! I’d like a gift certificate for a tour.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Hello! We’d like to go as a group. What are the options?',
 'Здравствуйте! Расскажите про туры по Казахстану.':'Hello! Please tell me about your tours around Kazakhstan.','Здравствуйте! У меня вопрос по туру.':'Hello! I have a question about a tour.','Здравствуйте! Хочу записаться на тур.':'Hello! I’d like to book a tour.',
+"Снегоход DriveJeepKZ в зимнем лесу":"DriveJeepKZ snowmobile in a winter forest",
 "Снегоход · с гидом":"Snowmobile · with a guide",
 "от 40 000 ₸":"from 40 000 ₸",
 "за час":"per hour",
@@ -953,6 +954,7 @@ kk:{
 'Здравствуйте!':'Сәлеметсіз бе!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Сәлеметсіз бе! DriveJeepKZ турлары туралы білгім келеді','Здравствуйте! Подскажите ближайшие даты туров.':'Сәлеметсіз бе! Турлардың ең жақын күндерін айтып жібересіз бе?',
 'Здравствуйте! Хочу подарочный сертификат на тур.':'Сәлеметсіз бе! Турға сыйлық сертификатын алғым келеді.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Сәлеметсіз бе! Достармен бірге барғымыз келеді. Қандай нұсқалар бар?',
 'Здравствуйте! Расскажите про туры по Казахстану.':'Сәлеметсіз бе! Қазақстан бойынша турларыңыз туралы айтып беріңізші.','Здравствуйте! У меня вопрос по туру.':'Сәлеметсіз бе! Тур бойынша сұрағым бар.','Здравствуйте! Хочу записаться на тур.':'Сәлеметсіз бе! Турға жазылғым келеді.',
+"Снегоход DriveJeepKZ в зимнем лесу":"Қысқы ормандағы DriveJeepKZ снегоходы",
 "Снегоход · с гидом":"Снегоход · гидпен",
 "от 40 000 ₸":"40 000 ₸ бастап",
 "за час":"сағатына",
