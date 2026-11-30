@@ -10,6 +10,12 @@
 <meta property="og:image" content="img/konyr.jpg">
 <meta name="theme-color" content="#0d1e2d">
 <meta name="robots" content="noindex,nofollow">
+<script>
+/* язык: ?lang= в адресе → запомненный → русский */
+(function(){var d=document.documentElement,l='ru';
+  try{var q=new URLSearchParams(location.search).get('lang');if(q==='ru'||q==='kk'||q==='en'){l=q;localStorage.setItem('dj_lang',q)}else{var s=localStorage.getItem('dj_lang');if(s==='kk'||s==='en')l=s}}catch(e){}
+  d.lang=l;if(l!=='ru'){d.classList.add('i18n');setTimeout(function(){d.classList.add('i18n-ok')},1500)}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -68,8 +74,28 @@ section{padding-block:clamp(64px,10vw,120px)}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:inherit;cursor:pointer;place-items:center}
 .nav.solid .burger{background:var(--bg2)}
 .burger svg{width:22px;height:22px}
-@media(max-width:1020px){.menu{display:none}.burger{display:grid}}
-@media(max-width:350px){.nav-r .btn{display:none}}
+@media(max-width:1180px){.menu{display:none}.burger{display:grid}}
+@media(max-width:480px){.nav-r .btn{display:none}}
+html.i18n:not(.i18n-ok) body{opacity:0}
+/* переключатель языка */
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px 0 11px;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:inherit;font:800 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s ease}
+.nav.solid .lang-btn{background:var(--bg2)}
+.lang-btn svg{width:17px;height:17px;flex:none}
+.lang-btn .chev{width:12px;height:12px;transition:transform .2s var(--ease)}
+.lang.open .chev{transform:rotate(180deg)}
+@media(hover:hover) and (pointer:fine){.lang-btn:hover{background:rgba(255,255,255,.24)}.nav.solid .lang-btn:hover{background:var(--line)}}
+.lang-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:170px;padding:6px;background:#fff;color:var(--txt);border-radius:16px;box-shadow:0 18px 40px -12px rgba(13,30,45,.35),0 0 0 1px var(--line);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:scale(.96) translateY(-4px);transform-origin:top right;transition:opacity .16s var(--ease),transform .16s var(--ease),visibility .16s}
+.lang.open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-menu a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:15px}
+.lang-menu a small{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.lang-menu a[aria-current]{background:var(--bg2);color:var(--acc-t)}
+.lang-menu a[aria-current] small{color:var(--acc-t)}
+@media(hover:hover) and (pointer:fine){.lang-menu a:hover{background:var(--bg)}}
+.drawer .drawer-lang{display:flex;gap:8px;margin-top:22px}
+.drawer .drawer-lang a{font:800 14px/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;padding:12px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px}
+.drawer .drawer-lang a[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+@media (prefers-reduced-motion:reduce){.lang-menu{transform:none}}
 .drawer{position:fixed;inset:0;z-index:70;background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:calc(84px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));transform:translateY(-100%);transition:transform .45s var(--ease),visibility .45s;visibility:hidden}
 .drawer.open{transform:none;visibility:visible}
 .drawer a{font:700 clamp(28px,8vw,40px)/1.25 Oswald,sans-serif;text-transform:uppercase;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -370,6 +396,14 @@ footer a:hover{color:var(--acc-t)}
       <a href="#tours">Туры</a><a href="#quiz">Подобрать тур</a><a href="#rent">Аренда авто</a><a href="#how">Как записаться</a><a href="#moments">Как это проходит</a><a href="#faq">Вопросы</a>
     </nav>
     <div class="nav-r">
+      <div class="lang" id="lang">
+        <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Язык"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg><span id="langCur">РУС</span><svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
+        <div class="lang-menu" id="langMenu">
+          <a href="?lang=ru" data-l="ru" hreflang="ru" lang="ru">Русский <small>РУС</small></a>
+          <a href="?lang=kk" data-l="kk" hreflang="kk" lang="kk">Қазақша <small>ҚАЗ</small></a>
+          <a href="?lang=en" data-l="en" hreflang="en" lang="en">English <small>ENG</small></a>
+        </div>
+      </div>
       <a class="btn btn-sm wa-link" data-msg="Здравствуйте! Хочу узнать о турах DriveJeepKZ">WhatsApp</a>
       <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     </div>
@@ -379,6 +413,7 @@ footer a:hover{color:var(--acc-t)}
 <nav class="drawer" id="drawer" aria-label="Меню">
   <button class="drawer-x" id="drawerX" aria-label="Закрыть меню">×</button>
   <a href="#tours">Туры</a><a href="#quiz">Подобрать тур</a><a href="#rent">Аренда авто</a><a href="#how">Как записаться</a><a href="#moments">Как это проходит</a><a href="#faq">Вопросы</a>
+  <div class="drawer-lang"><a href="?lang=ru" data-l="ru" hreflang="ru" lang="ru">РУС</a><a href="?lang=kk" data-l="kk" hreflang="kk" lang="kk">ҚАЗ</a><a href="?lang=en" data-l="en" hreflang="en" lang="en">ENG</a></div>
   <a class="btn wa-link" data-msg="Здравствуйте! Хочу узнать о турах DriveJeepKZ">Написать в WhatsApp</a>
 </nav>
 
@@ -638,8 +673,219 @@ footer a:hover{color:var(--acc-t)}
 </div>
 
 <script>
+/* Переводы. Ключ — русский текст как на странице. Казахский перевод стоит проверить носителю языка. */
+var I18N={
+en:{
+'@title':'DriveJeepKZ — jeep tours and SUV rental, Ust-Kamenogorsk',
+'@desc':'One-day jeep tours in Altai and East Kazakhstan from Ust-Kamenogorsk, and SUV rental. Best Tour Operator of East Kazakhstan 2026.',
+'Язык':'Language','DriveJeepKZ — наверх':'DriveJeepKZ — back to top','Разделы':'Sections','Меню':'Menu','Открыть меню':'Open menu','Закрыть меню':'Close menu',
+'Туры':'Tours','Подобрать тур':'Find a tour','Аренда авто':'Car rental','Как записаться':'How to book','Как это проходит':'What it’s like','Вопросы':'FAQ',
+'Написать в WhatsApp':'Message us on WhatsApp',
+'🏆 Лучший туроператор ВКО 2026':'🏆 Best Tour Operator of East Kazakhstan 2026',
+'Однодневные джип-туры из Усть-Каменогорска: ледяные гроты, замёрзшие водопады, пещера с бирюзовым подземным озером и старинные сёла. А если хотите поехать сами — возьмите внедорожник в аренду.':'One-day jeep tours from Ust-Kamenogorsk: ice grottoes, frozen waterfalls, a cave with a turquoise underground lake and old villages. Prefer to go on your own? Rent an SUV.',
+'Выбрать тур':'Choose a tour','Арендовать авто':'Rent a car',
+'маршрутов этого сезона':'routes this season','подписчиков в Instagram':'Instagram followers','1 день':'1 day','выезд из города':'trip from the city',
+'Ледяной грот':'Ice Grotto','Хрустальный обрыв':'Crystal Cliff','Огнёвский водопад':'Ognevka Waterfall','Село Поперечное':'Poperechnoye Village','Медовая марка':'Medovaya Marka','Коныр-Аулие':'Konyr-Auliye','Аренда внедорожников':'SUV rental',
+'Почему DriveJeepKZ':'Why DriveJeepKZ','Горы ВКО — с теми, кто знает дорогу':'East Kazakhstan’s mountains with people who know the way',
+'Лучший туроператор ВКО 2026':'Best Tour Operator of East Kazakhstan 2026',
+'Диплом Восточно-Казахстанской области — признание нашей работы и доверия гостей.':'An award from the East Kazakhstan Region — recognition of our work and our guests’ trust.',
+'Подготовленные внедорожники':'Well-prepared SUVs','И опытные гиды, которые знают дороги к самым красивым местам региона.':'And experienced guides who know the roads to the most beautiful places in the region.',
+'Выезд из Усть-Каменогорска':'Departing from Ust-Kamenogorsk','Однодневные поездки прямо из города — идеальный формат для выходного дня.':'One-day trips straight from the city — perfect for a day off.',
+'Можно на своём авто':'Join in your own car','К любому однодневному туру можно присоединиться на своей машине.':'You can join any one-day tour in your own car.',
+'Однодневные туры':'One-day tours','Маршруты сезона':'This season’s routes','Предыдущий маршрут':'Previous route','Следующий маршрут':'Next route','Фильтр туров':'Tour filter',
+'Все':'All','Лёд и водопады':'Ice & waterfalls','Сёла и вкусное':'Villages & food','Пещеры':'Caves','Листать маршруты':'Browse routes','Тяни машинку →':'Drag the jeep →',
+'Усть-Каменогорск':'Ust-Kamenogorsk','Горы ВКО':'East Kazakhstan mountains',
+'Не знаете, куда поехать?':'Not sure where to go?','Подберём тур за три вопроса':'Find your tour in three questions',
+'Ответьте, что вам ближе, — покажем подходящий маршрут и откроем WhatsApp с готовым сообщением.':'Tell us what you like — we’ll suggest a route and open WhatsApp with a ready-made message.',
+'Новое · Аренда авто':'New · Car rental','Внедорожник для своей поездки':'An SUV for your own trip',
+'Хотите поехать своим маршрутом и в своём темпе? Напишите, куда и когда собираетесь, — подберём машину и расскажем условия.':'Want to follow your own route at your own pace? Tell us where and when you’re going — we’ll pick a car and explain the terms.',
+'Горы ВКО — на своих колёсах':'East Kazakhstan’s mountains on your own wheels','Ответим в WhatsApp и подберём машину под вашу поездку.':'We’ll reply on WhatsApp and find a car for your trip.',
+'Заявка на аренду':'Rental request','Заполните, что знаете, и нажмите кнопку — откроется WhatsApp с готовым сообщением.':'Fill in what you know and press the button — WhatsApp will open with a ready-made message.',
+'Нужен водитель?':'Need a driver?','Без водителя':'Without a driver','С водителем':'With a driver','Подскажите':'Not sure',
+'без водителя':'without a driver','с водителем':'with a driver','пока не знаю, подскажите':'not sure yet, please advise',
+'С какого числа':'From','По какое':'To','Сколько человек':'How many people','5 и больше':'5 or more','Куда едете':'Where are you going',
+'Например: Сибинские озёра, к друзьям в горы':'E.g. Sibiny Lakes, visiting friends in the mountains','Ваше имя':'Your name','Отправить заявку в WhatsApp':'Send request via WhatsApp',
+'Четыре шага — и вы в горах':'Four steps to the mountains','Выберите маршрут':'Choose a route',
+'Ледяной грот, водопад, старинное село или дегустация — что ближе по душе.':'An ice grotto, a waterfall, an old village or a tasting — whatever you like best.',
+'Напишите в WhatsApp':'Message us on WhatsApp','Подскажем ближайшую дату, программу и наличие мест в группе.':'We’ll tell you the nearest date, the programme and how many places are left.',
+'Выезжаем из города':'We leave the city','Стартуем из Усть-Каменогорска. Можно присоединиться и на своём авто.':'We start from Ust-Kamenogorsk. You can also join in your own car.',
+'День в горах':'A day in the mountains','Гиды, прогулки, виды и фото на память. Вы отдыхаете — дорогу берём на себя.':'Guides, walks, views and photos to remember. You relax — we take care of the road.',
+'Узнать ближайшие даты':'See the nearest dates',
+'Не просто экскурсия — отличный повод провести день':'Not just a tour — a great reason for a day out',
+'Гуляем, общаемся, пробуем местное, обедаем на свежем воздухе и смотрим, как меняются любимые места с приходом зимы.':'We walk, chat, try local food, have lunch in the fresh air and watch our favourite places change as winter arrives.',
+'Обед у костра':'Lunch by the campfire','В гостях у местных':'Visiting the locals','Наши гости':'Our guests',
+'Обед на костре в зимнем лесу':'Campfire lunch in a winter forest','Пещера Коныр-Аулие, подземное озеро':'Konyr-Auliye cave, underground lake','Гостья тура с флагом Казахстана':'A tour guest with the flag of Kazakhstan','Село Поперечное зимой':'Poperechnoye village in winter',
+'Алтай':'Altai','ВКО':'East Kazakhstan','Ледяные гроты':'Ice grottoes','Старинные сёла':'Old villages','Один день':'One day','Внедорожники':'SUVs','Гиды':'Guides','Горы':'Mountains',
+'Диплом «Лучший туроператор ВКО 2026»':'Award «Best Tour Operator of East Kazakhstan 2026»','Признание':'Recognition','Лучший туроператор Восточного Казахстана 2026':'Best Tour Operator of East Kazakhstan 2026',
+'Мы любим своё дело, наши дороги и Восточный Казахстан. А больше всего — видеть радость гостей, когда мы вместе добираемся до красивого места.':'We love what we do, our roads and East Kazakhstan. Most of all, we love seeing our guests’ joy when we reach a beautiful place together.',
+'Спасибо нашим гостям за доверие и за то, что возвращаетесь к нам снова.':'Thank you to our guests for your trust and for coming back again and again.',
+'Ещё у нас':'More from us','Не только однодневные туры':'Not only one-day tours','Подарочные сертификаты':'Gift certificates',
+'Подарите близким день в горах вместо очередной безделушки.':'Give your loved ones a day in the mountains instead of another trinket.','Узнать подробнее →':'Learn more →',
+'Поездки компанией':'Group trips','Выберите тур и договоритесь с друзьями провести этот день вместе.':'Pick a tour and arrange to spend the day with your friends.','Обсудить →':'Let’s talk →',
+'Туры по Казахстану':'Tours around Kazakhstan','Алтай, ВКО и другие направления. Расскажем, куда едем в этом сезоне.':'Altai, East Kazakhstan and other destinations. We’ll tell you where we’re heading this season.','Узнать маршруты →':'See routes →',
+'Частые вопросы':'Frequently asked questions','Не нашли ответ — напишите, ответим в WhatsApp.':'Didn’t find an answer? Message us and we’ll reply on WhatsApp.','Задать вопрос':'Ask a question',
+'Откуда выезд?':'Where do tours start?','Все однодневные туры стартуют из Усть-Каменогорска. В поездку на Коныр-Аулие — с заездом в Семей.':'All one-day tours start in Ust-Kamenogorsk. The Konyr-Auliye trip includes a stop in Semey.',
+'Можно поехать на своей машине?':'Can I come in my own car?','Да, ко всем однодневным турам можно присоединиться на своём авто. Условия и стоимость такого участия уточняйте отдельно.':'Yes, you can join any one-day tour in your own car. Please ask us separately about the terms and price.',
+'Что входит в стоимость тура?':'What’s included in the price?','Зависит от тура. Например, в поездку в Поперечное входят трансфер из Усть-Каменогорска и обратно, сопровождение и экскурсионная программа. Точный состав по каждому туру подскажем в WhatsApp.':'It depends on the tour. For example, the Poperechnoye trip includes transfer from Ust-Kamenogorsk and back, a guide and the tour programme. We’ll tell you exactly what each tour includes on WhatsApp.',
+'Можно поехать компанией?':'Can we come as a group?','Конечно. Выберите поездку и договоритесь с друзьями провести этот день вместе — напишите нам, и мы всё организуем.':'Of course. Pick a trip and arrange to spend the day with your friends — message us and we’ll organise everything.',
+'Как арендовать внедорожник?':'How do I rent an SUV?','Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях и подберём машину под вашу поездку.':'Fill in the request in the «Car rental» section or message us on WhatsApp — we’ll explain the terms and find a car for your trip.',
+'Как записаться?':'How do I book?','Нажмите «Записаться» у нужного тура — откроется WhatsApp с готовым сообщением, и мы подскажем ближайшую дату. Или позвоните:':'Press «Book» on the tour you like — WhatsApp will open with a ready-made message and we’ll suggest the nearest date. Or call us:',
+'Выходные — в горах':'Weekends in the mountains','Поехали с нами':'Come with us','Напишите нам — подберём тур или машину под вашу дату и компанию.':'Message us — we’ll find a tour or a car for your date and group.',
+'Записаться в WhatsApp':'Book via WhatsApp','· Туры по Алтаю и Восточному Казахстану, аренда внедорожников · Усть-Каменогорск':'· Tours in Altai and East Kazakhstan, SUV rental · Ust-Kamenogorsk','2ГИС':'2GIS',
+'Аренда':'Rental','Закрыть':'Close','Фото':'Photo','Желаемая дата':'Preferred date','Поеду на своей машине':'I’ll come in my own car',
+'Программа':'Programme','Записаться':'Book','← Назад':'← Back','Вам подойдёт':'Your match','Похожие маршруты:':'Similar routes:','Подробнее':'More details','Пройти заново':'Start over',
+'По запросу':'On request','уточняйте в WhatsApp':'ask on WhatsApp','с человека':'per person','без питания · 26 000 ₸ с питанием':'meals not included · 26 000 ₸ with meals',
+'Зимний маршрут':'Winter route','Зимние пейзажи и ледяные формы':'Winter scenery and ice formations',
+'Едем за зимними пейзажами и необычными ледяными формами: застывшие сосульки под скалой, лёд и снег вокруг горной речки.':'We go for winter scenery and unusual ice formations: frozen icicles under the cliff, ice and snow around a mountain stream.',
+'В сторону Сибинских озёр':'Towards the Sibiny Lakes','Ледяные стены обрыва, которые зимой превращаются в настоящий хрусталь. Едем в сторону Сибинских озёр.':'Icy cliff walls that turn into real crystal in winter. We head towards the Sibiny Lakes.',
+'Водопад среди скал':'A waterfall among the rocks','Водопад, который зимой обрастает огромными сосульками. Скалы, берёзы и виды, ради которых стоит выехать из города.':'A waterfall that grows huge icicles in winter. Cliffs, birches and views worth leaving the city for.',
+'Дегустация':'Tasting','Экскурсия на медовый маршрут':'A trip along the honey route',
+'Дегустируем, пробуем вкусности, общаемся, обедаем на свежем воздухе. Не просто экскурсия, а отличный повод интересно провести день.':'Tastings, local treats, good company and lunch in the fresh air. Not just a tour — a great excuse for an interesting day out.',
+'История и традиции':'History and traditions','Культура и традиции старообрядцев':'Old Believers’ culture and traditions',
+'Старинное село среди Алтайских гор, история которого связана со старообрядцами. Проведём день среди красивых пейзажей и познакомимся с людьми, которые хранят традиции родного села.':'An old village in the Altai mountains whose history is tied to the Old Believers. We’ll spend the day among beautiful landscapes and meet the people who keep their village’s traditions alive.',
+'Экскурсия по селу: история Поперечного, деревенский быт и рассказы о местных жителях':'Village tour: the history of Poperechnoye, rural life and stories about the locals',
+'Посиделки в сельском клубе — пообщаемся и вместе попоём песни':'A get-together at the village club — we’ll chat and sing songs together',
+'Русская изба со старинной печью, которой больше 100 лет (если позволят снежные условия)':'A Russian log house with a stove over 100 years old (if snow conditions allow)',
+'Прогулка, горные виды и фотографии на память':'A walk, mountain views and photos to remember',
+'В стоимость входят трансфер из Усть-Каменогорска и обратно, сопровождение и экскурсионная программа.':'The price includes transfer from Ust-Kamenogorsk and back, a guide and the tour programme.',
+'Пещера':'Cave','Пещера с подземным озером':'A cave with an underground lake','Пещера с бирюзовым подземным озером. Выезд из Усть-Каменогорска с заездом в Семей.':'A cave with a turquoise underground lake. Departure from Ust-Kamenogorsk with a stop in Semey.',
+'Что хочется увидеть?':'What would you like to see?','Выберите то, что откликается сильнее':'Pick what appeals to you most',
+'Лёд и замёрзшие водопады':'Ice and frozen waterfalls','Старинное село и его жителей':'An old village and its people','Попробовать местное':'Taste local food','Пещеру и подземное озеро':'A cave and an underground lake',
+'С кем поедете?':'Who’s coming with you?','Укажем это в сообщении, чтобы проще подобрать дату':'We’ll add this to the message to make picking a date easier',
+'Один или вдвоём':'Solo or as a couple','С семьёй':'With family','С друзьями':'With friends','С коллегами':'With colleagues',
+'Как поедете?':'How will you travel?','К любому однодневному туру можно присоединиться на своём авто':'You can join any one-day tour in your own car',
+'С вами, на вашем внедорожнике':'With you, in your SUV','На своей машине':'In my own car',
+'Здравствуйте!':'Hello!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Hello! I’d like to know more about DriveJeepKZ tours','Здравствуйте! Подскажите ближайшие даты туров.':'Hello! What are the nearest tour dates?',
+'Здравствуйте! Хочу подарочный сертификат на тур.':'Hello! I’d like a gift certificate for a tour.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Hello! We’d like to go as a group. What are the options?',
+'Здравствуйте! Расскажите про туры по Казахстану.':'Hello! Please tell me about your tours around Kazakhstan.','Здравствуйте! У меня вопрос по туру.':'Hello! I have a question about a tour.','Здравствуйте! Хочу записаться на тур.':'Hello! I’d like to book a tour.'
+},
+kk:{
+'@title':'DriveJeepKZ — джип-турлар және көлік жалдау, Өскемен',
+'@desc':'Өскеменнен Алтай мен ШҚО бойынша бір күндік джип-турлар және джип жалдау. ШҚО-ның үздік туроператоры 2026.',
+'Язык':'Тіл','DriveJeepKZ — наверх':'DriveJeepKZ — жоғарыға','Разделы':'Бөлімдер','Меню':'Мәзір','Открыть меню':'Мәзірді ашу','Закрыть меню':'Мәзірді жабу',
+'Туры':'Турлар','Подобрать тур':'Тур таңдау','Аренда авто':'Көлік жалдау','Как записаться':'Қалай жазылу','Как это проходит':'Сапар қалай өтеді','Вопросы':'Сұрақтар',
+'Написать в WhatsApp':'WhatsApp-қа жазу',
+'🏆 Лучший туроператор ВКО 2026':'🏆 ШҚО-ның үздік туроператоры 2026',
+'Однодневные джип-туры из Усть-Каменогорска: ледяные гроты, замёрзшие водопады, пещера с бирюзовым подземным озером и старинные сёла. А если хотите поехать сами — возьмите внедорожник в аренду.':'Өскеменнен бір күндік джип-турлар: мұзды үңгірлер, қатып қалған сарқырамалар, көгілдір жерасты көлі бар үңгір және көне ауылдар. Өзіңіз барғыңыз келсе — джипті жалға алыңыз.',
+'Выбрать тур':'Тур таңдау','Арендовать авто':'Көлік жалдау',
+'маршрутов этого сезона':'осы маусымдағы маршрут','подписчиков в Instagram':'Instagram-дағы жазылушы','1 день':'1 күн','выезд из города':'қаладан сапар',
+'Ледяной грот':'Мұзды үңгір','Хрустальный обрыв':'Хрусталь жарқабақ','Огнёвский водопад':'Огнёвка сарқырамасы','Село Поперечное':'Поперечное ауылы','Медовая марка':'«Медовая марка»','Коныр-Аулие':'Қоңыр Әулие','Аренда внедорожников':'Джип жалдау',
+'Почему DriveJeepKZ':'Неге DriveJeepKZ','Горы ВКО — с теми, кто знает дорогу':'ШҚО таулары — жолды білетіндермен бірге',
+'Лучший туроператор ВКО 2026':'ШҚО-ның үздік туроператоры 2026',
+'Диплом Восточно-Казахстанской области — признание нашей работы и доверия гостей.':'Шығыс Қазақстан облысының дипломы — еңбегіміз бен қонақтар сенімінің бағасы.',
+'Подготовленные внедорожники':'Сапарға дайын джиптер','И опытные гиды, которые знают дороги к самым красивым местам региона.':'Және өңірдің ең әсем жерлеріне апаратын жолдарды білетін тәжірибелі гидтер.',
+'Выезд из Усть-Каменогорска':'Өскеменнен шығамыз','Однодневные поездки прямо из города — идеальный формат для выходного дня.':'Тікелей қаладан бір күндік сапарлар — демалыс күніне таптырмас формат.',
+'Можно на своём авто':'Өз көлігіңізбен де болады','К любому однодневному туру можно присоединиться на своей машине.':'Кез келген бір күндік турға өз көлігіңізбен қосыла аласыз.',
+'Однодневные туры':'Бір күндік турлар','Маршруты сезона':'Маусым маршруттары','Предыдущий маршрут':'Алдыңғы маршрут','Следующий маршрут':'Келесі маршрут','Фильтр туров':'Турлар сүзгісі',
+'Все':'Барлығы','Лёд и водопады':'Мұз бен сарқырама','Сёла и вкусное':'Ауыл мен дәмді ас','Пещеры':'Үңгірлер','Листать маршруты':'Маршруттарды парақтау','Тяни машинку →':'Көлікті сүйреңіз →',
+'Усть-Каменогорск':'Өскемен','Горы ВКО':'ШҚО таулары',
+'Не знаете, куда поехать?':'Қайда барарыңызды білмейсіз бе?','Подберём тур за три вопроса':'Үш сұрақпен тур таңдаймыз',
+'Ответьте, что вам ближе, — покажем подходящий маршрут и откроем WhatsApp с готовым сообщением.':'Өзіңізге не ұнайтынын айтыңыз — лайық маршрутты көрсетіп, дайын хабарламасы бар WhatsApp-ты ашамыз.',
+'Новое · Аренда авто':'Жаңа · Көлік жалдау','Внедорожник для своей поездки':'Өз сапарыңызға джип',
+'Хотите поехать своим маршрутом и в своём темпе? Напишите, куда и когда собираетесь, — подберём машину и расскажем условия.':'Өз маршрутыңызбен, өз қарқыныңызбен барғыңыз келе ме? Қайда және қашан баратыныңызды жазыңыз — көлік таңдап, шарттарын айтамыз.',
+'Горы ВКО — на своих колёсах':'ШҚО таулары — өз дөңгелегіңізбен','Ответим в WhatsApp и подберём машину под вашу поездку.':'WhatsApp-та жауап беріп, сапарыңызға лайық көлік таңдаймыз.',
+'Заявка на аренду':'Жалға алу өтінімі','Заполните, что знаете, и нажмите кнопку — откроется WhatsApp с готовым сообщением.':'Білетініңізді толтырып, батырманы басыңыз — дайын хабарламасы бар WhatsApp ашылады.',
+'Нужен водитель?':'Жүргізуші керек пе?','Без водителя':'Жүргізушісіз','С водителем':'Жүргізушімен','Подскажите':'Кеңес беріңіз',
+'без водителя':'жүргізушісіз','с водителем':'жүргізушімен','пока не знаю, подскажите':'әзірге білмеймін, кеңес беріңізші',
+'С какого числа':'Қай күннен','По какое':'Қай күнге дейін','Сколько человек':'Неше адам','5 и больше':'5 және одан көп','Куда едете':'Қайда барасыз',
+'Например: Сибинские озёра, к друзьям в горы':'Мысалы: Сибин көлдері, таудағы достарға','Ваше имя':'Атыңыз','Отправить заявку в WhatsApp':'Өтінімді WhatsApp-қа жіберу',
+'Четыре шага — и вы в горах':'Төрт қадам — және сіз таудасыз','Выберите маршрут':'Маршрут таңдаңыз',
+'Ледяной грот, водопад, старинное село или дегустация — что ближе по душе.':'Мұзды үңгір, сарқырама, көне ауыл немесе дәм тату — көңіліңізге жақынын таңдаңыз.',
+'Напишите в WhatsApp':'WhatsApp-қа жазыңыз','Подскажем ближайшую дату, программу и наличие мест в группе.':'Ең жақын күнді, бағдарламаны және топта бос орын бар-жоғын айтамыз.',
+'Выезжаем из города':'Қаладан шығамыз','Стартуем из Усть-Каменогорска. Можно присоединиться и на своём авто.':'Өскеменнен бастаймыз. Өз көлігіңізбен де қосылуға болады.',
+'День в горах':'Таудағы бір күн','Гиды, прогулки, виды и фото на память. Вы отдыхаете — дорогу берём на себя.':'Гидтер, серуен, әсем көріністер және естелік фотолар. Сіз демаласыз — жол біздің мойнымызда.',
+'Узнать ближайшие даты':'Жақын күндерді білу',
+'Не просто экскурсия — отличный повод провести день':'Жай экскурсия емес — күнді өткізуге тамаша себеп',
+'Гуляем, общаемся, пробуем местное, обедаем на свежем воздухе и смотрим, как меняются любимые места с приходом зимы.':'Серуендейміз, әңгімелесеміз, жергілікті тағамнан ауыз тиеміз, таза ауада түстенеміз және қыс келгенде сүйікті жерлеріміздің қалай өзгеретінін көреміз.',
+'Обед у костра':'Алау басында түстік','В гостях у местных':'Жергілікті тұрғындарда қонақта','Наши гости':'Біздің қонақтар',
+'Обед на костре в зимнем лесу':'Қысқы орманда алау басындағы түстік','Пещера Коныр-Аулие, подземное озеро':'Қоңыр Әулие үңгірі, жерасты көлі','Гостья тура с флагом Казахстана':'Қазақстан туын ұстаған тур қонағы','Село Поперечное зимой':'Қыстағы Поперечное ауылы',
+'Алтай':'Алтай','ВКО':'ШҚО','Ледяные гроты':'Мұзды үңгірлер','Старинные сёла':'Көне ауылдар','Один день':'Бір күн','Внедорожники':'Джиптер','Гиды':'Гидтер','Горы':'Таулар',
+'Диплом «Лучший туроператор ВКО 2026»':'«ШҚО-ның үздік туроператоры 2026» дипломы','Признание':'Марапат','Лучший туроператор Восточного Казахстана 2026':'Шығыс Қазақстанның үздік туроператоры 2026',
+'Мы любим своё дело, наши дороги и Восточный Казахстан. А больше всего — видеть радость гостей, когда мы вместе добираемся до красивого места.':'Біз ісімізді, жолдарымызды және Шығыс Қазақстанды жақсы көреміз. Ал бәрінен бұрын — әсем жерге бірге жеткенде қонақтарымыздың қуанышын көргенді ұнатамыз.',
+'Спасибо нашим гостям за доверие и за то, что возвращаетесь к нам снова.':'Қонақтарымызға сенімдеріңіз үшін және бізге қайта оралғандарыңыз үшін рақмет.',
+'Ещё у нас':'Бізде тағы бар','Не только однодневные туры':'Бір күндік турлар ғана емес','Подарочные сертификаты':'Сыйлық сертификаттары',
+'Подарите близким день в горах вместо очередной безделушки.':'Жақындарыңызға кезекті ұсақ-түйектің орнына таудағы бір күнді сыйлаңыз.','Узнать подробнее →':'Толығырақ →',
+'Поездки компанией':'Достармен сапар','Выберите тур и договоритесь с друзьями провести этот день вместе.':'Тур таңдап, осы күнді достарыңызбен бірге өткізуге келісіңіз.','Обсудить →':'Талқылау →',
+'Туры по Казахстану':'Қазақстан бойынша турлар','Алтай, ВКО и другие направления. Расскажем, куда едем в этом сезоне.':'Алтай, ШҚО және басқа бағыттар. Осы маусымда қайда баратынымызды айтамыз.','Узнать маршруты →':'Маршруттарды білу →',
+'Частые вопросы':'Жиі қойылатын сұрақтар','Не нашли ответ — напишите, ответим в WhatsApp.':'Жауап таппадыңыз ба — жазыңыз, WhatsApp-та жауап береміз.','Задать вопрос':'Сұрақ қою',
+'Откуда выезд?':'Қайдан шығамыз?','Все однодневные туры стартуют из Усть-Каменогорска. В поездку на Коныр-Аулие — с заездом в Семей.':'Барлық бір күндік турлар Өскеменнен басталады. Қоңыр Әулиеге барғанда Семейге соғамыз.',
+'Можно поехать на своей машине?':'Өз көлігіммен баруға бола ма?','Да, ко всем однодневным турам можно присоединиться на своём авто. Условия и стоимость такого участия уточняйте отдельно.':'Иә, барлық бір күндік турларға өз көлігіңізбен қосыла аласыз. Мұндай қатысудың шарты мен бағасын бөлек нақтылаңыз.',
+'Что входит в стоимость тура?':'Тур бағасына не кіреді?','Зависит от тура. Например, в поездку в Поперечное входят трансфер из Усть-Каменогорска и обратно, сопровождение и экскурсионная программа. Точный состав по каждому туру подскажем в WhatsApp.':'Турға байланысты. Мысалы, Поперечноеге сапарға Өскеменнен барып-қайту трансфері, жолбасшы және экскурсиялық бағдарлама кіреді. Әр турдың нақты құрамын WhatsApp-та айтамыз.',
+'Можно поехать компанией?':'Достармен бірге баруға бола ма?','Конечно. Выберите поездку и договоритесь с друзьями провести этот день вместе — напишите нам, и мы всё организуем.':'Әрине. Сапарды таңдап, осы күнді достарыңызбен бірге өткізуге келісіңіз — бізге жазыңыз, бәрін өзіміз ұйымдастырамыз.',
+'Как арендовать внедорожник?':'Джипті қалай жалға алуға болады?','Заполните заявку в разделе «Аренда авто» или напишите в WhatsApp — расскажем об условиях и подберём машину под вашу поездку.':'«Көлік жалдау» бөлімінде өтінім толтырыңыз немесе WhatsApp-қа жазыңыз — шарттарын айтып, сапарыңызға лайық көлік таңдаймыз.',
+'Как записаться?':'Қалай жазылуға болады?','Нажмите «Записаться» у нужного тура — откроется WhatsApp с готовым сообщением, и мы подскажем ближайшую дату. Или позвоните:':'Қалаған турдың «Жазылу» батырмасын басыңыз — дайын хабарламасы бар WhatsApp ашылады, біз ең жақын күнді айтамыз. Немесе қоңырау шалыңыз:',
+'Выходные — в горах':'Демалыс — тауда','Поехали с нами':'Бізбен бірге жүріңіз','Напишите нам — подберём тур или машину под вашу дату и компанию.':'Бізге жазыңыз — күніңізге және компанияңызға лайық тур немесе көлік таңдаймыз.',
+'Записаться в WhatsApp':'WhatsApp арқылы жазылу','· Туры по Алтаю и Восточному Казахстану, аренда внедорожников · Усть-Каменогорск':'· Алтай мен Шығыс Қазақстан бойынша турлар, джип жалдау · Өскемен','2ГИС':'2GIS',
+'Аренда':'Жалдау','Закрыть':'Жабу','Фото':'Фото','Желаемая дата':'Қалаған күн','Поеду на своей машине':'Өз көлігіммен барамын',
+'Программа':'Бағдарлама','Записаться':'Жазылу','← Назад':'← Артқа','Вам подойдёт':'Сізге лайық','Похожие маршруты:':'Ұқсас маршруттар:','Подробнее':'Толығырақ','Пройти заново':'Қайта бастау',
+'По запросу':'Сұраныс бойынша','уточняйте в WhatsApp':'WhatsApp-та нақтылаңыз','с человека':'бір адамға','без питания · 26 000 ₸ с питанием':'тамақсыз · тамақпен 26 000 ₸',
+'Зимний маршрут':'Қысқы маршрут','Зимние пейзажи и ледяные формы':'Қысқы табиғат пен мұз мүсіндері',
+'Едем за зимними пейзажами и необычными ледяными формами: застывшие сосульки под скалой, лёд и снег вокруг горной речки.':'Қысқы көріністер мен ерекше мұз пішіндерін тамашалауға барамыз: жартас астындағы қатқан сүңгілер, тау өзенінің айналасындағы мұз бен қар.',
+'В сторону Сибинских озёр':'Сибин көлдері жағына','Ледяные стены обрыва, которые зимой превращаются в настоящий хрусталь. Едем в сторону Сибинских озёр.':'Қыста нағыз хрустальға айналатын жарқабақтың мұзды қабырғалары. Сибин көлдері жағына барамыз.',
+'Водопад среди скал':'Жартастар арасындағы сарқырама','Водопад, который зимой обрастает огромными сосульками. Скалы, берёзы и виды, ради которых стоит выехать из города.':'Қыста алып сүңгілермен көмкерілетін сарқырама. Жартастар, қайыңдар және қаладан шығуға тұрарлық көріністер.',
+'Дегустация':'Дәм тату','Экскурсия на медовый маршрут':'Бал маршруты бойынша экскурсия',
+'Дегустируем, пробуем вкусности, общаемся, обедаем на свежем воздухе. Не просто экскурсия, а отличный повод интересно провести день.':'Дәм татамыз, тәттілерден ауыз тиеміз, әңгімелесеміз, таза ауада түстенеміз. Бұл жай экскурсия емес, күнді қызықты өткізуге тамаша себеп.',
+'История и традиции':'Тарих пен дәстүр','Культура и традиции старообрядцев':'Старообрядтардың мәдениеті мен дәстүрі',
+'Старинное село среди Алтайских гор, история которого связана со старообрядцами. Проведём день среди красивых пейзажей и познакомимся с людьми, которые хранят традиции родного села.':'Тарихы старообрядтармен байланысты, Алтай таулары арасындағы көне ауыл. Күнді әсем табиғат аясында өткізіп, туған ауылының дәстүрін сақтап отырған адамдармен танысамыз.',
+'Экскурсия по селу: история Поперечного, деревенский быт и рассказы о местных жителях':'Ауыл бойынша экскурсия: Поперечное тарихы, ауыл тұрмысы және жергілікті тұрғындар туралы әңгімелер',
+'Посиделки в сельском клубе — пообщаемся и вместе попоём песни':'Ауыл клубында бас қосу — әңгімелесіп, бірге ән саламыз',
+'Русская изба со старинной печью, которой больше 100 лет (если позволят снежные условия)':'Жасы 100 жылдан асқан көне пеші бар орыс үйі (қар жағдайы мүмкіндік берсе)',
+'Прогулка, горные виды и фотографии на память':'Серуен, тау көріністері және естелік фотосуреттер',
+'В стоимость входят трансфер из Усть-Каменогорска и обратно, сопровождение и экскурсионная программа.':'Бағаға Өскеменнен барып-қайту трансфері, жолбасшы және экскурсиялық бағдарлама кіреді.',
+'Пещера':'Үңгір','Пещера с подземным озером':'Жерасты көлі бар үңгір','Пещера с бирюзовым подземным озером. Выезд из Усть-Каменогорска с заездом в Семей.':'Көгілдір жерасты көлі бар үңгір. Өскеменнен шығып, Семейге соғамыз.',
+'Что хочется увидеть?':'Не көргіңіз келеді?','Выберите то, что откликается сильнее':'Көңіліңізге көбірек ұнайтынын таңдаңыз',
+'Лёд и замёрзшие водопады':'Мұз бен қатқан сарқырамалар','Старинное село и его жителей':'Көне ауыл мен оның тұрғындары','Попробовать местное':'Жергілікті дәмді татып көру','Пещеру и подземное озеро':'Үңгір мен жерасты көлі',
+'С кем поедете?':'Кіммен барасыз?','Укажем это в сообщении, чтобы проще подобрать дату':'Күнді таңдау оңай болуы үшін мұны хабарламаға жазамыз',
+'Один или вдвоём':'Жалғыз немесе екеуміз','С семьёй':'Отбасымен','С друзьями':'Достармен','С коллегами':'Әріптестермен',
+'Как поедете?':'Қалай барасыз?','К любому однодневному туру можно присоединиться на своём авто':'Кез келген бір күндік турға өз көлігіңізбен қосыла аласыз',
+'С вами, на вашем внедорожнике':'Сіздермен, сіздердің джиппен','На своей машине':'Өз көлігіммен',
+'Здравствуйте!':'Сәлеметсіз бе!','Здравствуйте! Хочу узнать о турах DriveJeepKZ':'Сәлеметсіз бе! DriveJeepKZ турлары туралы білгім келеді','Здравствуйте! Подскажите ближайшие даты туров.':'Сәлеметсіз бе! Турлардың ең жақын күндерін айтып жібересіз бе?',
+'Здравствуйте! Хочу подарочный сертификат на тур.':'Сәлеметсіз бе! Турға сыйлық сертификатын алғым келеді.','Здравствуйте! Хотим поехать компанией. Подскажите варианты.':'Сәлеметсіз бе! Достармен бірге барғымыз келеді. Қандай нұсқалар бар?',
+'Здравствуйте! Расскажите про туры по Казахстану.':'Сәлеметсіз бе! Қазақстан бойынша турларыңыз туралы айтып беріңізші.','Здравствуйте! У меня вопрос по туру.':'Сәлеметсіз бе! Тур бойынша сұрағым бар.','Здравствуйте! Хочу записаться на тур.':'Сәлеметсіз бе! Турға жазылғым келеді.'
+}
+};
 (function(){
 'use strict';
+var L=document.documentElement.lang;if(L!=='kk'&&L!=='en')L='ru';
+function norm(s){return String(s).replace(/\s+/g,' ').trim()}
+function tr(s){if(L==='ru'||s==null)return s;var v=I18N[L][norm(s)];return v!=null?v:s}
+/* сообщения в WhatsApp — на языке посетителя */
+var MSG={
+ ru:{tour:function(n,d,p,own){return 'Здравствуйте! Хочу поехать на тур «'+n+'».'+(d?' Желаемая дата: '+d+'.':'')+' Нас: '+p+'.'+(own?' Поедем на своей машине.':'')+(d?' Есть места?':' Подскажите ближайшую дату?')},
+     quiz:function(n,w,own){return 'Здравствуйте! Подобрали на сайте тур «'+n+'». Едем '+['вдвоём','с семьёй','с друзьями','с коллегами'][w]+(own?', на своей машине':'')+'. Подскажите ближайшую дату?'},
+     rent:{hi:'Здравствуйте! Хочу арендовать внедорожник',dates:'Даты',ppl:'Человек',where:'Куда',name:'Меня зовут '}},
+ en:{tour:function(n,d,p,own){return 'Hello! I’d like to go on the «'+n+'» tour.'+(d?' Preferred date: '+d+'.':'')+' Number of people: '+p+'.'+(own?' We’ll come in our own car.':'')+(d?' Are there places available?':' When is the nearest date?')},
+     quiz:function(n,w,own){return 'Hello! I picked the «'+n+'» tour on your website. We’re going '+['as a couple','with family','with friends','with colleagues'][w]+(own?', in our own car':'')+'. When is the nearest date?'},
+     rent:{hi:'Hello! I’d like to rent an SUV',dates:'Dates',ppl:'People',where:'Destination',name:'My name is '}},
+ kk:{tour:function(n,d,p,own){return 'Сәлеметсіз бе! «'+n+'» турына барғым келеді.'+(d?' Қалаған күн: '+d+'.':'')+' Адам саны: '+p+'.'+(own?' Өз көлігімізбен барамыз.':'')+(d?' Орын бар ма?':' Ең жақын күнін айтып жібересіз бе?')},
+     quiz:function(n,w,own){return 'Сәлеметсіз бе! Сайттан «'+n+'» турын таңдадық. '+['Екеуміз','Отбасымызбен','Достарымызбен','Әріптестерімізбен'][w]+' барамыз'+(own?', өз көлігімізбен':'')+'. Ең жақын күнін айтып жібересіз бе?'},
+     rent:{hi:'Сәлеметсіз бе! Джип жалға алғым келеді',dates:'Күндері',ppl:'Адам саны',where:'Бағыты',name:'Менің атым '}}
+}[L];
+/* перевод страницы */
+var CODE={ru:'РУС',kk:'ҚАЗ',en:'ENG'};
+if(L!=='ru'){try{
+  var d=I18N[L],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),ns=[];
+  while(w.nextNode()){var pn=w.currentNode.parentNode.nodeName;if(pn!=='SCRIPT'&&pn!=='STYLE')ns.push(w.currentNode)}
+  ns.forEach(function(n){var v=n.nodeValue,k=norm(v);if(!k)return;
+    if(d[k]!=null){n.nodeValue=v.match(/^\s*/)[0]+d[k]+v.match(/\s*$/)[0];return}
+    if(k.indexOf('✦')>-1)n.nodeValue=v.split('✦').map(function(p){var q=norm(p);return q&&d[q]!=null?p.replace(q,d[q]):p}).join('✦')});
+  document.querySelectorAll('[alt],[aria-label],[placeholder],[data-msg],input[type=radio]').forEach(function(el){
+    ['alt','aria-label','placeholder','data-msg','value'].forEach(function(a){var v=el.getAttribute(a);if(v){var t=tr(v);if(t!==v)el.setAttribute(a,t)}})});
+  document.title=d['@title'];var md=document.querySelector('meta[name=description]');if(md)md.content=d['@desc'];
+  var H1={en:['Altai and East Kazakhstan','in one day'],kk:['Алтай мен ШҚО','бір күнде']}[L];
+  var wr=function(s){return s.split(' ').map(function(x){return '<span class="m"><span class="w">'+x+'</span></span>'}).join(' ')};
+  document.getElementById('h1').innerHTML=wr(H1[0])+' <em>'+wr(H1[1])+'</em>';
+}catch(e){}}
+document.documentElement.classList.add('i18n-ok');
+document.getElementById('langCur').textContent=CODE[L];
+document.querySelectorAll('[data-l]').forEach(function(a){if(a.dataset.l===L)a.setAttribute('aria-current','true');
+  a.addEventListener('click',function(){try{localStorage.setItem('dj_lang',a.dataset.l)}catch(e){}})});
+(function(){var box=document.getElementById('lang'),btn=document.getElementById('langBtn');
+  function set(o){box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)}
+  btn.addEventListener('click',function(e){e.stopPropagation();set(!box.classList.contains('open'))});
+  document.addEventListener('click',function(e){if(!box.contains(e.target))set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open')){set(false);btn.focus()}});
+})();
 var WA='77054988889';
 function wa(m){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
 function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸'}
@@ -663,12 +909,14 @@ var TOURS=[
  {id:'konyr',f:'cave',name:'Коныр-Аулие',tag:'Пещера',sub:'Пещера с подземным озером',img:'img/konyr.jpg',
   desc:'Пещера с бирюзовым подземным озером. Выезд из Усть-Каменогорска с заездом в Семей.',price:null}
 ];
+if(L!=='ru')TOURS.forEach(function(t){['name','tag','sub','desc','incl','note'].forEach(function(k){if(t[k])t[k]=tr(t[k])});if(t.program)t.program=t.program.map(tr)});
 function priceHTML(t,full){
-  if(!t.price)return 'По запросу<small>уточняйте в WhatsApp</small>';
-  return (t.from?'от ':'')+money(t.price)+'<small>'+(full&&t.note?t.note:'с человека')+'</small>';
+  if(!t.price)return tr('По запросу')+'<small>'+tr('уточняйте в WhatsApp')+'</small>';
+  var m=money(t.price);if(t.from)m=L==='kk'?m+' бастап':L==='en'?'from '+m:'от '+m;
+  return m+'<small>'+(full&&t.note?t.note:tr('с человека'))+'</small>';
 }
 function byId(id){for(var i=0;i<TOURS.length;i++)if(TOURS[i].id===id)return TOURS[i]}
-function bindWA(root){(root||document).querySelectorAll('.wa-link').forEach(function(a){a.href=wa(a.dataset.msg||'Здравствуйте!');a.target='_blank';a.rel='noopener'})}
+function bindWA(root){(root||document).querySelectorAll('.wa-link').forEach(function(a){a.href=wa(a.dataset.msg||tr('Здравствуйте!'));a.target='_blank';a.rel='noopener'})}
 bindWA();
 
 /* шапка и плавающие кнопки */
@@ -691,7 +939,7 @@ TOURS.forEach(function(t,i){
   var el=document.createElement('article');el.className='tour';el.dataset.f=t.f;
   el.innerHTML='<span class="shine"></span><div class="img clipr"><img src="'+t.img+'" alt="'+t.name+'" loading="lazy" draggable="false"><span class="tag">'+t.tag+'</span><span class="num">'+String(i+1).padStart(2,'0')+'</span></div>'+
    '<div class="body"><h3>'+t.name+'</h3><div class="sub">'+t.sub+'</div><p>'+t.desc+'</p>'+
-   '<div class="foot"><div class="price">'+priceHTML(t)+'</div><button class="btn btn-sm">Записаться</button></div></div>';
+   '<div class="foot"><div class="price">'+priceHTML(t)+'</div><button class="btn btn-sm">'+tr('Записаться')+'</button></div></div>';
   el.querySelector('button').onclick=function(){openTour(t.id)};
   el.querySelector('.img').onclick=function(){openTour(t.id)};
   track.appendChild(el);
@@ -761,11 +1009,8 @@ window.addEventListener('keydown',function(e){if(e.key==='Escape'){document.quer
 
 var modal=$('modal'),curT=null;
 function tourMsg(){
-  var t=curT,d=$('mDate').value,p=$('mPpl').value,own=$('mOwn').checked;
-  var m='Здравствуйте! Хочу поехать на тур «'+t.name+'».';
-  if(d){var a=d.split('-');m+=' Желаемая дата: '+a[2]+'.'+a[1]+'.'}
-  m+=' Нас: '+p+'.';if(own)m+=' Поедем на своей машине.';
-  return m+(d?' Есть места?':' Подскажите ближайшую дату?');
+  var d=$('mDate').value,a=d?d.split('-'):null;
+  return MSG.tour(curT.name,a?a[2]+'.'+a[1]:'',$('mPpl').value,$('mOwn').checked);
 }
 function updBtn(){$('mBtn').href=wa(tourMsg())}
 ['mDate','mPpl','mOwn'].forEach(function(id){$(id).addEventListener('change',updBtn);$(id).addEventListener('input',updBtn)});
@@ -773,7 +1018,7 @@ function openTour(id){
   var t=byId(id);curT=t;
   $('mImg').src=t.img;$('mImg').alt=t.name;$('mSub').textContent=t.sub;$('mTitle').textContent=t.name;$('mDesc').textContent=t.desc;
   var pr=$('mProg');pr.innerHTML='';
-  if(t.program){pr.innerHTML='<h4>Программа</h4><ol>'+t.program.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+(t.incl?'<div class="incl">'+t.incl+'</div>':'')}
+  if(t.program){pr.innerHTML='<h4>'+tr('Программа')+'</h4><ol>'+t.program.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+(t.incl?'<div class="incl">'+t.incl+'</div>':'')}
   $('mPrice').innerHTML=priceHTML(t,true);
   var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('mDate').min=d.toISOString().slice(0,10);
   updBtn();openM(modal);modal.querySelector('.sheet').scrollTop=0;
@@ -792,6 +1037,7 @@ var Q=[
  {q:'Как поедете?',hint:'К любому однодневному туру можно присоединиться на своём авто',o:[
    ['🚙','С вами, на вашем внедорожнике','с вами'],['🚗','На своей машине','на своей машине']]}
 ];
+if(L!=='ru')Q.forEach(function(q){q.q=tr(q.q);q.hint=tr(q.hint);q.o.forEach(function(o){o[1]=tr(o[1])})});
 var qbox=$('qbox'),ans=[];
 function qAnim(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!qbox.animate)return;
   qbox.querySelectorAll('.qstep>*,.qopt,.qres>*,.qres .row>*').forEach(function(el,i){el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*45,easing:'cubic-bezier(0.23,1,0.32,1)',fill:'backwards'})})}
@@ -802,19 +1048,19 @@ function qRender(){
     var q=Q[s];
     html+='<div class="qstep"><h3>'+q.q+'</h3><div class="hint">'+q.hint+'</div><div class="qopts">'+
       q.o.map(function(o,i){return '<button class="qopt" data-i="'+i+'"><span class="e">'+o[0]+'</span>'+o[1]+'</button>'}).join('')+'</div>'+
-      (s?'<button class="qback" data-back>← Назад</button>':'')+'</div>';
+      (s?'<button class="qback" data-back>'+tr('← Назад')+'</button>':'')+'</div>';
     qbox.innerHTML=html;
     qbox.querySelectorAll('.qopt').forEach(function(b){b.onclick=function(){ans.push(q.o[+b.dataset.i]);qRender()}});
     qAnim();
     var bk=qbox.querySelector('[data-back]');if(bk)bk.onclick=function(){ans.pop();qRender()};
   } else {
     var pick=ans[0][2],list=pick==='ice'?TOURS.filter(function(t){return t.f==='ice'}):[byId(pick)],t=list[0];
-    var msg='Здравствуйте! Подобрали на сайте тур «'+t.name+'». Едем '+ans[1][2]+(ans[2][2]==='на своей машине'?', на своей машине':'')+'. Подскажите ближайшую дату?';
-    html+='<div class="qres"><img src="'+t.img+'" alt="'+t.name+'"><div><div class="lbl">Вам подойдёт</div><h3>'+t.name+'</h3><p>'+t.desc+'</p>'+
-      (list.length>1?'<p style="margin-top:8px">Похожие маршруты: '+list.slice(1).map(function(x){return x.name}).join(', ')+'.</p>':'')+
+    var msg=MSG.quiz(t.name,Q[1].o.indexOf(ans[1]),Q[2].o.indexOf(ans[2])===1);
+    html+='<div class="qres"><img src="'+t.img+'" alt="'+t.name+'"><div><div class="lbl">'+tr('Вам подойдёт')+'</div><h3>'+t.name+'</h3><p>'+t.desc+'</p>'+
+      (list.length>1?'<p style="margin-top:8px">'+tr('Похожие маршруты:')+' '+list.slice(1).map(function(x){return x.name}).join(', ')+'.</p>':'')+
       '<div class="price" style="margin-top:12px;color:#fff">'+priceHTML(t).replace('<small>','<small style="color:#cfe2e8">')+'</div>'+
-      '<div class="row"><a class="btn wa-link" data-msg="'+esc(msg)+'">Записаться в WhatsApp</a><button class="btn btn-ghost" data-more>Подробнее</button></div></div></div>'+
-      '<button class="qback" data-restart>Пройти заново</button>';
+      '<div class="row"><a class="btn wa-link" data-msg="'+esc(msg)+'">'+tr('Записаться в WhatsApp')+'</a><button class="btn btn-ghost" data-more>'+tr('Подробнее')+'</button></div></div></div>'+
+      '<button class="qback" data-restart>'+tr('Пройти заново')+'</button>';
     qbox.innerHTML=html;bindWA(qbox);
     qbox.querySelector('[data-more]').onclick=function(){openTour(t.id)};
     qbox.querySelector('[data-restart]').onclick=function(){ans=[];qRender()};
@@ -827,11 +1073,11 @@ qRender();
 $('rentForm').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;function v(n){var el=f.elements[n];return el?(el.value||'').trim():''}
   function dt(s){if(!s)return '';var a=s.split('-');return a[2]+'.'+a[1]}
-  var m='Здравствуйте! Хочу арендовать внедорожник ('+v('drv')+').';
-  if(v('from'))m+=' Даты: '+dt(v('from'))+(v('to')?' — '+dt(v('to')):'')+'.';
-  m+=' Человек: '+v('ppl')+'.';
-  if(v('where'))m+=' Куда: '+v('where')+'.';
-  if(v('name'))m+=' Меня зовут '+v('name')+'.';
+  var R=MSG.rent,m=R.hi+' ('+v('drv')+').';
+  if(v('from'))m+=' '+R.dates+': '+dt(v('from'))+(v('to')?' — '+dt(v('to')):'')+'.';
+  m+=' '+R.ppl+': '+v('ppl')+'.';
+  if(v('where'))m+=' '+R.where+': '+v('where')+'.';
+  if(v('name'))m+=' '+R.name+v('name')+'.';
   var a=document.createElement('a');a.href=wa(m);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
 });
 
