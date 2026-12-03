@@ -549,19 +549,19 @@ footer a:hover{color:var(--acc-t)}
     <h2 class="h2 reveal">Машины и снегоходы для своей поездки</h2>
     <p class="lead">Хотите поехать своим маршрутом и в своём темпе? Возьмите машину, снегоход или туристическое снаряжение. Напишите, куда и когда собираетесь, — расскажем условия.</p>
     <div class="fleet">
-      <a class="car car-hero reveal wa-link" data-msg="Здравствуйте! Хочу арендовать экспедиционный Toyota Land Cruiser Prado. Подскажите условия."><div class="pic clipr"><img src="img/car-prado-exp.jpg" alt="Экспедиционный Toyota Land Cruiser Prado в горах" loading="lazy"></div><div class="b"><span class="type">Экспедиционный внедорожник</span><h3>Toyota Land Cruiser Prado</h3><p>Подготовлен для бездорожья: шноркель, бокс на крыше, маркиза, силовой бампер с фарами, внедорожная резина.</p><span class="go">Узнать условия →</span></div></a>
-      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия."><div class="pic clipr"><img src="img/car-prado.jpg" alt="Toyota Land Cruiser Prado" loading="lazy"></div><div class="b"><span class="type">Внедорожник</span><h3>Toyota Land Cruiser Prado</h3><span class="go">Узнать условия →</span></div></a>
-      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия."><div class="pic clipr"><img src="img/car-rav4.jpg" alt="Toyota RAV4" loading="lazy"></div><div class="b"><span class="type">Кроссовер</span><h3>Toyota RAV4</h3><span class="go">Узнать условия →</span></div></a>
-      <a class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия."><div class="pic clipr"><img src="img/car-camry.jpg" alt="Toyota Camry" loading="lazy"></div><div class="b"><span class="type">Седан</span><h3>Toyota Camry</h3><span class="go">Узнать условия →</span></div></a>
-      <a class="car reveal wa-link" data-msg="Здравствуйте! Хотим покататься на снегоходах с гидом. Подскажите свободные даты и стоимость гида."><div class="pic clipr"><img src="img/car-skidoo.jpg" alt="Снегоход DriveJeepKZ в зимнем лесу" loading="lazy"></div><div class="b"><span class="type">Снегоход · с гидом</span><h3>Снегоходы</h3><span class="cost">от 40 000 ₸ <small>за час</small></span><span class="go">Узнать условия →</span></div></a>
-      <a class="car car-gear reveal wa-link" data-msg="Здравствуйте! Нужен туристический инвентарь в аренду. Подскажите, что есть."><div class="pic"><span class="em" aria-hidden="true">⛺</span></div><div class="b"><span class="type">Снаряжение</span><h3>Туристический инвентарь</h3><p>Подскажем, что есть в наличии под ваш маршрут.</p><span class="go">Спросить →</span></div></a>
+      <a data-row="rent-prado-exp" class="car car-hero reveal wa-link" data-msg="Здравствуйте! Хочу арендовать экспедиционный Toyota Land Cruiser Prado. Подскажите условия."><div class="pic clipr"><img src="img/car-prado-exp.jpg" alt="Экспедиционный Toyota Land Cruiser Prado в горах" loading="lazy"></div><div class="b"><span class="type">Экспедиционный внедорожник</span><h3 data-f="name">Toyota Land Cruiser Prado</h3><p>Подготовлен для бездорожья: шноркель, бокс на крыше, маркиза, силовой бампер с фарами, внедорожная резина.</p><span class="cost" data-f="price" hidden></span><span class="go">Узнать условия →</span></div></a>
+      <a data-row="rent-prado" class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Land Cruiser Prado. Подскажите условия."><div class="pic clipr"><img src="img/car-prado.jpg" alt="Toyota Land Cruiser Prado" loading="lazy"></div><div class="b"><span class="type">Внедорожник</span><h3 data-f="name">Toyota Land Cruiser Prado</h3><span class="cost" data-f="price" hidden></span><span class="go">Узнать условия →</span></div></a>
+      <a data-row="rent-rav4" class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota RAV4. Подскажите условия."><div class="pic clipr"><img src="img/car-rav4.jpg" alt="Toyota RAV4" loading="lazy"></div><div class="b"><span class="type">Кроссовер</span><h3 data-f="name">Toyota RAV4</h3><span class="cost" data-f="price" hidden></span><span class="go">Узнать условия →</span></div></a>
+      <a data-row="rent-camry" class="car reveal wa-link" data-msg="Здравствуйте! Хочу арендовать Toyota Camry. Подскажите условия."><div class="pic clipr"><img src="img/car-camry.jpg" alt="Toyota Camry" loading="lazy"></div><div class="b"><span class="type">Седан</span><h3 data-f="name">Toyota Camry</h3><span class="cost" data-f="price" hidden></span><span class="go">Узнать условия →</span></div></a>
+      <a class="car reveal wa-link" data-msg="Здравствуйте! Хотим покататься на снегоходах с гидом. Подскажите свободные даты и стоимость гида."><div class="pic clipr"><img src="img/car-skidoo.jpg" alt="Снегоход DriveJeepKZ в зимнем лесу" loading="lazy"></div><div class="b"><span class="type">Снегоход · с гидом</span><h3>Снегоходы</h3><span class="cost"><span id="snowFrom">от 40 000 ₸</span> <small>за час</small></span><span class="go">Узнать условия →</span></div></a>
+      <a data-row="gear" class="car car-gear reveal wa-link" data-msg="Здравствуйте! Нужен туристический инвентарь в аренду. Подскажите, что есть."><div class="pic"><span class="em" aria-hidden="true">⛺</span></div><div class="b"><span class="type">Снаряжение</span><h3 data-f="name">Туристический инвентарь</h3><p>Подскажем, что есть в наличии под ваш маршрут.</p><span class="cost" data-f="price" hidden></span><span class="go">Спросить →</span></div></a>
     </div>
     <div class="sled reveal">
       <div class="sled-t"><span class="kicker">Снегоходы</span><h3>Катаемся только с гидом</h3><p>Снегоходы выдаём вместе с гидом. Услуги гида оплачиваются отдельно — одна цена на всю группу, до пяти снегоходов.</p></div>
       <div class="sled-p">
-        <div><b>40 000 ₸</b><span>1 час</span></div>
-        <div><b>70 000 ₸</b><span>2 часа</span></div>
-        <div><b>140 000 ₸</b><span>весь день</span></div>
+        <div data-row="snow-1h"><b data-f="price">40 000 ₸</b><span>1 час</span></div>
+        <div data-row="snow-2h"><b data-f="price">70 000 ₸</b><span>2 часа</span></div>
+        <div data-row="snow-day"><b data-f="price">140 000 ₸</b><span>весь день</span></div>
       </div>
       <a class="btn wa-link" data-msg="Здравствуйте! Хотим покататься на снегоходах с гидом. Подскажите свободные даты и стоимость гида.">Забронировать снегоход</a>
     </div>
@@ -1105,7 +1105,7 @@ document.querySelectorAll('#h1 .w').forEach(function(w,i){w.style.animationDelay
 /* карточки маршрутов */
 var track=$('track');
 TOURS.forEach(function(t,i){
-  var el=document.createElement('article');el.className='tour';el.dataset.f=t.f;
+  var el=document.createElement('article');el.className='tour';el.dataset.f=t.f;el.dataset.id=t.id;
   el.innerHTML='<span class="shine"></span><div class="img clipr"><img src="'+t.img+'" alt="'+t.name+'" loading="lazy" draggable="false"><span class="tag">'+t.tag+'</span><span class="num">'+String(i+1).padStart(2,'0')+'</span></div>'+
    '<div class="body"><h3>'+t.name+'</h3><div class="sub">'+t.sub+'</div><p>'+t.desc+'</p>'+
    '<div class="foot"><div class="price">'+priceHTML(t)+'</div><button class="btn btn-sm">'+tr('Записаться')+'</button></div></div>';
@@ -1113,6 +1113,36 @@ TOURS.forEach(function(t,i){
   el.querySelector('.img').onclick=function(){openTour(t.id)};
   track.appendChild(el);
 });
+
+/* цены из Google Таблицы владельца (tablica.js ниже зовёт window.onSheet). Пустая ячейка — остаётся цена сайта */
+window.onSheet=function(rows){
+  function num(v){var d=String(v||'').replace(/\D/g,'');return d?parseInt(d,10):null}
+  function isFrom(v){return /^\s*от/i.test(v||'')}
+  function fmt(v,from){var n=num(v);if(n==null)return null;var m=money(n);return (from||isFrom(v))?(L==='kk'?m+' бастап':L==='en'?'from '+m:'от '+m):m}
+  var vis_changed=false,snow={};
+  rows.forEach(function(x){
+    var t=byId(x.kod);
+    if(t){
+      var n=num(x.price);if(n!=null){t.price=n;t.from=isFrom(x.price)}
+      var n2=num(x.price2);if(n2!=null){var m2=money(n2);t.note=L==='en'?'meals not included · '+m2+' with meals':L==='kk'?'тамақсыз · тамақпен '+m2:'без питания · '+m2+' с питанием'}
+      if(x.name&&L==='ru')t.name=x.name;
+      var el=track.querySelector('[data-id="'+t.id+'"]');
+      if(el){el.querySelector('.price').innerHTML=priceHTML(t);
+        if(x.name&&L==='ru'){el.querySelector('h3').textContent=x.name;el.querySelector('img').alt=x.name}
+        var off=x.on?'0':'1';if(el.dataset.off!==off){el.dataset.off=off;if(!x.on)el.hidden=true;else el.hidden=false;vis_changed=true}}
+      return}
+    if(/^snow-/.test(x.kod)){snow[x.kod]=num(x.price);var b=document.querySelector('[data-row="'+x.kod+'"] [data-f=price]');if(b&&num(x.price)!=null)b.textContent=money(num(x.price));return}
+    var c=document.querySelector('a[data-row="'+x.kod+'"] .cost[data-f=price]');
+    if(c){var f=fmt(x.price);c.hidden=!f;if(f)c.textContent=f}
+  });
+  var a=snow['snow-1h'],b2=snow['snow-2h'],d=snow['snow-day'];
+  if(a!=null)$('snowFrom').textContent=fmt(a,true);
+  if(a!=null&&b2!=null&&d!=null){var A=money(a),B=money(b2),C=money(d);
+    $('sledHint').textContent=L==='en'?'Snowmobiles come with a guide only. 1 hour — '+A+', 2 hours — '+B+', full day — '+C+'; the guide is paid separately.':
+      L==='kk'?'Қаршаналарды тек гидпен береміз. 1 сағат — '+A+', 2 сағат — '+B+', күні бойы — '+C+'; гид бөлек төленеді.':
+      'Снегоходы выдаём только с гидом. Час — '+A+', 2 часа — '+B+', день — '+C+'; гид оплачивается отдельно.'}
+  if(vis_changed){try{buildPins();paint()}catch(e){}}
+};
 
 /* машинка-ползунок */
 var road=$('road'),jeep=$('jeep'),fill=$('roadFill'),pins=$('pins'),hint=$('jeepHint'),tIdx=$('tIdx'),tTotal=$('tTotal'),prevB=$('tPrev'),nextB=$('tNext');
@@ -1164,7 +1194,7 @@ prevB.onclick=function(){go(cur-1)};nextB.onclick=function(){seen();go(cur+1)};
 /* фильтры */
 document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){
   document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===c)});
-  [].forEach.call(track.children,function(p){p.hidden=!(c.dataset.f==='all'||p.dataset.f===c.dataset.f)});
+  [].forEach.call(track.children,function(p){p.hidden=p.dataset.off==='1'||!(c.dataset.f==='all'||p.dataset.f===c.dataset.f)});
   track.scrollLeft=0;buildPins();paint();
 }});
 window.addEventListener('resize',function(){buildPins();paint()});window.addEventListener('load',function(){buildPins();paint()});buildPins();paint();
@@ -1305,6 +1335,55 @@ var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.tar
 document.querySelectorAll('video[data-src]').forEach(function(v){vio.observe(v)});
 var hv=document.querySelector('.hero-video');
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=hv.play();if(p&&p.catch)p.catch(function(){})}else hv.pause()})}).observe(hv);
+})();
+</script>
+<script>
+/* ЦЕНЫ И УСЛУГИ ИЗ GOOGLE ТАБЛИЦЫ ВЛАДЕЛЬЦА (Verba, Z-584). Универсальный загрузчик.
+   Таблица: Раздел | Код (не менять) | Название | Цена | Цена 2 | Показывать (да/нет).
+   Разметка: контейнер строки  data-row="КОД"
+             внутри            data-f="name" / data-f="price" / data-f="price2"
+             пункты подбора    data-row-opt="КОД"  (прячутся вместе с карточкой)
+   Пустая ячейка — остаётся текст страницы. Таблица недоступна — остаётся страница как есть.
+   Особое (калькуляторы, цены в текстах) — window.onSheet(rows) на сайте. */
+(function(){
+var ID='1roT7DAP3w6LTzeBLb4V9znBeQsmdu_QNbVe-zlhl8Gc';
+if(!ID||ID.indexOf('__')===0)return;
+function csv(t){var rows=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}return rows}
+function lang(){var l=(document.documentElement.lang||'ru').slice(0,2);return l==='en'?'en':'ru'}
+function money(v){v=String(v||'').trim();if(!v)return null;
+  var L=(document.documentElement.lang||'ru').slice(0,2);
+  var t=v.replace(/\d(?:[\d\s\u00a0]*\d)?/g,function(m){var n=parseInt(m.replace(/\D/g,''),10);
+    return L==='en'?n.toLocaleString('en-US'):n.toLocaleString('ru-RU').replace(/\s/g,' ')})
+   .replace(/\s*(₸|тг|тенге)?\s*$/i,'');
+  if(/₸|тг|тенге/i.test(v)||/\d\s*$/.test(v))t+=' ₸';
+  return t.replace(/^(от|до)\s+(.*)$/i,function(m,w,x){w=w.toLowerCase();
+    if(L==='en')return (w==='от'?'from ':'up to ')+x;
+    if(L==='kk')return x+(w==='от'?'-ден':'-ге дейін');
+    return w+' '+x})}
+var ROWS=null;
+/* поля только своей строки — вложенные data-row не задеваем */
+function own(el,f){return Array.prototype.filter.call(el.querySelectorAll('[data-f='+f+']'),function(n){return n.closest('[data-row]')===el})}
+function apply(){if(!ROWS)return;ROWS.forEach(function(x){
+  document.querySelectorAll('[data-row="'+x.kod+'"]').forEach(function(el){
+    el.style.display=x.on?'':'none';
+    if(x.name&&(document.documentElement.lang||'ru').slice(0,2)==='ru')own(el,'name').forEach(function(n){n.textContent=x.name});
+    var p=money(x.price),p2=money(x.price2);
+    if(p)own(el,'price').forEach(function(n){n.textContent=p});
+    if(p2)own(el,'price2').forEach(function(n){n.textContent=p2});});
+  document.querySelectorAll('[data-row-opt="'+x.kod+'"]').forEach(function(o){o.style.display=x.on?'':'none'});});
+  if(typeof window.onSheet==='function')try{window.onSheet(ROWS)}catch(e){}}
+fetch('https://docs.google.com/spreadsheets/d/'+ID+'/export?format=csv',{cache:'no-store'}) /* export, не gviz: gviz теряет «от 15000» среди чисел */
+ .then(function(r){return r.ok?r.text():Promise.reject()}).then(function(t){
+  ROWS=csv(t).slice(1).filter(function(r){return r[1]&&r[1].trim()}).map(function(r){return{
+    razdel:(r[0]||'').trim(),kod:r[1].trim().toLowerCase(),name:(r[2]||'').trim(),price:r[3],price2:r[4],
+    on:!/^\s*(нет|no|жоқ|0)\s*$/i.test(r[5]||'')}});
+  window.SHEET_ROWS=ROWS;apply();
+  /* после смены языка — применить снова */
+  new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }).catch(function(){});
 })();
 </script>
 </body>
