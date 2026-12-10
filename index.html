@@ -1255,8 +1255,9 @@ function qRender(){
   } else {
     var pick=ans[0][2],list=pick==='ice'?TOURS.filter(function(t){return t.f==='ice'}):[byId(pick)],t=list[0];
     var msg=MSG.quiz(t.name,Q[1].o.indexOf(ans[1]),Q[2].o.indexOf(ans[2])===1);
-    html+='<div class="qres"><img src="'+t.img+'" alt="'+t.name+'"><div><div class="lbl">'+tr('Вам подойдёт')+'</div><h3>'+t.name+'</h3><p>'+t.desc+'</p>'+
-      (list.length>1?'<p style="margin-top:8px">'+tr('Похожие маршруты:')+' '+list.slice(1).map(function(x){return x.name}).join(', ')+'.</p>':'')+
+    /* t.name может прийти из Google Таблицы владельца (onSheet) — только экранированным (Z-592-Г) */
+    html+='<div class="qres"><img src="'+t.img+'" alt="'+esc(String(t.name))+'"><div><div class="lbl">'+tr('Вам подойдёт')+'</div><h3>'+esc(String(t.name))+'</h3><p>'+t.desc+'</p>'+
+      (list.length>1?'<p style="margin-top:8px">'+tr('Похожие маршруты:')+' '+list.slice(1).map(function(x){return esc(String(x.name))}).join(', ')+'.</p>':'')+
       '<div class="price" style="margin-top:12px;color:#fff">'+priceHTML(t).replace('<small>','<small style="color:#cfe2e8">')+'</div>'+
       '<div class="row"><a class="btn wa-link" data-msg="'+esc(msg)+'">'+tr('Записаться в WhatsApp')+'</a><button class="btn btn-ghost" data-more>'+tr('Подробнее')+'</button></div></div></div>'+
       '<button class="qback" data-restart>'+tr('Пройти заново')+'</button>';
@@ -1363,6 +1364,9 @@ function money(v){v=String(v||'').trim();if(!v)return null;
     if(L==='en')return (w==='от'?'from ':'up to ')+x;
     if(L==='kk')return x+(w==='от'?'-ден':'-ге дейін');
     return w+' '+x})}
+/* Z-592-Г: ячейки таблицы — данные, а не разметка. Знаки HTML убираются здесь, один раз,
+   чтобы ни один onSheet сайта не вставил текст владельца в страницу как код (innerHTML). */
+function bez(v){return String(v==null?'':v).replace(/[<>`]/g,'').replace(/"/g,'\u201d').replace(/'/g,'\u2019')}
 var ROWS=null;
 /* поля только своей строки — вложенные data-row не задеваем */
 function own(el,f){return Array.prototype.filter.call(el.querySelectorAll('[data-f='+f+']'),function(n){return n.closest('[data-row]')===el})}
@@ -1378,7 +1382,7 @@ function apply(){if(!ROWS)return;ROWS.forEach(function(x){
 fetch('https://docs.google.com/spreadsheets/d/'+ID+'/export?format=csv',{cache:'no-store'}) /* export, не gviz: gviz теряет «от 15000» среди чисел */
  .then(function(r){return r.ok?r.text():Promise.reject()}).then(function(t){
   ROWS=csv(t).slice(1).filter(function(r){return r[1]&&r[1].trim()}).map(function(r){return{
-    razdel:(r[0]||'').trim(),kod:r[1].trim().toLowerCase(),name:(r[2]||'').trim(),price:r[3],price2:r[4],
+    razdel:bez((r[0]||'').trim()),kod:bez(r[1].trim().toLowerCase()),name:bez((r[2]||'').trim()),price:bez(r[3]),price2:bez(r[4]),
     on:!/^\s*(нет|no|жоқ|0)\s*$/i.test(r[5]||'')}});
   window.SHEET_ROWS=ROWS;apply();
   /* после смены языка — применить снова */
