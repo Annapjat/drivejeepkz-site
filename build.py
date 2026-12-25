@@ -8,13 +8,14 @@
 Запуск:  python3 build.py            — собрать
          python3 build.py --local    — собрать только из data/, без интернета
 """
-import csv, datetime as dt, html, io, json, os, re, shutil, sys, urllib.parse, urllib.request
+import csv, datetime as dt, html, io, json, os, re, shutil, sys, urllib.parse, urllib.request, zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8")) if (ROOT / "config.json").exists() else {}
-LISTY = ["Настройки", "Туры", "Программа", "Выезды", "Отзывы", "Команда", "Форматы", "Вопросы"]
+LISTY = ["Настройки", "Туры", "Программа", "Выезды", "Аренда", "Отзывы", "Команда", "Форматы", "Вопросы"]
 SEGODNYA = dt.date.today()
 MES = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 MES_IM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
@@ -42,20 +43,88 @@ def chitat_csv(tekst):
     return out
 
 
+NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+      "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+
+
+def xlsx_listy(b):
+    """Вся таблица одним файлом (экспорт xlsx): {лист: [[ячейки]]}. Даты → дд.мм.гггг, числа без «.0».
+    Не gviz: gviz угадывает тип колонки и теряет «от 20000» среди чисел (замер прошлой версии сайта)."""
+    z = zipfile.ZipFile(io.BytesIO(b))
+    ss = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS):
+            ss.append("".join(t.text or "" for t in si.iter(f"{{{NS['m']}}}t")))
+    daty_stil = set()
+    if "xl/styles.xml" in z.namelist():
+        st = ET.fromstring(z.read("xl/styles.xml"))
+        svoi = {int(n.get("numFmtId")): n.get("formatCode", "").lower() for n in st.findall("m:numFmts/m:numFmt", NS)}
+        for i, xf in enumerate(st.findall("m:cellXfs/m:xf", NS)):
+            fid = int(xf.get("numFmtId", "0"))
+            kod = re.sub(r'"[^"]*"|\[[^\]]*\]', "", svoi.get(fid, ""))
+            if 14 <= fid <= 22 or (fid in svoi and re.search(r"[dy]", kod)):
+                daty_stil.add(i)
+    rels = {r.get("Id"): r.get("Target") for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
+    out = {}
+    for sh in ET.fromstring(z.read("xl/workbook.xml")).findall("m:sheets/m:sheet", NS):
+        cel = rels[sh.get(f"{{{NS['r']}}}id")].lstrip("/")
+        cel = cel if cel.startswith("xl/") else "xl/" + cel
+        stroki = []
+        for row in ET.fromstring(z.read(cel)).iter(f"{{{NS['m']}}}row"):
+            r = {}
+            for c in row.findall("m:c", NS):
+                ref = re.match(r"([A-Z]+)", c.get("r")).group(1)
+                col = 0
+                for ch in ref:
+                    col = col * 26 + ord(ch) - 64
+                t, v = c.get("t"), c.find("m:v", NS)
+                if t == "s":
+                    val = ss[int(v.text)] if v is not None else ""
+                elif t == "inlineStr":
+                    val = "".join(x.text or "" for x in c.iter(f"{{{NS['m']}}}t"))
+                else:
+                    val = v.text if v is not None else ""
+                    if t in (None, "n") and val and int(c.get("s", "0")) in daty_stil:
+                        try:
+                            val = (dt.date(1899, 12, 30) + dt.timedelta(days=float(val))).strftime("%d.%m.%Y")
+                        except ValueError:
+                            pass
+                    elif t in (None, "n") and re.fullmatch(r"-?\d+\.0", val or ""):
+                        val = val[:-2]
+                r[col - 1] = val
+            if r:
+                stroki.append([r.get(i, "") for i in range(max(r) + 1)])
+        out[sh.get("name").strip()] = stroki
+    return out
+
+
+def v_csv(stroki):
+    buf = io.StringIO()
+    csv.writer(buf).writerows(stroki)
+    return buf.getvalue()
+
+
 def zagruzit(lokalno):
     sid = CFG.get("sheet_id", "").strip()
+    iz_tablicy = {}
+    if sid and not lokalno:
+        try:
+            req = urllib.request.Request(f"https://docs.google.com/spreadsheets/d/{sid}/export?format=xlsx",
+                                         headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                b = r.read()
+            if b[:2] != b"PK":
+                raise ValueError("пришёл не файл таблицы — таблица закрыта? Нужен доступ «Все, у кого есть ссылка: читатель»")
+            iz_tablicy = xlsx_listy(b)
+        except Exception as ex:
+            preduprezhdeniya.append(f"таблица не скачалась ({ex}); беру файлы data/")
     dannye = {}
     for l in LISTY:
-        tekst = None
-        if sid and not lokalno:
-            url = (f"https://docs.google.com/spreadsheets/d/{sid}/gviz/tq?tqx=out:csv&sheet="
-                   + urllib.parse.quote(l))
-            try:
-                with urllib.request.urlopen(url, timeout=30) as r:
-                    tekst = r.read().decode("utf-8")
-            except Exception as e:
-                preduprezhdeniya.append(f"лист «{l}» не скачался из таблицы ({e}); беру data/{l}.csv")
-        if tekst is None:
+        if l in iz_tablicy:
+            tekst = v_csv(iz_tablicy[l])
+        else:
+            if iz_tablicy:
+                preduprezhdeniya.append(f"в таблице нет листа «{l}»; беру data/{l}.csv")
             f = ROOT / "data" / f"{l}.csv"
             tekst = f.read_text(encoding="utf-8") if f.exists() else ""
         dannye[l] = chitat_csv(tekst)
@@ -92,7 +161,8 @@ def dengi(v):
     cif = re.sub(r"[^\d]", "", v or "")
     if not cif:
         return ""
-    return f"{int(cif):,}".replace(",", " ") + " ₸"
+    pre = "от " if re.match(r"\s*от\b", v or "", re.I) else ("до " if re.match(r"\s*до\b", v or "", re.I) else "")
+    return pre + f"{int(cif):,}".replace(",", " ") + " ₸"
 
 
 TRANSLIT = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюяәғқңөұүһі",
@@ -149,7 +219,7 @@ def wa(nastr, tekst):
 
 
 MENU = [("/odnodnevnye/", "Однодневные"), ("/mnogodnevnye/", "Многодневные"), ("/raspisanie/", "Расписание"),
-        ("/individualnye/", "Индивидуальные"), ("/korporativnye/", "Корпоративные"), ("/o-nas/", "О нас"),
+        ("/individualnye/", "Индивидуальные"), ("/korporativnye/", "Корпоративные"), ("/arenda/", "Аренда"), ("/o-nas/", "О нас"),
         ("/kontakty/", "Контакты")]
 
 
@@ -470,6 +540,30 @@ def format_stranitsa(S, klyuch_, put, h1, lead, tekst_wa):
     return stranitsa(S, put, f"{h1} — {N.get('название')}", lead, telo)
 
 
+def arenda(S):
+    N = S["nastr"]
+    gruppy = {}
+    for a in S["arenda"]:
+        if da(a.get("показывать") or "да") and a.get("название"):
+            gruppy.setdefault((a.get("раздел") or "другое").strip().lower(), []).append(a)
+    imena = {"машина": "Машины", "снегоход": "Снегоходы", "инвентарь": "Снаряжение"}
+    bloki = ""
+    for g, xs in gruppy.items():
+        karty = ""
+        for a in xs:
+            f = foto(a.get("фото"))
+            tsena = (f'<span class="price">{e(dengi(a.get("цена")))}<small>{e(a.get("к цене"))}</small></span>' if dengi(a.get("цена"))
+                     else '<span class="price">Узнать условия<small>ответим в WhatsApp</small></span>')
+            karty += f"""<div class="card">{f'<div class="card-img"><img src="{e(f)}" alt="{e(a.get("название"))}" loading="lazy"></div>' if f else ''}
+  <div class="card-body"><h3>{e(a.get('название'))}</h3><p class="muted">{e(a.get('описание'))}</p>
+  <div class="card-foot">{tsena}<a class="btn btn-sm btn-acc" href="{e(wa(N, f"Здравствуйте! Хочу узнать условия аренды: {a.get('название')}."))}" target="_blank" rel="noopener">Узнать</a></div></div></div>"""
+        bloki += f'<section class="group"><h2 class="h-group">{e(imena.get(g, g.capitalize()))}</h2><div class="grid">{karty}</div></section>'
+    telo = f"""<section class="page-head"><div class="wrap"><p class="crumbs"><a href="/">Главная</a> / Аренда</p>
+ <h1>Аренда машин и снегоходов</h1><p class="lead">Хотите поехать своим маршрутом и в своём темпе? Напишите, куда и когда собираетесь, — расскажем условия. Цены на машины и инвентарь зависят от срока и сезона.</p></div></section>
+<div class="wrap block">{bloki or '<p class="note">Напишите нам — расскажем, что есть в наличии.</p>'}</div>{cta(S, "Здравствуйте! Хочу узнать об аренде.")}"""
+    return stranitsa(S, "/arenda/", f"Аренда внедорожников и снегоходов — {N.get('название')}", "Аренда Toyota Land Cruiser Prado, RAV4, Camry и снегоходов с гидом в Усть-Каменогорске", telo)
+
+
 def o_nas(S):
     N = S["nastr"]
     podhod = "".join(f'<li><span class="num">{i:02d}</span><p>{e(x)}</p></li>' for i, x in enumerate(spisok(N.get("наш подход")), 1))
@@ -549,7 +643,7 @@ def podgotovit(d):
         vyezdy[k].sort(key=lambda x: x["_s"])
     vse.sort(key=lambda x: x["_s"])
     return {"nastr": nastr, "tury": tury, "programma": programma, "vyezdy": vyezdy, "vse_vyezdy": vse,
-            "otzyvy": d["Отзывы"], "komanda": d["Команда"], "formaty": d["Форматы"], "voprosy": d["Вопросы"]}
+            "arenda": d["Аренда"], "otzyvy": d["Отзывы"], "komanda": d["Команда"], "formaty": d["Форматы"], "voprosy": d["Вопросы"]}
 
 
 BAZA = "/" + CFG.get("base_path", "").strip("/") + "/" if CFG.get("base_path", "").strip("/") else "/"
@@ -594,6 +688,7 @@ def main():
     zapisat("/korporativnye/", format_stranitsa(S, "корпор", "/korporativnye/", "Корпоративные поездки",
                                                "Выезды для коллектива и партнёров: на один день или на несколько.",
                                                "Здравствуйте! Хотим корпоративную поездку."))
+    zapisat("/arenda/", arenda(S))
     zapisat("/o-nas/", o_nas(S))
     zapisat("/kontakty/", kontakty(S))
     (DIST / "site.css").write_text(s_bazoy((DIST / "site.css").read_text(encoding="utf-8")), encoding="utf-8")
@@ -601,7 +696,7 @@ def main():
     (DIST / "404.html").write_text(s_bazoy(stranitsa(S, "/404", "Страница не найдена", "",
         '<section class="page-head"><div class="wrap"><h1>Страница не найдена</h1><p class="lead">Возможно, тур уже прошёл. <a href="/">На главную</a></p></div></section>')), encoding="utf-8")
     sayt = CFG.get("site_url", "").rstrip("/")
-    puti = ["/", "/odnodnevnye/", "/mnogodnevnye/", "/raspisanie/", "/individualnye/", "/korporativnye/", "/o-nas/", "/kontakty/"] + [f"/tury/{t['_id']}/" for t in S["tury"]]
+    puti = ["/", "/odnodnevnye/", "/mnogodnevnye/", "/raspisanie/", "/individualnye/", "/korporativnye/", "/arenda/", "/o-nas/", "/kontakty/"] + [f"/tury/{t['_id']}/" for t in S["tury"]]
     if sayt:
         (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                           + "".join(f"<url><loc>{sayt}{p}</loc></url>" for p in puti) + "</urlset>", encoding="utf-8")
