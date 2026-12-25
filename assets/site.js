@@ -1,6 +1,10 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  // подписи на языке страницы: русский — в коде, остальные приходят словарём
+  var slova = $('#slova') ? JSON.parse($('#slova').textContent) : {};
+  var T = function (s) { return slova[s] || s; };
+  var F = function (s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); };
   var tiho = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // меню на телефоне
@@ -8,7 +12,7 @@
   function menyu(open) {
     document.body.classList.toggle('menu-open', open);
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
-    b.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    b.setAttribute('aria-label', open ? T('Закрыть меню') : T('Открыть меню'));
   }
   if (b) {
     b.addEventListener('click', function () { menyu(!document.body.classList.contains('menu-open')); });
@@ -119,16 +123,16 @@
     var uniq = function (a) { return a.filter(function (x, i) { return x && a.indexOf(x) === i; }); };
     var podh = function () { return tury.filter(function (t) { return (!otv.t || t.t === otv.t) && (!otv.d || t.d === otv.d); }); };
     var voprosy = [
-      { k: 't', v: 'Сколько у вас времени?', o: function () { return uniq(tury.map(function (t) { return t.t; })).map(function (x) { return [x === 'многодневный' ? 'Несколько дней' : 'Один день', x]; }).concat([['Пока не решили', '']]); } },
-      { k: 'd', v: 'Куда хочется?', o: function () { return uniq(podh().map(function (t) { return t.d; })).map(function (x) { return [x, x]; }).concat([['Удивите меня', '']]); } },
-      { k: 's', v: 'Кто поедет?', o: function () { return [['Я один или одна', 'еду один человек'], ['Вдвоём', 'нас двое'], ['Семья с детьми', 'едем семьёй с детьми'], ['Компания или коллектив', 'едем компанией']]; } }
+      { k: 't', v: T('Сколько у вас времени?'), o: function () { return uniq(tury.map(function (t) { return t.t; })).map(function (x) { return [x === 'многодневный' ? T('Несколько дней') : T('Один день'), x]; }).concat([[T('Пока не решили'), '']]); } },
+      { k: 'd', v: T('Куда хочется?'), o: function () { return uniq(podh().map(function (t) { return t.d; })).map(function (x) { return [x, x]; }).concat([[T('Удивите меня'), '']]); } },
+      { k: 's', v: T('Кто поедет?'), o: function () { return [[T('Я один или одна'), T('еду один человек')], [T('Вдвоём'), T('нас двое')], [T('Семья с детьми'), T('едем семьёй с детьми')], [T('Компания или коллектив'), T('едем компанией')]]; } }
     ];
     var pokaz = function (i) {
       box.textContent = '';
       var h;
       if (i < voprosy.length) {
         var q = voprosy[i], sp = el('div', 'q-otv');
-        box.appendChild(el('p', 'q-hod', 'Вопрос ' + (i + 1) + ' из ' + voprosy.length));
+        box.appendChild(el('p', 'q-hod', F(T('Вопрос {i} из {n}'), { i: i + 1, n: voprosy.length })));
         box.appendChild(h = el('h3', '', q.v));
         q.o().forEach(function (o) {
           var kn = el('button', '', o[0]); kn.type = 'button';
@@ -138,18 +142,18 @@
         box.appendChild(sp);
       } else {
         var r = podh().slice(0, 2);
-        box.appendChild(h = el('h3', '', r.length > 1 ? 'Вам подойдут эти маршруты' : 'Вам подойдёт этот маршрут'));
+        box.appendChild(h = el('h3', '', r.length > 1 ? T('Вам подойдут эти маршруты') : T('Вам подойдёт этот маршрут')));
         r.forEach(function (t) {
           var a = el('a', 'q-res'), d = el('div'), im = el(t.f ? 'img' : 'i');
           a.href = box.dataset.tur + t.id + '/';
           if (t.f) { im.src = t.f; im.alt = ''; }
           d.appendChild(el('b', '', t.n)); d.appendChild(el('span', '', t.c)); a.appendChild(im); a.appendChild(d); box.appendChild(a);
         });
-        var w = el('a', 'btn btn-wa', 'Спросить дату в WhatsApp');
-        w.href = 'https://wa.me/' + box.dataset.wa + '?text=' + encodeURIComponent('Здравствуйте! Интересует тур ' + r.map(function (t) { return '«' + t.n + '»'; }).join(' или ') + ', ' + otv.s + '. Подскажите ближайшую дату.');
+        var w = el('a', 'btn btn-wa', T('Спросить дату в WhatsApp'));
+        w.href = 'https://wa.me/' + box.dataset.wa + '?text=' + encodeURIComponent(F(T('Здравствуйте! Интересует тур {t}, {s}. Подскажите ближайшую дату.'), { t: r.map(function (t) { return '«' + t.n + '»'; }).join(' / '), s: otv.s }));
         w.target = '_blank'; w.rel = 'noopener'; box.appendChild(w);
       }
-      if (i > 0) { var n = el('button', 'q-nazad', i < voprosy.length ? 'Назад' : 'Начать заново'); n.type = 'button'; n.addEventListener('click', function () { if (i >= voprosy.length) { otv = {}; pokaz(0); } else pokaz(i - 1); }); box.appendChild(n); }
+      if (i > 0) { var n = el('button', 'q-nazad', i < voprosy.length ? T('Назад') : T('Начать заново')); n.type = 'button'; n.addEventListener('click', function () { if (i >= voprosy.length) { otv = {}; pokaz(0); } else pokaz(i - 1); }); box.appendChild(n); }
       if (nachato) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
       if (nachato && !tiho && box.animate) box.animate([{ opacity: .2, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)' });
     };
@@ -161,9 +165,9 @@
   // фото во весь экран
   var kadry = $$('[data-foto]');
   if (kadry.length && window.HTMLDialogElement) {
-    var d = document.createElement('dialog'), n = 0; d.className = 'lupa'; d.setAttribute('aria-label', 'Фото');
+    var d = document.createElement('dialog'), n = 0; d.className = 'lupa'; d.setAttribute('aria-label', T('Фото'));
     var zn = function (p) { return '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>'; };
-    d.innerHTML = '<button class="l-x" aria-label="Закрыть">' + zn('M12 5v14M5 12h14') + '</button><img alt=""><button class="l-n" aria-label="Предыдущее фото">' + zn('M20 12H5M11 6l-6 6 6 6') + '</button><button class="l-d" aria-label="Следующее фото">' + zn('M4 12h15M13 6l6 6-6 6') + '</button>';
+    d.innerHTML = '<button class="l-x" aria-label="' + T('Закрыть') + '">' + zn('M12 5v14M5 12h14') + '</button><img alt=""><button class="l-n" aria-label="' + T('Предыдущее фото') + '">' + zn('M20 12H5M11 6l-6 6 6 6') + '</button><button class="l-d" aria-label="' + T('Следующее фото') + '">' + zn('M4 12h15M13 6l6 6-6 6') + '</button>';
     document.body.appendChild(d);
     var kadr = function (i) { n = (i + kadry.length) % kadry.length; $('img', d).src = kadry[n].dataset.foto; };
     kadry.forEach(function (k, i) { k.addEventListener('click', function () { kadr(i); d.showModal(); }); });

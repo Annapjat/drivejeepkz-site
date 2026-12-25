@@ -8,7 +8,7 @@
 Запуск:  python3 build.py            — собрать
          python3 build.py --local    — собрать только из data/, без интернета
 """
-import csv, datetime as dt, hashlib, html, io, json, os, random, re, shutil, sys, urllib.parse, urllib.request, zipfile
+import copy, csv, datetime as dt, hashlib, html, io, json, os, random, re, shutil, sys, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -20,6 +20,96 @@ SEGODNYA = dt.date.today()
 MES = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 MES_IM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
 preduprezhdeniya = []
+
+
+# ---------- языки ----------
+# Русский — основной: всё пишется по-русски, остальное ищется в словарях.
+# Порядок: «свои переводы» из таблицы → perevody.json (выверенные) → автоперевод из листа «Переводы» → русский текст.
+YAZYKI = {"ru": ("Рус", "ru_RU"), "kk": ("Қаз", "kk_KZ"), "en": ("Eng", "en_US")}
+YAZ = "ru"
+SLOVAR = json.loads((ROOT / "perevody.json").read_text(encoding="utf-8")) if (ROOT / "perevody.json").exists() else {}
+SVOI, AVTO, NET_PEREVODA = {}, {}, {}
+KIR = re.compile(r"[А-Яа-яЁё]")
+MES_YAZ = {"kk": ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"],
+           "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+
+def norm(v):
+    return re.sub(r"[ \t\u00a0]+", " ", (v or "").replace("\r", "")).strip()
+
+
+def chistka(v):
+    """Рабочие пометки для своих посетителям не показываем."""
+    if v.strip().lower() in ("уточнить", "(уточнить)"):
+        return ""
+    v = re.sub(r"(?m)^\s*ПРИМЕР ПРОГРАММЫ.*$", "", v)
+    return re.sub(r"\(уточнить\)", "(уточняется)", v, flags=re.I).strip()
+
+
+def tr0(v):
+    k, i = norm(v), 0 if YAZ == "kk" else 1
+    for sl in (SVOI, SLOVAR):
+        p = sl.get(k)
+        if p and p[i]:
+            return p[i]
+    return None
+
+
+def tr(v, otmetit=True):
+    """Перевод строки на язык страницы. Сначала целиком, потом по абзацам и по пунктам списка."""
+    if YAZ == "ru" or not v or not KIR.search(v) or v.startswith("Сәлеметсіз"):
+        return v
+    p = tr0(v)
+    if p is not None:
+        return p
+    for razd, skleyka in ((r"\n\s*\n", "\n\n"), (r"\s*;\s*", "; ")):
+        ch = [x for x in re.split(razd, v) if x.strip()]
+        if len(ch) > 1:
+            pp = [tr0(x) if KIR.search(x) else x for x in ch]
+            if all(x is not None for x in pp):
+                return skleyka.join(pp)
+    a = AVTO.get(norm(v))
+    if a and a[0 if YAZ == "kk" else 1]:
+        return a[0 if YAZ == "kk" else 1]
+    if otmetit:
+        NET_PEREVODA.setdefault(norm(v), set()).add(YAZ)
+    return v
+
+
+def t_(shablon, **kw):
+    """Фраза с подстановками: t_("Дата: {d}", d=…)."""
+    return tr(shablon).format(**kw)
+
+
+def slovari_iz_tablicy(setka):
+    """Лист «Переводы»: A–C автоперевод (формулы), E–G свои переводы, они главнее."""
+    for r in setka[1:]:
+        r = [norm(x) if isinstance(x, str) else "" for x in (list(r) + [""] * 7)[:7]]
+        plohoy = lambda x: x.startswith("#") or x.lower().startswith(("loading", "загрузка"))
+        if r[0] and not re.search(r"ПРИМЕР ПРОГРАММЫ", r[0]):
+            AVTO[norm(chistka(r[0]))] = ["" if plohoy(x) else x for x in r[1:3]]
+        if r[4]:
+            SVOI[norm(chistka(r[4]))] = r[5:7]
+
+
+NE_PEREVODIT = {"id", "id тура", "тип", "показывать", "черновик", "фото", "галерея", "цена", "порядок", "раздел", "страница", "дата начала",
+                "дата окончания", "свободных мест", "можно на своём авто", "параметр", "название сайта", "программа"}
+
+
+def na_yazyk(S0):
+    """Копия данных сайта с переведёнными текстами. Служебные поля остаются русскими — по ним работает логика."""
+    if YAZ == "ru":
+        return S0
+    S = copy.deepcopy(S0)
+    S["nastr"] = {k: tr(v) for k, v in S["nastr"].items()}
+    stroki = S["tury"] + [r for x in S["programma"].values() for r in x] + S["vse_vyezdy"]
+    for l in ("arenda", "otzyvy", "komanda", "formaty", "voprosy"):
+        stroki += S[l]
+    for r in stroki:
+        for k, v in r.items():
+            if isinstance(v, str) and not k.startswith("_") and k not in NE_PEREVODIT and not (k == "имя"):
+                r[k] = tr(v)
+    return S
 
 
 # ---------- данные ----------
@@ -119,6 +209,8 @@ def zagruzit(lokalno):
         except Exception as ex:
             preduprezhdeniya.append(f"таблица не скачалась ({ex}); беру файлы data/")
     dannye = {}
+    if "Переводы" in iz_tablicy:
+        slovari_iz_tablicy(iz_tablicy["Переводы"])
     for l in LISTY:
         if l in iz_tablicy:
             tekst = v_csv(iz_tablicy[l])
@@ -154,7 +246,9 @@ def data_(v):
 
 
 def den(d):
-    return f"{d.day} {MES[d.month - 1]}"
+    if YAZ == "en":
+        return f"{MES_YAZ['en'][d.month - 1]} {d.day}"
+    return f"{d.day} {(MES_YAZ.get(YAZ) or MES)[d.month - 1]}"
 
 
 def dengi(v):
@@ -162,7 +256,13 @@ def dengi(v):
     if not cif:
         return ""
     pre = "от " if re.match(r"\s*от\b", v or "", re.I) else ("до " if re.match(r"\s*до\b", v or "", re.I) else "")
-    return pre + f"{int(cif):,}".replace(",", " ") + " ₸"
+    s = f"{int(cif):,} ₸"
+    if YAZ == "en":
+        return {"от ": "from ", "до ": "up to "}.get(pre, "") + s
+    s = s.replace(",", " ")
+    if YAZ == "kk":
+        return s + {"от ": "-ден бастап", "до ": "-ге дейін"}.get(pre, "")
+    return pre + s
 
 
 TRANSLIT = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюяәғқңөұүһі",
@@ -215,14 +315,21 @@ e = lambda s: html.escape(s or "", quote=True)
 
 def wa(nastr, tekst):
     num = re.sub(r"\D", "", nastr.get("whatsapp", ""))
-    return f"https://wa.me/{num}?text={urllib.parse.quote(tekst)}"
+    return f"https://wa.me/{num}?text={urllib.parse.quote(tr(tekst))}"
 
 
 def tel_ssylka(N):
     return "tel:" + re.sub(r"[^0-9+]", "", N.get("телефон", ""))
 
 
+MN = {"маршрут": ("маршрут", "route", "routes"), "место": ("орын", "seat", "seats"), "путешествие": ("саяхат", "journey", "journeys")}
+
+
 def mnozh(n, odin, dva, pyat):
+    if YAZ == "kk":
+        return f"{n} {MN[odin][0]}"
+    if YAZ == "en":
+        return f"{n} {MN[odin][1 if n == 1 else 2]}"
     if n % 10 == 1 and n % 100 != 11:
         return f"{n} {odin}"
     return f"{n} {dva if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else pyat}"
@@ -332,16 +439,21 @@ def stranitsa(S, put, zagolovok, opisanie, telo, og="", glavnaya=False, dannye=N
     menu = "".join(f'<a href="{h}"{" aria-current=page" if put.startswith(h) else ""}>{e(t)}</a>' for h, t in MENU)
     og = og or "/img/og.jpg"
     og_img = (sayt + og) if og.startswith("/") else og
-    kanon = f'<link rel="canonical" href="{sayt}{put}">' if sayt else ""
+    kanon = f'<link rel="canonical" href="{sayt}{PREF()}{put}">' if sayt else ""
+    est = put != "/404"
+    if sayt and est:
+        kanon += "".join(f'<link rel="alternate" hreflang="{k}" href="{sayt}{PREF(k)}{put}">' for k in YAZYKI) + f'<link rel="alternate" hreflang="x-default" href="{sayt}{put}">'
+    yazyki = "".join(f'<a href="@{PREF(k)}{put if est else "/"}" lang="{k}" hreflang="{k}">{v[0]}</a>' for k, v in YAZYKI.items() if k != YAZ)
+    slova = f'<script type="application/json" id="slova">{json_v_html({k: tr(k) for k in SLOVA_JS})}</script>' if YAZ != "ru" else ""
     ld = "".join(f'<script type="application/ld+json">{json_v_html(x)}</script>' for x in (dannye or []))
     return f"""<!doctype html>
-<html lang="ru"><head>
+<html lang="{YAZ}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(zagolovok)}</title>
 <meta name="description" content="{e(opisanie)}">
 <meta name="theme-color" content="#0d1e2d">
 {kanon}
-<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="{e(zagolovok)}">
+<meta property="og:type" content="website"><meta property="og:locale" content="{YAZYKI[YAZ][1]}"><meta property="og:title" content="{e(zagolovok)}">
 <meta property="og:description" content="{e(opisanie)}"><meta property="og:image" content="{e(og_img)}">
 <link rel="icon" href="/img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -354,6 +466,7 @@ def stranitsa(S, put, zagolovok, opisanie, telo, og="", glavnaya=False, dannye=N
   <a class="logo" href="/"><img src="/img/logo.jpg" alt="" width="40" height="40"><span>{e(N.get('название', 'DriveJeepKZ'))}</span></a>
   <nav class="menu" id="menu" aria-label="Разделы">{menu}<a class="menu-tel" href="{e(tel_ssylka(N))}">{e(N.get('телефон'))}</a></nav>
   <a class="btn btn-wa btn-sm top-wa" href="{e(wa(N, 'Здравствуйте! Хочу узнать о турах.'))}" target="_blank" rel="noopener">WhatsApp</a>
+  <nav class="yaz" aria-label="Язык">{yazyki}</nav>
   <button class="burger" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false"><span></span></button>
  </div>
 </header>
@@ -361,7 +474,7 @@ def stranitsa(S, put, zagolovok, opisanie, telo, og="", glavnaya=False, dannye=N
 <footer class="foot">
  <div class="wrap foot-in">
   <div><a class="logo" href="/"><img src="/img/logo.jpg" alt="" width="40" height="40"><span>{e(N.get('название', 'DriveJeepKZ'))}</span></a>
-   <p>Джип-туры по Алтаю и Восточному Казахстану. {e(N.get('город', ''))}.</p></div>
+   <p>{e(tr("Джип-туры по Алтаю и Восточному Казахстану."))} {e(N.get('город', ''))}.</p></div>
   <nav class="foot-links" aria-label="Разделы внизу">{"".join(f'<a href="{h}">{e(t)}</a>' for h, t in MENU)}</nav>
   <div class="foot-contacts">
    <a class="foot-tel" href="{e(tel_ssylka(N))}">{e(N.get('телефон', ''))}</a>
@@ -372,7 +485,7 @@ def stranitsa(S, put, zagolovok, opisanie, telo, og="", glavnaya=False, dannye=N
  </div>
 </footer>
 <a class="wa-float" href="{e(wa(N, 'Здравствуйте! Хочу узнать о турах.'))}" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">{WA_IK}</a>
-<script src="/site.js?v={VERSIYA}" defer></script>
+{slova}<script src="/site.js?v={VERSIYA}" defer></script>
 </body></html>"""
 
 
@@ -396,6 +509,8 @@ def blizh_vyezd(S, t):
 
 def daty_str(v):
     s = den(v["_s"])
+    if YAZ == "en" and v["_e"] and v["_e"] != v["_s"] and v["_s"].month == v["_e"].month:
+        return f"{s}–{v['_e'].day}"
     if v["_e"] and v["_e"] != v["_s"]:
         s = (f"{v['_s'].day}–{den(v['_e'])}" if v["_s"].month == v["_e"].month else f"{den(v['_s'])} – {den(v['_e'])}")
     return s
@@ -404,9 +519,13 @@ def daty_str(v):
 DNI_NED = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"]
 
 
+DNI_YAZ = {"kk": ["дс", "сс", "ср", "бс", "жм", "сб", "жс"], "en": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]}
+
+
 def dni_ned(v):
-    a = DNI_NED[v["_s"].weekday()]
-    return a if v["_e"] == v["_s"] else f"{a} – {DNI_NED[v['_e'].weekday()]}"
+    dn = DNI_YAZ.get(YAZ, DNI_NED)
+    a = dn[v["_s"].weekday()]
+    return a if v["_e"] == v["_s"] else f"{a} – {dn[v['_e'].weekday()]}"
 
 
 def mesta(v):
@@ -417,14 +536,14 @@ def mesta(v):
     if n and int(n) == 0:
         return '<span class="mesta malo">мест нет</span>'
     if n and int(n) <= 3:
-        return f'<span class="mesta malo">осталось {mnozh(int(n), "место", "места", "мест")}</span>'
+        return f'<span class="mesta malo">{e(t_("осталось {m}", m=mnozh(int(n), "место", "места", "мест")))}</span>'
     return f'<span class="mesta">{mnozh(int(n), "место", "места", "мест") if n else e(m)}</span>'
 
 
 def knopka_vyezda(N, t, v, vid, tekst):
     if "мест нет" in mesta(v):
-        return f'<a class="btn btn-sm btn-ghost" href="{e(wa(N, f"Здравствуйте! На тур «{t.get("название")}» {daty_str(v)} мест нет. Подскажите другую дату."))}" target="_blank" rel="noopener">Другая дата</a>'
-    return f'<a class="btn btn-sm {vid}" href="{e(wa(N, f"Здравствуйте! Хочу записаться на тур «{t.get("название")}», дата: {daty_str(v)}."))}" target="_blank" rel="noopener">{tekst}</a>'
+        return f'<a class="btn btn-sm btn-ghost" href="{e(wa(N, t_("Здравствуйте! На тур «{n}» {d} мест нет. Подскажите другую дату.", n=t.get("название"), d=daty_str(v))))}" target="_blank" rel="noopener">Другая дата</a>'
+    return f'<a class="btn btn-sm {vid}" href="{e(wa(N, t_("Здравствуйте! Хочу записаться на тур «{n}», дата: {d}.", n=t.get("название"), d=daty_str(v))))}" target="_blank" rel="noopener">{tekst}</a>'
 
 
 def foto_tura(t, lenivo=True, perehod=True, w=640, h=800):
@@ -482,13 +601,13 @@ def tablo(S, vv):
 
 def podbor(S):
     dan = [{"id": t["_id"], "n": t.get("название"), "t": t["_tip"], "d": t.get("направление") or "", "a": t.get("короткий анонс") or "",
-            "c": dengi(t.get("цена")) or "Цена по запросу", "f": s_put(t["_foto"]) if t["_foto"] else ""} for t in S["tury"]]
+            "c": dengi(t.get("цена")) or tr("Цена по запросу"), "f": s_put(t["_foto"]) if t["_foto"] else ""} for t in S["tury"]]
     if len(dan) < 3:
         return ""
     num = re.sub(r"\D", "", S["nastr"].get("whatsapp", ""))
     return f"""<section class="podbor" id="podbor"><div class="wrap podbor-in">
  <div><h2>Не знаете, что выбрать?</h2><p class="lead">Ответьте на три вопроса. Покажем подходящий маршрут и подготовим сообщение для WhatsApp.</p></div>
- <div class="qbox" id="qbox" data-wa="{num}" data-tur="{s_put('/tury/')}" aria-live="polite"><p>Напишите нам, и мы подберём тур.</p>
+ <div class="qbox" id="qbox" data-wa="{num}" data-tur="{s_put(PREF() + '/tury/')}" aria-live="polite"><p>Напишите нам, и мы подберём тур.</p>
   <a class="btn btn-acc" href="{e(wa(S['nastr'], 'Здравствуйте! Помогите подобрать тур.'))}" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
  <script type="application/json" id="qdata">{json_v_html(dan)}</script>
 </div></section>"""
@@ -499,15 +618,15 @@ def glavnaya(S):
     odno = [t for t in S["tury"] if t["_tip"] == "однодневный"]
     mnogo = [t for t in S["tury"] if t["_tip"] == "многодневный"]
     tseny = [int(re.sub(r"\D", "", t["цена"])) for t in odno if re.sub(r"\D", "", t.get("цена") or "")]
-    ot = f" от {min(tseny):,} ₸".replace(",", " ") if tseny else ""
+    ot = t_("От {p} с человека", p=dengi(str(min(tseny)))) if tseny else ""
     blizh = S["vse_vyezdy"][:5]
     polosa = ""
     if odno:
-        polosa += f'<a href="/odnodnevnye/"><b>{mnozh(len(odno), "маршрут", "маршрута", "маршрутов")} на один день</b><span>{e((ot.strip() + " с человека").capitalize() if ot else "Утром выезд, вечером дома")}</span></a>'
+        polosa += f'<a href="/odnodnevnye/"><b>{e(t_("{m} на один день", m=mnozh(len(odno), "маршрут", "маршрута", "маршрутов")))}</b><span>{e(ot or "Утром выезд, вечером дома")}</span></a>'
     if blizh:
-        polosa += f'<a href="/raspisanie/"><b>Ближайший выезд {e(daty_str(blizh[0]))}</b><span>{e(blizh[0]["_tur"].get("название"))}</span></a>'
+        polosa += f'<a href="/raspisanie/"><b>{e(t_("Ближайший выезд {d}", d=daty_str(blizh[0])))}</b><span>{e(blizh[0]["_tur"].get("название"))}</span></a>'
     elif mnogo:
-        polosa += f'<a href="/mnogodnevnye/"><b>{mnozh(len(mnogo), "путешествие", "путешествия", "путешествий")} на несколько дней</b><span>{e(", ".join(dict.fromkeys(t.get("направление") for t in mnogo[:3] if t.get("направление"))))}</span></a>'
+        polosa += f'<a href="/mnogodnevnye/"><b>{e(t_("{m} на несколько дней", m=mnozh(len(mnogo), "путешествие", "путешествия", "путешествий")))}</b><span>{e(", ".join(dict.fromkeys(t.get("направление") for t in mnogo[:3] if t.get("направление"))))}</span></a>'
     if N.get("награда"):
         polosa += f'<a href="/o-nas/"><b>{e(N["награда"])}</b><span>Посмотреть диплом</span></a>'
     vyezdy = f"""<section class="wrap block"><div class="head row"><h2>Ближайшие выезды</h2><a class="btn btn-ghost" href="/raspisanie/">Всё расписание</a></div>{tablo(S, blizh)}</section>""" if blizh else ""
@@ -541,12 +660,12 @@ def glavnaya(S):
 {otzyvy_html(S)}
 {cta(S)}"""
     sayt = CFG.get("site_url", "").rstrip("/")
-    ld = {"@context": "https://schema.org", "@type": "TravelAgency", "name": N.get("название"), "url": sayt + "/", "image": sayt + "/img/og.jpg",
+    ld = {"@context": "https://schema.org", "@type": "TravelAgency", "name": N.get("название"), "url": sayt + PREF() + "/", "image": sayt + "/img/og.jpg",
           "telephone": N.get("телефон"), "address": {"@type": "PostalAddress", "addressLocality": N.get("город"), "addressCountry": "KZ"},
           "sameAs": [x for x in (N.get("instagram"),) if x]}
     if N.get("награда"):
         ld["award"] = N["награда"]
-    return stranitsa(S, "/", f"{N.get('название')} — джип-туры по Алтаю и ВКО из {N.get('город')}а",
+    return stranitsa(S, "/", t_("{n} — джип-туры по Алтаю и ВКО из Усть-Каменогорска", n=N.get("название")),
                      N.get("текст главной", ""), telo, og="/img/og.jpg", glavnaya=True, dannye=[ld])
 
 
@@ -589,7 +708,7 @@ def razdel(S, tip, put, h1, lead):
             v = blizh_vyezd(S, t)
             tochki = spisok(t.get("точки маршрута"))
             put_html = f'<p class="cherez">{"".join(f"<span>{e(x)}</span>" for x in tochki)}</p>' if tochki else ""
-            fakty = "".join(f"<li>{e(x)}</li>" for x in (t.get("длительность"), f"Ближайший выезд {daty_str(v)}" if v else "", t.get("направление")) if x)
+            fakty = "".join(f"<li>{e(x)}</li>" for x in (t.get("длительность"), t_("Ближайший выезд {d}", d=daty_str(v)) if v else "", t.get("направление")) if x)
             bloki += f"""<article class="bigtur"><a class="bigtur-f" href="/tury/{t['_id']}/" tabindex="-1" aria-hidden="true">{foto_tura(t, w=900, h=680)}</a>
  <div><ul class="bigtur-m">{fakty}</ul><h2><a href="/tury/{t['_id']}/">{e(t.get('название'))}</a></h2>
  <p>{e(t.get('короткий анонс'))}</p>{put_html}
@@ -623,7 +742,7 @@ def tur_stranitsa(S, t):
     prog = S["programma"].get(t["_id"], [])
     vy = S["vyezdy"].get(t["_id"], [])
     nazv = t.get("название")
-    zapis = f"Здравствуйте! Хочу записаться на тур «{nazv}»."
+    zapis = t_("Здравствуйте! Хочу записаться на тур «{n}».", n=nazv)
     fakty = [("Длительность", t.get("длительность")), ("Старт", t.get("старт")), ("Финиш", t.get("финиш") if t.get("финиш") != t.get("старт") else ""),
              ("Ближайшая дата", daty_str(vy[0]) if vy else ""), ("Нагрузка", t.get("нагрузка")), ("Возраст", t.get("возраст"))]
     fakty_html = "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in fakty if b)
@@ -639,12 +758,12 @@ def tur_stranitsa(S, t):
                        [("Транспорт", t.get("транспорт")), ("Проживание", t.get("проживание")), ("Питание", t.get("питание"))] if b)
     usl_html += sp("Входит в стоимость", t.get("входит в стоимость"), "galka") + sp("Оплачивается отдельно", t.get("оплачивается отдельно"), "plyus")
     odin = len(prog) == 1
-    dni = "".join(f"""<li class="day">{'' if odin else f'<span class="day-n">День {e(d.get("день"))}</span>'}<div><h3>{e(d.get('заголовок дня'))}</h3>
+    dni = "".join(f"""<li class="day">{'' if odin else f'<span class="day-n">{e(t_("День {n}", n=d.get("день")))}</span>'}<div><h3>{e(d.get('заголовок дня'))}</h3>
   {''.join(f'<p>{e(p)}</p>' for p in abzacy(d.get('что делаем')))}</div></li>""" for d in prog)
     daty_html = "".join(f"""<li><span>{e(daty_str(v))}<small>{e(dni_ned(v))}</small>{mesta(v)}</span>{knopka_vyezda(N, t, v, 'btn-ghost', 'Выбрать')}</li>""" for v in vy)
     komu = t.get("кому подойдёт")
     soboy = sp("С собой", t.get("что взять с собой"), "galka") + (f'<div class="usl"><h3>Документы</h3><p>{e(t.get("документы"))}</p></div>' if t.get("документы") else "")
-    gal_html = ('<section class="sec"><h2>Фото</h2><div class="gallery">' + "".join(f'<button type="button" data-foto="{e(s_put(g))}" aria-label="Открыть фото {i}">{img(g)}</button>' for i, g in enumerate(gal, 1)) + "</div></section>") if gal else ""
+    gal_html = ('<section class="sec"><h2>Фото</h2><div class="gallery">' + "".join(f'<button type="button" data-foto="{e(s_put(g))}" aria-label="{e(t_("Открыть фото {n}", n=i))}">{img(g)}</button>' for i, g in enumerate(gal, 1)) + "</div></section>") if gal else ""
     mnogo = t["_tip"] == "многодневный"
     razd, razd_n = ("mnogodnevnye", "Многодневные путешествия") if mnogo else ("odnodnevnye", "Однодневные туры")
     eshche = sorted((x for x in S["tury"] if x is not t), key=lambda x: (x["_tip"] != t["_tip"], x.get("направление") != t.get("направление"), x["_por"]))[:3]
@@ -674,13 +793,13 @@ def tur_stranitsa(S, t):
   {tsena_html(t, True)}
   {f'<h2 class="side-h">Даты</h2><ul class="dates">{daty_html}</ul>' if vy else '<p class="side-p">Ближайшую дату и наличие мест подскажем в WhatsApp.</p>'}
   <a class="btn btn-acc wide" href="{e(wa(N, zapis))}" target="_blank" rel="noopener">Записаться в WhatsApp</a>
-  <a class="btn btn-ghost wide" href="{e(wa(N, f'Здравствуйте! Есть вопрос по туру «{nazv}».'))}" target="_blank" rel="noopener">Задать вопрос</a>
+  <a class="btn btn-ghost wide" href="{e(wa(N, t_('Здравствуйте! Есть вопрос по туру «{n}».', n=nazv)))}" target="_blank" rel="noopener">Задать вопрос</a>
  </div></aside>
 </div>
 {f'<section class="wrap block eshche"><h2>Куда ещё поехать</h2><div class="setka">{"".join(kartochka(S, x) for x in eshche)}</div></section>' if eshche else ''}
 <div class="mob-book">{tsena_html(t)}<a class="btn btn-acc" href="{e(wa(N, zapis))}" target="_blank" rel="noopener">Записаться</a></div>"""
     sayt = CFG.get("site_url", "").rstrip("/")
-    ld = {"@context": "https://schema.org", "@type": "TouristTrip", "name": nazv, "description": t.get("короткий анонс"), "url": f"{sayt}/tury/{t['_id']}/",
+    ld = {"@context": "https://schema.org", "@type": "TouristTrip", "name": nazv, "description": t.get("короткий анонс"), "url": f"{sayt}{PREF()}/tury/{t['_id']}/",
           "provider": {"@type": "TravelAgency", "name": N.get("название"), "telephone": N.get("телефон")}}
     if t["_foto"].startswith("/"):
         ld["image"] = sayt + t["_foto"]
@@ -700,7 +819,7 @@ def raspisanie(S):
             po_mes.setdefault((v["_s"].year, v["_s"].month), []).append(v)
         filtr = ('<div class="filtr" data-raspis role="group" aria-label="Какие выезды показать"><button class="on" data-f="" aria-pressed="true">Все</button><button data-f="однодневный" aria-pressed="false">Однодневные</button><button data-f="многодневный" aria-pressed="false">Многодневные</button></div>'
                  if len({v["_tur"]["_tip"] for v in vv}) > 1 else "")
-        telo_r = filtr + "".join(f'<section class="month"><h2>{MES_IM[m - 1]} {g}</h2>{tablo(S, xs)}</section>' for (g, m), xs in po_mes.items())
+        telo_r = filtr + "".join(f'<section class="month"><h2>{(MES_YAZ[YAZ][m - 1].capitalize() if YAZ in MES_YAZ else MES_IM[m - 1])} {g}</h2>{tablo(S, xs)}</section>' for (g, m), xs in po_mes.items())
     else:
         telo_r = f"""<div class="pusto"><h2>Ближайшую дату подскажем в WhatsApp</h2><p>Напишите, когда вам удобно и куда хотите поехать. Ответим, есть ли выезд и свободные места.</p>
  <a class="btn btn-acc" href="{e(wa(N, 'Здравствуйте! Подскажите ближайшие выезды.'))}" target="_blank" rel="noopener">Узнать даты в WhatsApp</a></div>
@@ -738,7 +857,7 @@ def arenda(S):
     imena = {"машина": "Машины", "снегоход": "Снегоходы", "инвентарь": "Снаряжение"}
 
     def knopka(a, tekst="Узнать условия"):
-        return f'<a class="btn btn-sm btn-ghost" href="{e(wa(N, "Здравствуйте! Хочу узнать условия аренды: " + a.get("название", "") + "."))}" target="_blank" rel="noopener">{tekst}</a>'
+        return f'<a class="btn btn-sm btn-ghost" href="{e(wa(N, t_("Здравствуйте! Хочу узнать условия аренды: {n}.", n=a.get("название", ""))))}" target="_blank" rel="noopener">{tekst}</a>'
 
     bloki = ""
     for g, xs in gruppy.items():
@@ -765,7 +884,7 @@ def o_nas(S):
     telo = f"""{shapka("О нас", N.get('текст о нас'))}
 <section class="wrap block pochemu"><figure>{img('/img/flag.jpg', 'Путешественник под развевающимся флагом Казахстана')}</figure>
  <div><h2>Как мы возим</h2><ul class="podhod">{podhod}</ul>
- <figure class="award">{img('/img/diplom.jpg', 'Диплом: ' + (N.get('награда') or ''))}<figcaption>{e(N.get('награда'))}</figcaption></figure></div>
+ <figure class="award">{img('/img/diplom.jpg', t_('Диплом: {n}', n=N.get('награда') or ''))}<figcaption>{e(N.get('награда'))}</figcaption></figure></div>
 </section>
 {komanda_html(S)}{otzyvy_html(S)}
 {f'<section class="wrap block faq-w"><h2>Частые вопросы</h2><div class="faqs">{vopr}</div></section>' if vopr else ''}
@@ -783,7 +902,7 @@ def kontakty(S):
         stroki.append((N["2гис"], ik("karta"), "2ГИС", N.get("город"), "На карте"))
     k = "".join(f'<li><a href="{e(h)}"{"" if h.startswith("tel:") else " target=_blank rel=noopener"}>{z}<span>{e(a)}</span><b>{e(b)}</b><em>{e(c)}</em></a></li>' for h, z, a, b, c in stroki)
     telo = f'{shapka("Контакты", "Быстрее всего отвечаем в WhatsApp.")}<section class="wrap block kont-w"><ul class="kont">{k}</ul>{img("/img/og.jpg", "Экспедиционный внедорожник DriveJeepKZ")}</section>'
-    return stranitsa(S, "/kontakty/", f"Контакты — {N.get('название')}", f"Телефон и WhatsApp {N.get('название')}", telo)
+    return stranitsa(S, "/kontakty/", f"Контакты — {N.get('название')}", "Телефон и WhatsApp DriveJeepKZ", telo)
 
 
 # ---------- сборка ----------
@@ -806,13 +925,10 @@ def podgotovit(d):
         except ValueError:
             r["_por"] = 1000 + i
         tury.append(r)
-    for r in tury + d["Программа"]:  # рабочие пометки для своих посетителям не показываем
+    for r in tury + d["Программа"]:
         for k, v in r.items():
             if isinstance(v, str) and not k.startswith("_"):
-                if v.strip().lower() in ("уточнить", "(уточнить)"):
-                    v = ""
-                v = re.sub(r"(?m)^\s*ПРИМЕР ПРОГРАММЫ.*$", "", v)
-                r[k] = re.sub(r"\(уточнить\)", "(уточняется)", v, flags=re.I).strip()
+                r[k] = chistka(v)
     tury.sort(key=lambda t: t["_por"])
     po_id = {t["_id"]: t for t in tury}
     po_imeni = {t.get("название", "").lower(): t for t in tury}
@@ -853,6 +969,43 @@ BAZA = "/" + CFG.get("base_path", "").strip("/") + "/" if CFG.get("base_path", "
 VERSIYA = hashlib.md5((ROOT / "assets/site.css").read_bytes() + (ROOT / "assets/site.js").read_bytes()).hexdigest()[:8]
 
 
+def PREF(yaz=None):
+    yaz = yaz or YAZ
+    return "" if yaz == "ru" else "/" + yaz
+
+
+SLOVA_JS = re.findall(r"T\('([^']+)'\)", (ROOT / "assets/site.js").read_text(encoding="utf-8"))
+
+
+def perevesti_html(t):
+    """Подписи сайта (меню, кнопки, заголовки) переводятся в готовой странице: текст между тегами и подписи в атрибутах."""
+    if YAZ == "ru":
+        return t.replace('href="@', 'href="')
+    hvost = " — DriveJeepKZ"
+
+    def odno(x):
+        ch = html.unescape(x)
+        sut = ch.strip()
+        if not KIR.search(sut):
+            return x
+        p = tr0(sut)
+        if p is None and sut.endswith(hvost):
+            p0 = tr0(sut[:-len(hvost)])
+            p = p0 + hvost if p0 else None
+        if p is None:
+            if YAZ == "en":
+                NET_PEREVODA.setdefault(norm(sut), set()).add("en")
+            return x
+        return x.replace(x.strip(), html.escape(p, quote=True))
+
+    chasti = re.split(r"(<script.*?</script>|<nav class=\"yaz\".*?</nav>)", t, flags=re.S)
+    for i in range(0, len(chasti), 2):
+        c = re.sub(r">([^<>]+)<", lambda m: ">" + odno(m.group(1)) + "<", chasti[i])
+        c = re.sub(r'( (?:alt|aria-label|placeholder|data-start|name|content)=")([^"]*)"', lambda m: m.group(1) + odno(m.group(2)) + '"', c)
+        chasti[i] = re.sub(r'(<a\b[^>]*? href=")(/(?!/)[^"]*)"', lambda m: m.group(1) + PREF() + m.group(2) + '"', c)
+    return "".join(chasti).replace('href="@', 'href="')
+
+
 def s_put(p):
     """Адрес для скрипта (в data-атрибутах): сразу с подпапкой."""
     return BAZA + p.lstrip("/") if p.startswith("/") else p
@@ -874,8 +1027,9 @@ def tipograf(t):
 
 
 def zapisat(put, tekst):
-    tekst = s_bazoy(tipograf(tekst))
-    f = DIST / put.strip("/") / "index.html" if put != "/" else DIST / "index.html"
+    tekst = s_bazoy(perevesti_html(tipograf(tekst) if YAZ == "ru" else tekst))
+    put = PREF() + put
+    f = DIST / put.strip("/") / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(tekst, encoding="utf-8")
 
@@ -891,35 +1045,44 @@ def main():
     for k, v in sohr.items():
         (DIST / "img" / k).write_bytes(v)
     S = podgotovit(zagruzit(lokalno))
-    zapisat("/", glavnaya(S))
-    zapisat("/odnodnevnye/", razdel(S, "однодневный", "/odnodnevnye/", "Однодневные туры",
-                                    "Поездки на один день из Усть-Каменогорска: утром выезжаем, вечером дома."))
-    zapisat("/mnogodnevnye/", razdel(S, "многодневный", "/mnogodnevnye/", "Многодневные путешествия",
-                                     "Путешествия на несколько дней по Казахстану и Монголии — с проживанием, питанием и программой по дням."))
-    for t in S["tury"]:
-        zapisat(f"/tury/{t['_id']}/", tur_stranitsa(S, t))
-    zapisat("/raspisanie/", raspisanie(S))
-    zapisat("/individualnye/", format_stranitsa(S, "индивид", "/individualnye/", "Индивидуальные поездки",
-                                               "Поездка только для вашей семьи или друзей, в удобную дату и по маршруту под вас.",
-                                               "Здравствуйте! Хочу индивидуальную поездку."))
-    zapisat("/korporativnye/", format_stranitsa(S, "корпор", "/korporativnye/", "Корпоративные поездки",
-                                               "Выезды для коллектива и партнёров: на один день или на несколько.",
-                                               "Здравствуйте! Хотим корпоративную поездку."))
-    zapisat("/arenda/", arenda(S))
-    zapisat("/o-nas/", o_nas(S))
-    zapisat("/kontakty/", kontakty(S))
+    global YAZ
+    S0 = S
+    for YAZ in YAZYKI:
+        S = na_yazyk(S0)
+        zapisat("/", glavnaya(S))
+        zapisat("/odnodnevnye/", razdel(S, "однодневный", "/odnodnevnye/", "Однодневные туры",
+                                        "Поездки на один день из Усть-Каменогорска: утром выезжаем, вечером дома."))
+        zapisat("/mnogodnevnye/", razdel(S, "многодневный", "/mnogodnevnye/", "Многодневные путешествия",
+                                         "Путешествия на несколько дней по Казахстану и Монголии — с проживанием, питанием и программой по дням."))
+        for t in S["tury"]:
+            zapisat(f"/tury/{t['_id']}/", tur_stranitsa(S, t))
+        zapisat("/raspisanie/", raspisanie(S))
+        zapisat("/individualnye/", format_stranitsa(S, "индивид", "/individualnye/", "Индивидуальные поездки",
+                                                   "Поездка только для вашей семьи или друзей, в удобную дату и по маршруту под вас.",
+                                                   "Здравствуйте! Хочу индивидуальную поездку."))
+        zapisat("/korporativnye/", format_stranitsa(S, "корпор", "/korporativnye/", "Корпоративные поездки",
+                                                   "Выезды для коллектива и партнёров: на один день или на несколько.",
+                                                   "Здравствуйте! Хотим корпоративную поездку."))
+        zapisat("/arenda/", arenda(S))
+        zapisat("/o-nas/", o_nas(S))
+        zapisat("/kontakty/", kontakty(S))
+    YAZ, S = "ru", S0
     (DIST / "site.css").write_text(s_bazoy((DIST / "site.css").read_text(encoding="utf-8")), encoding="utf-8")
     (DIST / ".nojekyll").write_text("")
-    (DIST / "404.html").write_text(s_bazoy(stranitsa(S, "/404", "Страница не найдена", "",
-        shapka("Здесь дороги нет", "Возможно, тур уже прошёл или ссылка с ошибкой.", '<div class="hero-btns"><a class="btn btn-acc" href="/">На главную</a><a class="btn btn-light" href="/raspisanie/">Расписание</a></div>'))), encoding="utf-8")
+    (DIST / "404.html").write_text(s_bazoy(perevesti_html(stranitsa(S, "/404", "Страница не найдена", "",
+        shapka("Здесь дороги нет", "Возможно, тур уже прошёл или ссылка с ошибкой.", '<div class="hero-btns"><a class="btn btn-acc" href="/">На главную</a><a class="btn btn-light" href="/raspisanie/">Расписание</a></div>')))), encoding="utf-8")
     sayt = CFG.get("site_url", "").rstrip("/")
     puti = ["/", "/odnodnevnye/", "/mnogodnevnye/", "/raspisanie/", "/individualnye/", "/korporativnye/", "/arenda/", "/o-nas/", "/kontakty/"] + [f"/tury/{t['_id']}/" for t in S["tury"]]
     if sayt:
         (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                          + "".join(f"<url><loc>{sayt}{p}</loc></url>" for p in puti) + "</urlset>", encoding="utf-8")
+                                          + "".join(f"<url><loc>{sayt}{PREF(k)}{p}</loc></url>" for p in puti for k in YAZYKI) + "</urlset>", encoding="utf-8")
         (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {sayt}/sitemap.xml\n", encoding="utf-8")
     print(f"готово: {len(puti)} страниц, туров {len(S['tury'])}, выездов впереди {len(S['vse_vyezdy'])}")
-    for p in preduprezhdeniya:
+    if NET_PEREVODA:
+        print(f"  без перевода, показано по-русски: {len(NET_PEREVODA)}")
+        if "--slova" in sys.argv:
+            print(json.dumps(sorted(NET_PEREVODA), ensure_ascii=False, indent=0))
+    for p in dict.fromkeys(preduprezhdeniya):
         print("  внимание:", p)
 
 
