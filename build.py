@@ -508,11 +508,15 @@ def blizh_vyezd(S, t):
 
 
 def daty_str(v):
-    s = den(v["_s"])
-    if YAZ == "en" and v["_e"] and v["_e"] != v["_s"] and v["_s"].month == v["_e"].month:
-        return f"{s}–{v['_e'].day}"
-    if v["_e"] and v["_e"] != v["_s"]:
-        s = (f"{v['_s'].day}–{den(v['_e'])}" if v["_s"].month == v["_e"].month else f"{den(v['_s'])} – {den(v['_e'])}")
+    a, b = v["_s"], v["_e"] or v["_s"]
+    if a == b:
+        s = den(a)
+    elif a.month != b.month:
+        s = f"{den(a)} – {den(b)}"
+    else:
+        s = f"{den(a)}–{b.day}" if YAZ == "en" else f"{a.day}–{den(b)}"
+    if b.year != SEGODNYA.year:  # выезд в другом году — показываем год, чтобы не спутали
+        s += f", {b.year}" if YAZ == "en" else f" {b.year}"
     return s
 
 
@@ -762,6 +766,7 @@ def tur_stranitsa(S, t):
   {''.join(f'<p>{e(p)}</p>' for p in abzacy(d.get('что делаем')))}</div></li>""" for d in prog)
     daty_html = "".join(f"""<li><span>{e(daty_str(v))}<small>{e(dni_ned(v))}</small>{mesta(v)}</span>{knopka_vyezda(N, t, v, 'btn-ghost', 'Выбрать')}</li>""" for v in vy)
     komu = t.get("кому подойдёт")
+    osob = "".join(f"<p>{e(x)}</p>" for x in abzacy(t.get("особенности поездки")))
     soboy = sp("С собой", t.get("что взять с собой"), "galka") + (f'<div class="usl"><h3>Документы</h3><p>{e(t.get("документы"))}</p></div>' if t.get("документы") else "")
     gal_html = ('<section class="sec"><h2>Фото</h2><div class="gallery">' + "".join(f'<button type="button" data-foto="{e(s_put(g))}" aria-label="{e(t_("Открыть фото {n}", n=i))}">{img(g)}</button>' for i, g in enumerate(gal, 1)) + "</div></section>") if gal else ""
     mnogo = t["_tip"] == "многодневный"
@@ -785,6 +790,7 @@ def tur_stranitsa(S, t):
   {f'<section class="sec"><h2>Условия</h2><div class="usls">{usl_html}</div></section>' if usl_html else ''}
   {f'<section class="sec"><h2>Что взять с собой</h2><div class="usls">{soboy}</div></section>' if soboy else ''}
   {f'<section class="sec"><h2>Кому подойдёт</h2><p class="txt">{e(komu)}</p></section>' if komu else ''}
+  {f'<section class="sec story"><h2>Особенности поездки</h2>{osob}</section>' if osob else ''}
   <section class="sec"><h2>Как записаться</h2><p class="txt">{e(t.get('условия бронирования') or N.get('условия бронирования'))}</p>
    {'<p class="txt">К этому туру можно присоединиться на своей машине. Условия подскажем в WhatsApp.</p>' if da(t.get('можно на своём авто')) else ''}</section>
   {otzyvy_html(S, t)}
