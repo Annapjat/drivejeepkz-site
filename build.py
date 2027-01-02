@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Сборка сайта DriveJeepKZ из таблицы.
 
-Данные берутся из Google Таблицы (если в config.json указан sheet_id и таблица открыта
-«по ссылке для просмотра»), иначе из папки data/ (те же листы в CSV).
+Данные берутся из Google Таблицы (sheet_id в config.json, таблица открыта «по ссылке для просмотра»).
+Таблица не скачалась или в ней нет нужного листа — сборка останавливается с ошибкой, сайт остаётся прежним.
+Папка data/ (те же листы в CSV) — только для --local и если sheet_id не указан: она старее таблицы.
 Результат — готовые страницы в папке dist/. Только стандартная библиотека Python.
 
 Запуск:  python3 build.py            — собрать
          python3 build.py --local    — собрать только из data/, без интернета
 """
-import copy, csv, datetime as dt, hashlib, html, io, json, os, random, re, shutil, sys, urllib.parse, urllib.request, zipfile
+import copy, csv, datetime as dt, hashlib, html, io, json, os, random, re, shutil, sys, time, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -194,10 +195,9 @@ def v_csv(stroki):
     return buf.getvalue()
 
 
-def zagruzit(lokalno):
-    sid = CFG.get("sheet_id", "").strip()
-    iz_tablicy = {}
-    if sid and not lokalno:
+def skachat_tablicu(sid, popytok=4):
+    """Google иногда обрывает соединение — пробуем несколько раз с паузой."""
+    for n in range(1, popytok + 1):
         try:
             req = urllib.request.Request(f"https://docs.google.com/spreadsheets/d/{sid}/export?format=xlsx",
                                          headers={"User-Agent": "Mozilla/5.0"})
@@ -205,9 +205,22 @@ def zagruzit(lokalno):
                 b = r.read()
             if b[:2] != b"PK":
                 raise ValueError("пришёл не файл таблицы — таблица закрыта? Нужен доступ «Все, у кого есть ссылка: читатель»")
-            iz_tablicy = xlsx_listy(b)
+            return xlsx_listy(b)
         except Exception as ex:
-            preduprezhdeniya.append(f"таблица не скачалась ({ex}); беру файлы data/")
+            oshibka = ex
+            if n < popytok:
+                time.sleep(5 * n)
+    # Не подменять старыми файлами data/: 01.01.2027 так с сайта пропал тур, добавленный в таблицу.
+    sys.exit(f"СТОП: таблица не скачалась за {popytok} попытки ({oshibka}); сайт остаётся прежним")
+
+
+def zagruzit(lokalno):
+    sid = CFG.get("sheet_id", "").strip()
+    iz_tablicy = skachat_tablicu(sid) if sid and not lokalno else {}
+    if iz_tablicy:
+        net = [l for l in LISTY if l not in iz_tablicy]
+        if net:
+            sys.exit(f"СТОП: в таблице нет листов: {', '.join(net)} (переименовали?); сайт остаётся прежним")
     dannye = {}
     if "Переводы" in iz_tablicy:
         slovari_iz_tablicy(iz_tablicy["Переводы"])
@@ -215,8 +228,6 @@ def zagruzit(lokalno):
         if l in iz_tablicy:
             tekst = v_csv(iz_tablicy[l])
         else:
-            if iz_tablicy:
-                preduprezhdeniya.append(f"в таблице нет листа «{l}»; беру data/{l}.csv")
             f = ROOT / "data" / f"{l}.csv"
             tekst = f.read_text(encoding="utf-8") if f.exists() else ""
         dannye[l] = chitat_csv(tekst)
@@ -228,7 +239,9 @@ def da(v):
 
 
 def spisok(v):
-    return [x.strip() for x in re.split(r"[;\n]", v or "") if x.strip()]
+    """Пункты через «;» или с новой строки. Значки «*», «-», «•» в начале пункта убираем: сайт рисует свои."""
+    punkty = (re.sub(r"^\s*[*•·–—-]\s+", "", x).strip() for x in re.split(r"[;\n]", v or ""))
+    return [x for x in punkty if x]
 
 
 def abzacy(v):
@@ -1042,6 +1055,7 @@ def zapisat(put, tekst):
 
 def main():
     lokalno = "--local" in sys.argv
+    dannye = zagruzit(lokalno)  # до очистки dist/: не скачалось — прежняя сборка цела
     if DIST.exists():
         sohr = {p.name: p.read_bytes() for p in (DIST / "img").glob("drive-*")} if (DIST / "img").exists() else {}
         shutil.rmtree(DIST)
@@ -1050,7 +1064,7 @@ def main():
     shutil.copytree(ROOT / "assets", DIST)
     for k, v in sohr.items():
         (DIST / "img" / k).write_bytes(v)
-    S = podgotovit(zagruzit(lokalno))
+    S = podgotovit(dannye)
     global YAZ
     S0 = S
     for YAZ in YAZYKI:
